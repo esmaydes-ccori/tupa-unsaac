@@ -1,0 +1,6 @@
+%PDF-1.4
+Documento de prueba usado únicamente por tests/frontend/*.integration.test.js
+para simular la carga de un archivo adjunto (DNI/foto) en el formulario
+de registro de solicitud. No es un PDF válido, solo necesita existir en disco
+para que ElementHandle.uploadFile() de Puppeteer pueda referenciarlo.
+%%EOF

@@ -1,0 +1,1594 @@
+{
+ "fuente": "TUPA de la UNSAAC, Resolución N° CU-520-2024-UNSAAC (21/10/2024)",
+ "tramites": [
+  {
+   "codigo": "PA51000A49",
+   "denominacion": "Admisión de Titulados o Graduados",
+   "descripcion": "Procedimiento a través del cual los graduados o titulados de las universidades del país o del extranjero tienen la oportunidad de alcanzar una plaza vacante y por estricto orden de mérito bajo la Modalidad de Admisión para graduados o titulados en la UNSAAC y realizar estudios para obtener una segunda profesión. Plazo de atención: 5 días hábiles. Notas: 1.- (*) Solo para verificar su identidad al momento de la inscripción. (**) El Diploma de grado académico o título profesional debe estar inscrito en Registro Nacional de Grados y Títulos de la SUNEDU",
+   "monto": 453.0,
+   "oficina": "Decanato de la Facultad",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Presentar Documento Nacional de Identidad (DNI) (*)",
+    "Copia del Diploma de Grado Académico o Título Profesional. (**), procedentes de universidades extranjeras, deben presentar constancia de inscripción de la Resolución de reconocimiento del Grado o Título extranjero expedido por la SUNEDU.",
+    "Copia de Certificados de estudios de Pregrado o su equivalente para el caso de universidades extranjeras.",
+    "Pago por derechos de inscripción."
+   ],
+   "pagina": 6
+  },
+  {
+   "codigo": "PA51004007",
+   "denominacion": "Traslado Externo",
+   "descripcion": "Procedimiento a través del cual el administrado (estudiante de otra universidad del país o del extranjero) solicita traslado externo para realizar estudios en una determinada Escuela Profesional de la UNSAAC. Plazo de atención: 5 días hábiles. Notas: 1.- (*) Solo para verificar su identidad al momento de la inscripción. (***) Los certificados de estudios deben contar con la Apostilla de la Haya, caso contrario deben ser legalizados por el Ministerio de Relaciones Exteriores o Consulado del Perú en el país de origen.",
+   "monto": 450.0,
+   "oficina": "Vice Rectorado Académico",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Presentar Documento Nacional de Identidad (DNI) (*)",
+    "Certificado de estudios originales, expedido por la Universidad de origen, que acredite haber aprobado por lo menos cuatro períodos lectivos semestrales o dos anuales o setenta y dos (72) créditos. Los que proceden de universidades extranjeras acreditar con certificado de estudios originales con la Apostilla o legalizaciones, según sea el caso (***).",
+    "Certificado electrónico de no tener antecedentes penales ni judiciales.",
+    "Sílabos de las asignaturas aprobadas de la universidad de procedencia.",
+    "Certificado de no ser deudor de la universidad de procedencia.",
+    "Constancia certificada de no haber sido separado por medida disciplinaria o por bajo rendimiento expedida por la Universidad de procedencia.",
+    "Pago por derechos de traslado externo."
+   ],
+   "pagina": 8
+  },
+  {
+   "codigo": "PA51001A31",
+   "denominacion": "Traslado Interno de una Escuela Profesional a otra Escuela Profesional dentro de la misma Facultad (****)",
+   "descripcion": "Procedimiento a través del cual el estudiante de una Escuela Profesional de la Facultad, que acredita haber aprobado por lo menos cuatro (4) períodos lectivos (semestres) o dos (2) ciclos anuales o 72 créditos, solicita Traslado Interno para proseguir estudios en otra Escuela Profesional de la misma Facultad de su vocación. Plazo de atención: 5 días hábiles. Notas: 1.- (****) El traslado interno se realiza solo en el 2do semestre académico.",
+   "monto": 110.0,
+   "oficina": "Decanato de la Facultad",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Ficha de seguimiento académico que acredite haber aprobado Setenta y dos (72) créditos como mínimo.",
+    "No estar comprendido en bajo rendimiento académico.",
+    "Pago por derechos de traslado interno."
+   ],
+   "pagina": 10
+  },
+  {
+   "codigo": "PA5100B706",
+   "denominacion": "Traslado Interno de una Escuela Profesional a otra Escuela Profesional de otra Facultad (****)",
+   "descripcion": "Procedimiento a través del cual el estudiante de una Escuela Profesional de una Facultad, que acredita haber aprobado por lo menos cuatro (4) períodos lectivos (semestres) o dos (2) ciclos anuales o 72 créditos, solicita Traslado Interno para proseguir estudios en otra Escuela Profesional de otra Facultad de su vocación. Plazo de atención: 5 días hábiles. Notas: 1.- (****) El traslado interno se realiza solo en el 2do semestre académico.",
+   "monto": 141.0,
+   "oficina": "Decanato de la Facultad",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Ficha de seguimiento académico que acredite haber aprobado Setenta y dos (72) créditos como mínimo.",
+    "No estar comprendido en bajo rendimiento académico.",
+    "Pago por derechos de Traslado Interno."
+   ],
+   "pagina": 12
+  },
+  {
+   "codigo": "PA5100AFC2",
+   "denominacion": "Matrícula en Cursos Dirigidos",
+   "descripcion": "Procedimiento a través del cual se brinda facilidad al estudiante para completar el número de créditos exigidos en ciclo en que no se ofrece la asignatura. Procedimiento para estudiantes en situación por egresar, en un máximo de dos (2) cursos. Plazo de atención: 2 días hábiles.",
+   "monto": 25.0,
+   "oficina": "Decanato de la Facultad",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Ficha de seguimiento académico.",
+    "Formato de matrícula de curso dirigido llenado y firmado por el Director de la Escuela Profesional acreditando situación por egresar.",
+    "Pago por derechos de curso dirigido por asignatura."
+   ],
+   "pagina": 14
+  },
+  {
+   "codigo": "PA510052E7",
+   "denominacion": "Autorización de Matrícula Condicionada Por Bajo Rendimiento Académico",
+   "descripcion": "Procedimiento a través del cual, el administrado (estudiante) solicita matrícula con pleno conocimiento de condicionamiento a superar el bajo record académico. Plazo de atención: 5 días hábiles. Notas: 1.- Pago por derechos de trámite : S/ 5.00 Por Resolución",
+   "monto": 5.0,
+   "oficina": "Decanato de la Facultad",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Pago por derechos de trámite."
+   ],
+   "pagina": 16
+  },
+  {
+   "codigo": "PA51003723",
+   "denominacion": "Homologación de Asignaturas",
+   "descripcion": "Procedimiento a través del cual se realiza el reconocimiento traducido en número de créditos de los estudios realizados por el estudiante en determinada asignatura aprobada por otra que tiene diferente denominación vigente en el Plan de Estudios, ya sea por traslado interno, de una Escuela Profesional a otra o cambio de sistema curricular en la misma Escuela Profesional. Plazo de atención: 5 días hábiles.",
+   "monto": 15.0,
+   "oficina": "Decanato de la Facultad",
+   "requisitos": [
+    "Solicitud dirigida al Rector, incluyendo relación de asignaturas a ser homologadas, consignando: nombre, código, creditaje, categoría, fecha, etc.",
+    "Ficha de seguimiento académico.",
+    "Pago por derechos de cuadro de homologación."
+   ],
+   "pagina": 18
+  },
+  {
+   "codigo": "PA5100711B",
+   "denominacion": "Convalidación de Asignaturas",
+   "descripcion": "Procedimiento a través del cual el administrado solicita el reconocimiento de la aprobación de una o más asignaturas cursadas en otra Facultad, otras universidades peruanas o extranjeras, Escuelas Oficiales de las Fuerzas Armadas, Policía Nacional el Perú e instituciones con rango universitario reconocidas conforme a ley. Plazo de atención: 10 días hábiles. Notas: 1.- (*) Para el caso de estudiantes extranjeros los documentos oficiales emitidos por la universidad de origen, debidamente apostillados. (**) La Universidad se reserva el derecho de cruzar información con los organismos competentes. 2.- Pago por derechos de convalidación: S/ 5.00 Por Asignatura",
+   "monto": 5.0,
+   "oficina": "Decanato de la Facultad",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Certificado de estudios originales de la universidad de origen. (*)",
+    "Sílabos de cada una de las asignaturas aprobadas, debidamente certificadas o con visto bueno del órgano competente de la Institución académica de procedencia. (**)",
+    "Plan de Estudios de la Facultad o Escuela Profesional de origen, debidamente autenticado por el Secretario General o funcionario que da fe de los actos de las autoridades en la institución de procedencia.",
+    "Pago por derechos de convalidación de asignaturas"
+   ],
+   "pagina": 20
+  },
+  {
+   "codigo": "PA51007C22",
+   "denominacion": "Reserva de Matrícula",
+   "descripcion": "Procedimiento a través del cual el estudiante, solicita reserva de matrícula por motivos de salud, trabajo u otros por los que no puede continuar sus estudios. Esta reserva se tramita sesenta y cinco (65) días antes de finalizado el semestre en el que se matriculó y hasta por seis semestres consecutivos o alternos. Plazo de atención: 5 días hábiles.",
+   "monto": 15.0,
+   "oficina": "Decanato de la Facultad",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Ficha de seguimiento académico.",
+    "Documentos sustentatorios (Certificado Médico, Certificado de Trabajo y otros indubitables).",
+    "Pago por derechos de trámite."
+   ],
+   "pagina": 22
+  },
+  {
+   "codigo": "PA5100A9C5",
+   "denominacion": "Constancia de Buena Conducta",
+   "descripcion": "Procedimiento a través del cual el estudiante regular solicita se le expida dicho documento, para acreditar su buen comportamiento en el desempeño de su labor estudiantil. Constancia que expide el Decano de la Facultad. Plazo de atención: 1 día hábil.",
+   "monto": 15.0,
+   "oficina": "Decanato de la Facultad",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Ficha de seguimiento académico.",
+    "Pago por derechos de trámite."
+   ],
+   "pagina": 24
+  },
+  {
+   "codigo": "PA510077C8",
+   "denominacion": "Subsidio por Fallecimiento de Estudiante",
+   "descripcion": "Procedimiento a través del cual se otorga a los familiares directos y que acredite haber efectuado los gastos de los servicios de sepelio o servicio funerario completo de estudiante con matrícula vigente. Plazo de atención: 15 días hábiles.",
+   "monto": 0.0,
+   "oficina": "Rectorado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Acta de defunción.",
+    "Matrícula vigente.",
+    "Documento que acredite el vínculo familiar directo.",
+    "Documentos originales que acrediten gastos de sepelio o servicio funerario (Sometido a fiscalización posterior)."
+   ],
+   "pagina": 26
+  },
+  {
+   "codigo": "PA51001D0B",
+   "denominacion": "Subsidio por Enfermedad de Estudiante",
+   "descripcion": "Procedimiento a través del cual se otorga apoyo económico al estudiante regular, de escasos recursos económicos que padece de alguna enfermedad. Plazo de atención: 5 días hábiles.",
+   "monto": 0.0,
+   "oficina": "Rectorado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Constancia de matrícula vigente.",
+    "Certificado Médico original otorgado por el Ministerio de Salud o Médico de la Institución.",
+    "Recetas y boletas originales por la compra de medicamentos a nombre del estudiante (Documentos sometidos a fiscalización posterior)."
+   ],
+   "pagina": 28
+  },
+  {
+   "codigo": "PA510004B3",
+   "denominacion": "Rectificación de Nombre, por Mandato Judicial, Notarial y Administrativo",
+   "descripcion": "Procedimiento a través del cual se rectifica o corrige el Nombre del administrado por mandato Judicial, Notarial y /o Administrativo. Plazo de atención: 5 días hábiles.",
+   "monto": 96.0,
+   "oficina": "Rectorado",
+   "requisitos": [
+    "Solicitud dirigida al Rector, precisando la información a ser corregida, adjuntando: · Para rectificar como consecuencia de mandato judicial adjuntar copia de la resolución del órgano jurisdiccional que la emite. · Corrección realizada por el Notario adjuntar copia del documento emitido por Notario. · Para corregir error u omisión en sede administrativa presentar el documento oficial que acredite el error administrativo consignado el dato equivocado.",
+    "Número de DNI.",
+    "Pago por derechos de rectificación de nombre."
+   ],
+   "pagina": 30
+  },
+  {
+   "codigo": "PA510042A6",
+   "denominacion": "Subsanación de Asignaturas (para estudiantes por egresar)",
+   "descripcion": "Procedimiento a través del cual el estudiante en situación por egresar tiene la opción de subsanar un máximo de dos (2) asignaturas desaprobadas con promedio mínimo de 10 puntos para completar el currículo de estudios y número de créditos exigidos para optar al Grado de Bachiller. Plazo de atención: 5 días hábiles.",
+   "monto": 9.0,
+   "oficina": "Decanato de la Facultad",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Tener condición de egresante con 02 asignaturas desaprobadas a subsanar.",
+    "Ficha de seguimiento académico.",
+    "Pago por derechos de subsanación."
+   ],
+   "pagina": 32
+  },
+  {
+   "codigo": "PA5100B165",
+   "denominacion": "Modificación del Plan de Tesis o Trabajo de Investigación",
+   "descripcion": "Procedimiento a través del cual, el aspirante al título profesional durante el desarrollo de su tesis, se le presenta situaciones que por la naturaleza de toda investigación, exigen su modificación. Plazo de atención: 5 días hábiles.",
+   "monto": 30.0,
+   "oficina": "Decanato de la Facultad",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Informe del Asesor de Tesis",
+    "Dos ejemplares del Plan Modificado.",
+    "Copia de la Resolución anterior.",
+    "Pago por derechos de trámite."
+   ],
+   "pagina": 34
+  },
+  {
+   "codigo": "PA51003F07",
+   "denominacion": "Calificación de Expediente para Optar el Grado Académico de Bachiller y Rotulado de Diploma",
+   "descripcion": "Procedimiento a través del cual el egresado solicita ser declarado Apto, para optar el Grado de Bachiller que otorga la UNSAAC a nombre de la Nación. Plazo de atención: 20 días hábiles. Notas: 1.- (*) Haber cumplido con el número de créditos exigido en el Plan Curricular.",
+   "monto": 415.0,
+   "oficina": "Decanato de la Facultad",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Copia simple de Certificado de Idioma Extranjero y de Computación Básica.",
+    "Ficha de seguimiento académico con la conformidad respectiva (*).",
+    "Declaración Jurada de haber realizado la homologación o convalidación de asignaturas, de ser el caso.",
+    "Dos fotografías a color tamaño carné de 4cm de alto y 3 cm de ancho (terno oscuro y camisa blanca en fondo blanco) y fotografías para certificados de estudios.",
+    "Pago por derechos de bachillerato y rotulado."
+   ],
+   "pagina": 36
+  },
+  {
+   "codigo": "PA51008A2B",
+   "denominacion": "Calificación de Expediente para Optar al Título Profesional: Modalidad de Sustentación de Tesis",
+   "descripcion": "Procedimiento a través del cual el bachiller solicita ser declarado Apto, previa calificación de expediente para optar al Título Profesional, modalidad de Sustentación de Tesis, consistente en el desarrollo de un trabajo de investigación dentro de las distintas áreas del conocimiento de la Escuela Profesional respectiva y sustentado en acto público; que otorga la UNSAAC a nombre de la Nación. Plazo de atención: 10 días hábiles.",
+   "monto": 434.0,
+   "oficina": "Decanato de la Facultad",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Copia simple del diploma de Bachiller.",
+    "Declaración Jurada de no tener antecedente penales ni judiciales · Para egresados de la Escuela Profesional de Medicina Humana, haber realizado pago a la (ASPEFAM) pro fondo educación continua. · Para egresados de la Escuela Profesional de Derecho copia del certificado de SECIGRA o constancia de Práctica Forense Externa.",
+    "Pago por derechos de Título Profesional Modalidad Sustentación de Tesis."
+   ],
+   "pagina": 38
+  },
+  {
+   "codigo": "PA5100955F",
+   "denominacion": "Calificación de Expediente para Optar al Título Profesional: Modalidad de Suficiencia Profesional",
+   "descripcion": "Procedimiento a través del cual el bachiller solicita ser declarado Apto, previa calificación de expediente para optar al Título Profesional, modalidad de Suficiencia Profesional, mediante presentación de documento escrito y posterior presentación oral del mismo o evaluación del contenido de materias de formación profesional, previamente sorteada y presentada de manera oral en acto público; que otorga la UNSAAC a nombre de la Nación. Plazo de atención: 10 días hábiles.",
+   "monto": 540.0,
+   "oficina": "Decanato de la Facultad",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Copia simple del diploma de Bachiller.",
+    "Declaración Jurada de no tener antecedente penales ni judiciales.",
+    "Para egresados de la Escuela Profesional de Derecho copia del certificado de SECIGRA o constancia de Práctica Forense Externa.",
+    "Pago por derechos de Título Profesional Modalidad Suficiencia Profesional."
+   ],
+   "pagina": 40
+  },
+  {
+   "codigo": "PA5100BF31",
+   "denominacion": "Calificación de Expediente para Optar al Título Profesional: Modalidad de Servicios a Nivel Profesional",
+   "descripcion": "Procedimiento a través del cual, el bachiller solicita ser declarado Apto, previa calificación de expediente para optar al Título Profesional, modalidad de Servicios a Nivel Profesional- Experiencia Profesional, consistente en la acumulación de un mínimo de tres años de actividad profesional en labores propias de la especialidad, desarrollado en un Proyecto donde ha cumplido un rol importante y previa sustentación oral. Esta modalidad solo es aplicable a quienes ingresaron antes del 10 de junio de 2014. Plazo de atención: 30 días hábiles.",
+   "monto": 626.0,
+   "oficina": "Decanato de la Facultad",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Copia simple del diploma de bachiller.",
+    "Informe técnico de labor realizada en la especialidad dos ejemplares.",
+    "Tres años consecutivos de experiencia en labores de la especialidad después de ser egresado.",
+    "Copia de boletas de pago de remuneraciones.",
+    "Declaración Jurada de no tener antecedente penales ni judiciales.",
+    "Pago por derechos de título, Modalidad de Servicio a Nivel Profesional."
+   ],
+   "pagina": 42
+  },
+  {
+   "codigo": "PA51007B37",
+   "denominacion": "Aprobación de Dictamen de Tesis",
+   "descripcion": "Procedimiento a través del cual se declare suficiente la tesis o trabajo de investigación para su exposición oral. Plazo de atención: 5 días hábiles.",
+   "monto": 25.0,
+   "oficina": "Decanato de la Facultad",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Dictamen final de tesis .",
+    "Pago por derechos de trámite."
+   ],
+   "pagina": 44
+  },
+  {
+   "codigo": "PA51007997",
+   "denominacion": "Reválida de Títulos y Grados",
+   "descripcion": "Procedimiento a través del cual se otorga efecto en territorio nacional al Grado o Título conferido por una institución educativa de rango universitario, como consecuencia de haber superado una evaluación académica realizada por una universidad licenciada para prestar el servicio educativo superior universitario en el Perú. Plazo de atención: 30 días hábiles.",
+   "monto": 830.0,
+   "oficina": "Rectorado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Número de Documento Nacional de Identidad, en caso de ser Peruano, y de ser extranjero el Pasaporte o Carné de Extranjería según corresponda.",
+    "Diploma original que acredite el grado académico o título profesional con la Apostilla. En caso el país de origen del diploma no sea parte del Convenio de Apostilla de La Haya, el diploma debe ser legalizado por el Ministerio de Relaciones Exteriores del país de origen, el Consulado del Perú en el país de origen, así como por el Ministerio de Relaciones Exteriores del Perú.",
+    "Certificado de estudios originales los cuales deben contar con la apostilla o legalizaciones, según sea el caso.",
+    "Traducciones oficiales del diploma y de los certificados de estudios en caso de idioma distinto al castellano.",
+    "Pago por derechos de reválida."
+   ],
+   "pagina": 46
+  },
+  {
+   "codigo": "PA5100E965",
+   "denominacion": "Acceso a la Información Pública creada u obtenida por la UNSAAC, que se encuentre en su posesión o bajo su control",
+   "descripcion": "Procedimiento (O Servicio) a través del cual toda persona natural o jurídica, solicita información pública ( información creada, obtenida, en posesión o bajo control de la UNSAAC), sin expresar la causa de su pedido y la recibe en la forma o medio solicitada, siempre que asuma el costo de su reproducción física o de manera gratuita, cuando se solicite que ésta sea entregada por medio virtual, el plazo de atención es de diez (10) días hábiles, sin embargo, cuando sea materialmente imposible cumplir con el plazo señalado debido a causas justificadas, por única vez la UNSAAC comunica al solicitante la fecha en la que se proporcionará la información solicitada de forma debidamente fundamentada, en un plazo máximo de dos (2) días hábiles de recibido el pedido de información. Plazo de atención: 10 días hábiles. Notas: 1.- (*) El formato N°1 es proporcionado por el personal de la ventanilla de la Unidad de Tramite Documentario.",
+   "monto": 0.0,
+   "oficina": "Dirección de Red de Comunicaciones",
+   "requisitos": [
+    "Solicitud dirigida al Director de la Red de Comunicaciones vía formulario Precisando (nombres, apellidos, Documento Nacional de Identidad, domicilio, número de teléfono, correo electrónico y expresión concreta y precisa del pedido de información.",
+    "Pago por derecho de tramitación. (posterior al ingreso de la solicitud): · Copia simple formato A-4 (por unidad) S/. 0.10 · Información en CD. (por unidad) S/. 1.00 · Correo electrónico Gratuito"
+   ],
+   "pagina": 48
+  },
+  {
+   "codigo": "PA51003EC7",
+   "denominacion": "Devolución de Pagos Indebidos",
+   "descripcion": "Procedimiento a través del cual el administrado, obtiene la devolución del pago por derechos abonado por algún trámite académico o administrativo no efectuado, ya sea por error o equivocación. Plazo de atención: 15 días hábiles. Notas: 1.- (**) La devolución se efectúa a partir de S/.100.00 2.- Pago por derechos de trámite : S/. 5.00 por Resolución.",
+   "monto": 5.0,
+   "oficina": "Dirección General de Administración",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Fundamento que sustenta la devolución.",
+    "Adjuntar recibo de caja original (documento que demuestra no haber realizado el trámite correspondiente). (**)",
+    "Número de Documento Nacional de Identidad (DNI).",
+    "Pago por derechos de trámite."
+   ],
+   "pagina": 50
+  },
+  {
+   "codigo": "PA510037D8",
+   "denominacion": "Traslado Externo en Maestría o Doctorado",
+   "descripcion": "Procedimiento a través del cual el administrado (estudiante de posgrado de otra universidad del país o del extranjero) solicita traslado externo para realizar estudios de posgrado en una determinada Unidad de Posgrado de la Escuela de Posgrado de la UNSAAC. Plazo de atención: 7 días hábiles.",
+   "monto": 1008.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Certificado de estudios originales de la Maestría o Doctorado de origen.",
+    "Sílabos de las asignaturas aprobadas, firmadas y selladas por la autoridad competente de la universidad de origen.",
+    "Copia de diplomas del Grado Académico de Bachiller, en caso de maestría o de Maestro, en caso de Doctorado.",
+    "Pago por derechos de traslado."
+   ],
+   "pagina": 52
+  },
+  {
+   "codigo": "PA5100A880",
+   "denominacion": "Traslado Interno en Maestría o Doctorado",
+   "descripcion": "Procedimiento a través del cual el estudiante de una Unidad de Posgrado afín, solicita traslado interno a otra Unidad de Posgrado afín, después de haber cursado y aprobado por lo menos un Semestre Académico completo o su equivalente en créditos en la Unidad de Posgrado de origen. Plazo de atención: 7 días hábiles.",
+   "monto": 360.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Certificado de estudios de las asignaturas aprobadas de por lo menos un semestre académico completo o su equivalente en créditos, en la maestría o doctorado afin.",
+    "Pago por derechos de traslado."
+   ],
+   "pagina": 54
+  },
+  {
+   "codigo": "PA51002CE5",
+   "denominacion": "Convalidación de Asignaturas en Maestría o Doctorado",
+   "descripcion": "Plazo de atención: 10 días hábiles. Notas: 1.- Pago por derechos de convalidación: S/. 250.00 Por curso.",
+   "monto": 250.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Resolución de Traslado de Maestría o Doctorado.",
+    "Pago por derechos de convalidación."
+   ],
+   "pagina": 56
+  },
+  {
+   "codigo": "PA510056B1",
+   "denominacion": "Aprobación de Expediente para optar el Título de Segunda Especialidad Profesional",
+   "descripcion": "Procedimiento a través del cual el graduando presenta un expediente con los documentos exigidos para ser declarado apto al Título de Segunda Especialidad Profesional. Plazo de atención: 7 días hábiles.",
+   "monto": 746.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Copia simple del Título Profesional registrado en SUNEDU.",
+    "Certificado de estudios original que acredite haber aprobado el currículo de estudios de la Segunda Especialidad Profesional.",
+    "Número de DNI o carné de extranjeria o pasaporte según indicaciones de SUNEDU.",
+    "Constancia de no ser deudor a la Escuela de Posgrado.",
+    "Pago por derechos de Título de Segunda Especialidad (en caso de exoneración adjuntar la resolución de la Unidad de Talento Humano).",
+    "Otros documentos requeridos según la especialidad."
+   ],
+   "pagina": 58
+  },
+  {
+   "codigo": "PA5100A845",
+   "denominacion": "Renuncia",
+   "descripcion": "Procedimiento a través del cual el servidor (a) de la institución por decisión voluntaria solicita el término de la Carrera Administrativa, producida por renuncia al puesto en su centro de trabajo, petición que la debe hacer con anticipación, no menor de treinta (30) días calendario y debidamente fundamentada con la causal y los documentos que acreditan la misma. Plazo de atención: 30 días hábiles. Notas: 1.- Los documentos que acrediten la relación laboral y tiempo de servicios prestados por la/el renunciante/o son incorporados por la Institución (Área de Escalafón y Pensiones).",
+   "monto": 0.0,
+   "oficina": "Rectorado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Constancia de no ser deudor a la Institución por ningún concepto.",
+    "Número de Documento Nacional de Identidad."
+   ],
+   "pagina": 60
+  },
+  {
+   "codigo": "PA51005488",
+   "denominacion": "Cese por Fallecimiento y Pago de Beneficios Sociales",
+   "descripcion": "Procedimiento a través del cual un familiar directo da a conocer el fallecimiento del servidor o servidora bajo el Régimen del Decreto Legislativo N° 276 y solicita el cese de éste y el otorgamiento del beneficio económico que le corresponde por expreso mandato de norma con rango legal y regulado por el Reglamento respectivo. Plazo de atención: 30 días hábiles. Notas: 1.- Los documentos que acrediten la relación laboral y tiempo de servicios prestados por la/el fallecida/o son incorporados por la Institución (Área de Escalafón y Pensiones).",
+   "monto": 0.0,
+   "oficina": "Rectorado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Acta de defunción original.",
+    "Constancia de no adeudar a la Institución.",
+    "De ser el caso, certificado de matrimonio o partida de nacimiento o documento que acredite el vínculo familiar ."
+   ],
+   "pagina": 62
+  },
+  {
+   "codigo": "PA510028E9",
+   "denominacion": "Subsidio por Fallecimiento del Personal Administrativo",
+   "descripcion": "Plazo de atención: 20 días hábiles.",
+   "monto": 0.0,
+   "oficina": "Rectorado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Acta de Defunción original.",
+    "Partida de matrimonio o partida de nacimiento que acredite vínculo familiar según orden excluyente (cónyuge, hijos, padres o hermanos)."
+   ],
+   "pagina": 64
+  },
+  {
+   "codigo": "PA5100FFD0",
+   "denominacion": "Subsidio por Fallecimiento de Familiar Directo del Personal Administrativo",
+   "descripcion": "Procedimiento a través del cual el personal docente o administrativo recibe subsidio por fallecimiento de familiar directo (cónyuge, hijos o padres). Plazo de atención: 20 días hábiles.",
+   "monto": 0.0,
+   "oficina": "Rectorado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Acta de defunción original.",
+    "De ser el caso, certificado de matrimonio o partida de nacimiento que acredite el vínculo familiar, según orden excluyente (cónyuge, hijos o padres)."
+   ],
+   "pagina": 66
+  },
+  {
+   "codigo": "PA5100ECAF",
+   "denominacion": "Subsidio de Gastos de Sepelio",
+   "descripcion": "Procedimiento a través del cual se otorga a la persona que cumpla la condición de Beneficiario y que acredite haber efectuado los gastos de los servicios de sepelio o servicio funerario completo de Docente Universitario o Servidor Administrativo Plazo de atención: 20 días hábiles. Notas: 1.- LA ONP A PARTIR DEL 10 DE JUNIO DE 2008, ES LA ENTIDAD COMPETENTE PARA RECONOCER, DECLARAR, CALIFICAR SOLICITUDES DERIVADAS DE LOS DERECHOS PENSIONARIOS DEL REGIMEN DEL D.L. N° 20530",
+   "monto": 0.0,
+   "oficina": "Rectorado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Acta de defunción original.",
+    "Boleta de venta o factura, originales que acrediten haber efectuado gastos de sepelio o servicio funerario completo."
+   ],
+   "pagina": 68
+  },
+  {
+   "codigo": "PA510099E5",
+   "denominacion": "Solicitudes Derivadas de los Derechos Pensionarios del Decreto Ley N° 20530 : Incorporación",
+   "descripcion": "Procedimiento a través del cual se otorga al Docente Universitario, y/o Servidor Administrativo, Cesante o Activo, así como a sus sobrevivientes de ser el caso: Pensiones niveladas, homologadas, restituidas o acrecentadas, así como procedimientos y acumulaciones de tiempo de servicios. Los servidores comprendidos en el Decreto Ley Nº 20530 están obligados a cumplir, bajo responsabilidad, las directivas y requerimientos que en materia de pensiones emita el Ministerio de Economía y Finanzas. Plazo de atención: 30 días hábiles. Notas: 2.- NOTA: Los documentos que acrediten la relación laboral y tiempo de servicios prestados por la/el asegurada/o son incorporados por la Institución (Área de Escalafón y Pensiones).",
+   "monto": 0.0,
+   "oficina": "Rectorado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "EN CASO QUE LA SOLICITUD NO SEA PRESENTADA POR LA/EL BENEFICIARIA /O: · Poder general o especial salvo que la/el beneficiaria/o no pueda expresar legalmente su voluntad (curatela) por lo cual deberá existir la inscripción respectiva en la SUNARP la cual deberá señalarse en la solicitud."
+   ],
+   "pagina": 70
+  },
+  {
+   "codigo": "PA5100B09C",
+   "denominacion": "Solicitudes Derivadas de los Derechos Pensionarios del Decreto Ley N° 20530: Cesantía",
+   "descripcion": "Procedimiento a través del cual se otorga al Docente Universitario y/o Servidor Administrativo Cesante o Activo, así como a sus sobrevivientes de ser el caso: Pensiones niveladas, homologadas, restituidas o acrecentadas, así como procedimientos y acumulaciones de tiempo de servicio. Los servidores comprendidos en el Decreto Ley Nº 20530 están obligados a iniciar el procedimiento de cesantía en la institución donde cesa. Plazo de atención: 30 días hábiles. Notas: 1.- NOTA: Los documentos que acrediten la relación laboral y tiempo de servicios prestados por la/el asegurada/o son incorporados por la Institución (Área de Escalafón y Pensiones).",
+   "monto": 0.0,
+   "oficina": "Rectorado",
+   "requisitos": [
+    "Solicitud de prestación dirigida al Rector.",
+    "Declaración Jurada de la o del solicitante (según anexo III de la Resolución Jefatural N° 068-2017-Jefatura/ONP.",
+    "EN CASO QUE LA SOLICITUD NO SEA PRESENTADA POR LA/EL BENEFICIARIA /O: Poder general o especial salvo que la / el beneficiaria/o no pueda expresar legalmente su voluntad (curatela) por lo cual deberá existir la inscripción respectiva en la SUNARP la cual deberá señalarse en la solicitud.."
+   ],
+   "pagina": 72
+  },
+  {
+   "codigo": "PA5100E27C",
+   "denominacion": "Solicitudes Derivadas de los Derechos Pensionarios del Decreto Ley N° 20530: Pensión de Sobrevivientes -Viudez",
+   "descripcion": "Procedimiento a través del cual se otorga pensión de viudez a la cónyuge del servidor o pensionista fallecido, y el cónyuge inválido o mayor de sesenta años de la asegurada o pensionista fallecida que haya estado a cargo de ésta, siempre que el matrimonio se hubiera celebrado por lo menos un año antes del fallecimiento del causante. Plazo de atención: 30 días hábiles. Notas: 1.- NOTA:Los documentos que acrediten la relación laboral y tiempo de servicios prestados por la/el asegurada/o de haberse emtido, son incorporados por la Institución (Area de Escalafón y Pensiones). 2.- NOTA: La ONP, a partir del 10 de julio del 2008, es la entidad competente para reconocer, declarar, calificar solicitudes derivadas de los derechos pensionarios del régimen del D.L. Nº 20530.",
+   "monto": 0.0,
+   "oficina": "Rectorado",
+   "requisitos": [
+    "Solicitud de prestación presentada al Rector de la Institución.",
+    "Copia simple de la partida o acta de matrimonio civil (máximo 3 meses de antigüedad) en caso de matrimonio celebrados en el extranjero para su validez, deberá ser inscrito en el Consulado Peruano del país donde se celebró o deberá inscribirse dentro de los 90 días contados a partir del ingreso al país. En caso de matrimonios celebrados antes de la vigencia del Código Civil de 1936, unicamente se requerirá copia simple de la partida de matrimonio religioso.",
+    "Declaración Jurada de la/el solicitante conforme al anexo III de la Resolución N°068-2017-JEFATURA/ONP.",
+    "EN CASO QUE LA SOLICITUD NO SEA PRESENTADA POR LA/EL BENEFICIARIA /O: · Poder general o especial salvo que la/el beneficiario/o no pueda expresar legalmente su voluntad (curatela) por lo cual deberá existir la inscripción respectiva en la SUNARP la cual deberá señalarse en la solicitud.",
+    "CASOS DE EXCEPCIÓN EN LA FECHA DE CELEBRACIÓN DEL MATRIMONIO (PARA EL CASO DE MATRIMONIO CON ANTIGUDAD MENOR A DOCE MESES DE FALLECIMIENTO DE LA/EL CAUSANTE): · Copia simple del parte policial o certificado de necropsia, si falleció por accidente. · Declarar los nombres y apellidos completos de las/os hijas/os en común. · Si la viuda se encontrase en estado grávido, certificado médico que acredite el estado de gravidez a la fecha de fallecimiento del causante."
+   ],
+   "pagina": 74
+  },
+  {
+   "codigo": "PA51000BF7",
+   "denominacion": "Solicitudes Derivadas de los Derechos Pensionarios del Decreto Ley N° 20530: Pensión de Sobrevivientes-Orfandad",
+   "descripcion": "Procedimiento a través del cual se otorga pensión de orfandad a hijos menores de edad, hijos mayores de edad que siguen estudios superiores e hijos mayores de edad incapacitados. En todos los casos, para determinar quiénes deben recibir una pensión del Régimen del Decreto Ley N° 20530, se toman en cuenta las normas vigentes al momento de la obtención del derecho, y no aquellas normas que hubiesen entrado en vigencia con posterioridad. Plazo de atención: 30 días hábiles. Notas: 1.- NOTA:Los documentos que acrediten la relación laboral y tiempo de servcios prestados por la/el asegurada/o de haberse emitido, son incorporados por la Institución (Area de Escalafón y Pensiones) 2.- NOTA: La ONP, a partir del 10 de julio del 2008, es la entidad competente para reconocer, declarar, calificar solicitudes derivadas de los derechos pensionarios del régimen del D.L. Nº 20530.",
+   "monto": 0.0,
+   "oficina": "Rectorado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Declaración Jurada de la/el solicitante de acuerdo al Anexo III de la Resolución N°068-2017-JEFATURA/ONP.",
+    "Certificado(s) o constancia de estudios de nivel superior, precisando el periodo (día, mes y año) de estudios que cursa, en caso de hijas/os mayores de 18 años que estudian. En su defecto podrá presentar boletas de notas o ficha de matrícula del ciclo que cursa o documento que evidencie que está cursando estudios ininterrrumpidos (los mismos que deberán ser fedateados por un/a representante de la universidad/Instituto).",
+    "Dictamen de comisión médica del Seguro Social de Salud (EsSalud), o del Ministerio de Salud, en caso de hijas/os inválidas/os.",
+    "EN CASO DE HIJAS/OS ADOPTIVAS/OS: · Copia simple de la sentencia judicial o acta notarial o resolución administrativa que declare haberse realizado la adopción por la/el causante; la adopción tiene que haberse efectuado cuando menos treinta y seis meses antes del fallecimiento de la/el causante ( este requisito no aplica si el fallecimiento fue por accidente).",
+    "EN CASO QUE LA SOLICITUD NO SEA PRESENTADA POR LA/EL BENEFICIARIA/O: · Poder general o especial salvo que la/el beneficiaria/o no pueda expresar legalmente su voluntad (tutela o curatela) por lo cual deberá existir la inscripción respectiva en la SUNARP la cual deberá señalarse en la solicitud."
+   ],
+   "pagina": 76
+  },
+  {
+   "codigo": "PA5100F97B",
+   "denominacion": "Solicitudes Derivadas de los Derechos Pensionarios del Decreto Ley N° 20530: Pensión de Sobrevivientes -Ascendientes",
+   "descripcion": "Procedimiento a través del cual la madre, el padre o a ambos padres por partes iguales del hijo pensionista fallecido, solicitan Pensión de Sobrevivientes- Ascendientes. En caso de que no existan beneficiarios de pensión de viudez u orfandad. Los padres deben demostrar haber dependido económicamente del trabajador al momento de su fallecimiento y no percibir rentas mayores al monto de la pensión. Plazo de atención: 30 días hábiles. Notas: 1.- NOTA: Los documentos que acrediten la relación laboral y tiempo de servicios prestados por la/el asegurada/o de haberse emitido, son incorporados por la Institución (Área de Escalafón y Pensiones).",
+   "monto": 0.0,
+   "oficina": "Rectorado",
+   "requisitos": [
+    "Solicitud de prestación dirigida al Rector.",
+    "Declaración Jurada de la/el solicitante de acuerdo al Anexo III de la Resolución N°068-2017-JEFATURA/ONP.",
+    "EN CASO QUE LA SOLICITUD NO SEA PRESENTADA POR LA/EL BENEFICIARIA /O. · Poder general o especial salvo que la/el beneficiaria/o no pueda expresar legalmente su voluntad (curatela) por lo cual deberá existir la inscripción respectiva en la SUNARP la cual deberá señalarse en la solicitud."
+   ],
+   "pagina": 78
+  },
+  {
+   "codigo": "PA5100D04B",
+   "denominacion": "Recurso de Reconsideración",
+   "descripcion": "Procedimiento a través del cual el administrado Interpone impugnación ante el órgano que dictó la primera resolución, sustentando con nueva prueba, a fin de que este órgano revise el acto, con la posibilidad de que sea modificada o declarada improcedente. Plazo de atención: 30 días hábiles.",
+   "monto": 0.0,
+   "oficina": "Rectorado",
+   "requisitos": [
+    "Solicitud dirigida al Rector adjuntando: · Escrito firmado por el administrado y autorizado por un letrado, cumpliendo los requisitos previstos en la Ley Nº 27444.",
+    "Interposición dentro del plazo de 15 días de notificado el acto impugnado"
+   ],
+   "pagina": 80
+  },
+  {
+   "codigo": "PA51007450",
+   "denominacion": "Recurso de Apelación",
+   "descripcion": "Procedimiento a través del cual el administrado Interpone impugnación ante el mismo órgano que dictó la primera resolución sustentada en diferente interpretación de las pruebas producidas o cuando se trate de cuestiones de puro derecho, a fin de que este órgano revise el acto, con la posibilidad de que sea modificado o declarado improcedente. Plazo de atención: 30 días hábiles.",
+   "monto": 0.0,
+   "oficina": "Rectorado",
+   "requisitos": [
+    "Solicitud adjuntando: · Escrito firmado por el administrado y autorizado por un letrado, cumpliendo los requisitos previstos en la Ley N° 27444.",
+    "Sustentar recurso en diferente interpretación de pruebas o cuestiones de puro derecho.",
+    "Interposición dentro del plazo de 15 días de notificado el acto impuganado."
+   ],
+   "pagina": 82
+  },
+  {
+   "codigo": "SE51000A83",
+   "denominacion": "Ads. Proceso de Admisión para estudios de Pregrado. Primera Oportunidad",
+   "descripcion": "Procedimiento a través del cual, el estudiante que está cursando el último año de educación secundaria, realiza su inscripción como postulante a una determinada Escuela Profesional en la Modalidad Primera Oportunidad y cuya vacante se reserva hasta que presente sus certificados de estudios secundarios concluidos y aprobados. Modalidad, aprobada por Estatuto y que se realiza una vez al año. Plazo de atención: 1 día hábil. Notas: 1.- El postulante que alcance vacante, presentar: Certificados de estudios secundario concluidos (EBR o EBA) en original",
+   "monto": 300.0,
+   "oficina": "Dirección General de Admisión",
+   "requisitos": [
+    "Solicitud de Pre-Inscripción (vía internet)",
+    "Presentar Documento Nacional de Identidad DNI (Solo para verificar su identidad al momento de la Inscripción)",
+    "Constancia de estar cursando el último año de Educación Secundaria (incluye fotografía del alumno con sello de la Institución Educativa",
+    "Pago por derechos de inscripción"
+   ],
+   "pagina": 85
+  },
+  {
+   "codigo": "SE510042BB",
+   "denominacion": "Ads. Proceso de Admisión para estudios de Pregrado. Admisión Ordinario",
+   "descripcion": "Procedimiento a través del cual, el estudiante que concluyó satisfactoriamente estudios de Educación Secundaria, se inscribe en esta Modalidad para rendir la Prueba General de Selección Múltiple de Aptitudes y Conocimiento, para alcanzar vacante en la Escuela Profesional a la cual postula. Postulan a esta modalidad, estudiantes que han egresado del nivel secundario de educación básica regular, de educación básica alternativa o los que no han podido ingresar a través de CEPRU o a través de las modalidades especiales Plazo de atención: 1 día hábil. Notas: 1.- (*) Solo para verificar su identidad al momento de la Inscripción. 2.- POSTULANTE QUE ALCANCE VACANTE, PRESENTAR: - Certificado de estudios secundarios concluidos (EBR o EBA) en original",
+   "monto": 300.0,
+   "oficina": "Dirección General de Admisión",
+   "requisitos": [
+    "Solicitud de Pre-Inscripción (vía Internet).",
+    "Presentar Documento Nacional de Identidad (DNI)*",
+    "Pago por derechos de inscripción."
+   ],
+   "pagina": 86
+  },
+  {
+   "codigo": "SE5100FC24",
+   "denominacion": "Ads. Proceso de Admisión para estudios de Pregrado. CEPRU-UNSAAC",
+   "descripcion": "Procedimiento a través del cual, a los estudiantes secundarios que cumplen con realizar un ciclo de estudios preuniversitarios ofrecido por la UNSAAC con rigor académico, se les adjudica una plaza vacante en acto público y conforme al reglamento del CEPRU. Estudiantes que ingresan a la UNSAAC sin el requisito de la Prueba de Concurso de Admisión Ordinario. Plazo de atención: 1 día hábil. Notas: 1.- (*) Solo para verificar su identidad al momento de la Inscripción.",
+   "monto": 300.0,
+   "oficina": "Dirección General de Admisión",
+   "requisitos": [
+    "Certificado de estudios secundarios concluidos (EBR o EBA) en original.",
+    "Presentar Documento Nacional de Identidad DNI (*).",
+    "Haber alcanzado vacante según al Cuadro de Méritos de la Escuela Profesional y con nota aprobatoria.",
+    "Pago por derechos de ingreso."
+   ],
+   "pagina": 87
+  },
+  {
+   "codigo": "SE5100D322",
+   "denominacion": "Ads. Admisión Modalidad Especial: Dos Primeros Puestos de Educación Secundaria",
+   "descripcion": "Procedimiento a través del cual el estudiante que haya ocupado uno de los dos primeros puestos durante sus cinco (5) últimos años de estudios secundarios en el orden de mérito de su Institución Educativa y acreditado por la UGEL, se inscribe en esta Modalidad. Estos postulantes se someten a la Prueba Especial de Aptitudes y Conocimientos; y, según Cuadro de Méritos se les adjudica vacante. Se admite el primer y segundo puestos de los colegios COAR. Plazo de atención: 1 día hábil. Notas: 1.- (*) Solo presentación para acreditar identidad.",
+   "monto": 300.0,
+   "oficina": "Dirección General de Admisión",
+   "requisitos": [
+    "Solicitud de Pre- inscripción (vía internet)",
+    "Presentar Documento Nacional de Identidad DNI (*).",
+    "Certificado de estudios secundarios concluidos en original, con el cuadro de orden de méritos, firmado y sellado por el Director de la Institución Educativa y por la Unidad de Gestión Educativa (UGEL) de su jurisdicción y conforme a las normas del MINEDU.",
+    "Copia Certificada del Acta de Sesión de la Comisión Calificadora de la Institución Educativa de origen del orden de méritos obtenido, firmado y sellado por el Director de la Institución Educativa y por la Unidad de Gestión Educativa (UGEL) de su jurisdicción.",
+    "Pago por derechos de inscripción."
+   ],
+   "pagina": 88
+  },
+  {
+   "codigo": "SE5100D201",
+   "denominacion": "Ads. Proceso de Admisión para estudios de Pregrado. Deportistas Calificados Destacados",
+   "descripcion": "Procedimiento a través del cual el estudiante que concluyó satisfactoriamente estudio de educación secundaria, se inscribe en su condición de ser Deportista Calificado No Profesional Destacado, al haber reunido, los requisitos que establece el IPD y es acreditado por éste, para ocupar una vacante en esta Modalidad, según el porcentaje que se asigna a cada Escuela Profesional en base al número de vacantes del Examen Ordinario, determinado por la Dirección de Admisión. Plazo de atención: 5 días hábiles. Notas: 1.- (*) Solo presentación para acreditar identidad.",
+   "monto": 300.0,
+   "oficina": "Dirección General de Admisión",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Presentar Documento Nacional de Identidad DNI (*).",
+    "Certificado de estudios secundarios concluidos en original.",
+    "Copia de la Ficha Técnica del Registro Nacional del Deporte como deportista afiliado calificado como destacado, otorgada por el Instituto Peruano del Deporte.",
+    "Constancia expedida por el IPD de la propuesta de la respectiva Federación Nacional previa evaluación, según se trate de la disciplina deportiva para su incorporación como estudiante universitario regular.",
+    "Declaración Jurada de no haber accedido a educación superior no universitaria o universitaria haciendo valer su calidad de deportista de alto nivel no profesional.",
+    "Carta de compromiso para representar a la UNSAAC, en competencias deportivas en la que él o ella intervenga.",
+    "Pago por derechos de inscripción."
+   ],
+   "pagina": 90
+  },
+  {
+   "codigo": "SE51001804",
+   "denominacion": "Ads. Proceso de Admisión para estudios de Pregrado. Personas con Discapacidad (**)",
+   "descripcion": "Procedimiento a través del cual, el estudiante que concluyó estudios de educación secundaria, en su condición de Persona con Discapacidad inscrito en el Registro Nacional de la Persona con Discapacidad, organizado y actualizado por el Consejo Nacional para la Integración de la Persona con Discapacidad- CONADIS , se inscribe en esta modalidad especial para ocupar una plaza reservada según el porcentaje asignado conforme a Ley. Plazo de atención: 5 días hábiles. Notas: 1.- (*) Solo para verificar su identidad al momento de la Inscripción. 2.- (**) La fiscalización posterior se realiza obligatoriamente para quien alcance la vacante.",
+   "monto": 300.0,
+   "oficina": "Dirección General de Admisión",
+   "requisitos": [
+    "Solicitud dirigida al Rector .",
+    "Presentar Documento Nacional de Identidad DNI(*).",
+    "Certificado de estudios secundarios concluidos (EBR o EBA) en original.",
+    "Certificado de Discapacidad expedido por una Institución del Ministerio de Salud, reconocida por Ley y Resolución Ejecutiva de Inscripción actualizada en el Registro Nacional de la Persona con Discapacidad – CONADIS.",
+    "Declaración Jurada de no haber accedido a educación superior no universitaria o universitaria haciendo valer su calidad de Persona con Discapacidad.",
+    "Certificado electrónico de carecer de antecedentes penales.",
+    "Pago por derechos de inscripción."
+   ],
+   "pagina": 92
+  },
+  {
+   "codigo": "SE51009AF8",
+   "denominacion": "Ads. Proceso de Admisión para estudios de Pregrado. Víctimas de Terrorismo (**)",
+   "descripcion": "Procedimiento a través del cual las víctimas del terrorismo, conforme a normatividad sustantiva, que cuenten con el Certificado de Acreditación expedido por el Consejo de Reparaciones, pueden inscribirse para alcanzar una vacante mediante esta Modalidad Especial para que rindan una prueba especial y por única vez. Plazo de atención: 5 días hábiles. Notas: 1.- (**) La fiscalización posterior se realiza obligatoriamente para quien alcance la vacante.",
+   "monto": 0.0,
+   "oficina": "Dirección General de Admisión",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Certificado de estudios secundarios concluidos (EBR o EBA) en original.",
+    "Certificado de acreditación expedido por el Consejo de Reparaciones que reconozca como beneficiario del régimen indemnizatorio al postulante.",
+    "Certificado electrónico de no tener antecedentes penales.",
+    "Declaración Jurada de no haber accedido a educación superior no universitaria o universitaria haciendo valer su derecho de Víctima del Terrorismo."
+   ],
+   "pagina": 94
+  },
+  {
+   "codigo": "SE5100E051",
+   "denominacion": "Ads. Proceso de Admisión para estudios de Pregrado. Convenios Aprobados por Consejo Universitario. (***)",
+   "descripcion": "Procedimiento a través del cual los estudiantes pertenecientes a comunidades nativas amazónicas o de extrema pobreza, que hayan ocupado el primer o segundo lugar de estudios secundarios en Institución Educativa del ámbito de su comunidad nativa de origen o cercano y acreditado por Organismo Nativo, solicitan inscripción en esta Modalidad Especial para ocupar una vacante señalada por la UNSAAC, en cumplimiento al fin Inclusión Social y previo Convenio Marco aprobado por Consejo Universitario. Se admite la inscripción para Escuelas Profesionales contempladas en el Convenio Marco. Plazo de atención: 5 días hábiles. Notas: 1.- (***) Se admite a Escuelas Profesionales contempladas en el Convenio.",
+   "monto": 300.0,
+   "oficina": "Dirección General de Admisión",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Partida de Nacimiento Original (**).",
+    "Certificado de estudios secundarios concluidos en original donde acredite haber realizado los cinco años de estudios en la comunidad nativa de origen o cercana a ella.",
+    "Documento que acredite haber ocupado el primer o segundo lugar a nivel de su comunidad nativa de origen.",
+    "Declaración Jurada de no haber accedido a educación superior no universitaria o universitaria haciendo valer su derecho de pertenecer a organizaciones nativas.",
+    "Documento de acreditación de residencia o pertenencia a una de las Comunidades representadas por el Organismo Nativo.",
+    "Pago por derechos de inscripción."
+   ],
+   "pagina": 96
+  },
+  {
+   "codigo": "SE51003A9E",
+   "denominacion": "Constancia de Ingreso",
+   "descripcion": "Procedimiento a través del cual el postulante que alcanza una vacante en una determinada Escuela Profesional, por las diferentes modalidades de Admisión, solicita Constancia de Ingreso. Plazo de atención: 1 día hábil.",
+   "monto": 15.0,
+   "oficina": "Dirección General de Admisión",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Pago por derechos de constancia."
+   ],
+   "pagina": 98
+  },
+  {
+   "codigo": "SE5100F2C7",
+   "denominacion": "Duplicado de Carné de Postulante",
+   "descripcion": "Procedimiento a través del cual el postulante a Examen de Admisión a la UNSAAC, solicita Duplicado de Carné de Postulante y/o Constancia de Postulante por pérdida. Requisito indispensable que lo acredita para rendir la prueba respectiva. Este documento es expedido por la Dirección General de Admisión. Plazo de atención: 1 día hábil.",
+   "monto": 15.0,
+   "oficina": "Dirección General de Admisión",
+   "requisitos": [
+    "Pago por derechos de duplicado de carné."
+   ],
+   "pagina": 99
+  },
+  {
+   "codigo": "SE51004F74",
+   "denominacion": "Matrícula de Ingresante",
+   "descripcion": "Procedimiento a través del cual el ingresado admitido a la UNSAAC, realiza su matrícula al grupo correspondiente de Estudios Generales, previo pago por dicho derecho. Plazo de atención: 1 día hábil.",
+   "monto": 113.0,
+   "oficina": "Decanato de la Facultad",
+   "requisitos": [
+    "Registrar matricula vía internet (Centro de Cómputo)",
+    "Constancia de vacunación de Hepatitis \"B\" ingresantes a la Escuela Profesional de Medicina Humana.",
+    "Pago por derechos de: · Examen Médico S/.70.00 · Carné universitario S/.17.00 · Carné de Biblioteca S/.6.00 · Matrícula S/.20.00"
+   ],
+   "pagina": 100
+  },
+  {
+   "codigo": "SE5100DB61",
+   "denominacion": "Matrícula de Alumnos Regulares",
+   "descripcion": "Procedimiento a través del cual el estudiante regular selecciona las asignaturas del Plan de Estudios que le corresponde llevar en el semestre respectivo. Matrícula, acto formal y voluntario que confiere la calidad de estudiante de la UNSAAC. Plazo de atención: 1 día hábil. Notas: 1.- PAGO POR DERECHO DE TRAMITACIÓN : Según escala",
+   "monto": 20.0,
+   "oficina": "Decanato de la Facultad",
+   "requisitos": [
+    "Figurar en el sistema como alumno regular.",
+    "No ser deudor de ninguna dependencia de la UNSAAC",
+    "Pago por derechos de matrícula según escala: · Escala \"A\" Invictos S/. 20.00 · Escala \"B\": Por una asignatura desaprobada por crédito: S/. 2.50 Por 02 asignaturas desaprobadas por crédito: S/. 4.50 Por 03 asignaturas desaprobadas a más por crédito S/. 8.50 · Escala \"C\" Estudiantes que desaprobaron todas las asignaturas o no se presentaron a ninguna evaluación en un semestre o más por crédito: S/. 12.50"
+   ],
+   "pagina": 102
+  },
+  {
+   "codigo": "SE5100EA8B",
+   "denominacion": "Matrícula de Alumno con Traslado Externo",
+   "descripcion": "Procedimiento a través del cual, el estudiante regular de una determinada Escuela Profesional de una universidad del país o del extranjero, solicita su traslado externo, el mismo que ha sido aceptado mediante acto administrativo que autoriza su matrícula. Plazo de atención: 1 día hábil.",
+   "monto": 800.0,
+   "oficina": "Decanato de la Facultad",
+   "requisitos": [
+    "Formato de matrícula llenado y visado por el Director de la Escuela Profesional",
+    "Copia simple de la resolución que aprueba el traslado.",
+    "Pago por derechos de matrícula."
+   ],
+   "pagina": 104
+  },
+  {
+   "codigo": "SE510040F5",
+   "denominacion": "Matrícula Especial que no conlleva a la obtención de Título Profesional (*)",
+   "descripcion": "Procedimiento a través del cual estudiantes universitarios, egresados, bachilleres o profesionales y estudiantes de otras universidades por convenio o movilidad estudiantil, se pueden matricular hasta 22 créditos y solo pueden obtener certificado de estudios. Montos: Estudiantes de la UNSAAC, por crédito: S/ 2.50; Estudiantes de otras universidades, por crédito: S/ 4.50; Egresados, por crédito: S/ 8.50; Estudiantes Extranjeros, por crédito: S/ 12.50. Plazo de atención: 5 días hábiles. Notas: 1.- (*) Podrán matricularse hasta 22 créditos y solo pueden obtener certificado de estudios.",
+   "monto": 2.5,
+   "oficina": "Decanato de la Facultad",
+   "requisitos": [
+    "Solicitud dirigida al Rector, indicando los cursos de acuerdo al catálogo de asignaturas que se ofrecen en el semestre.",
+    "Número de DNI, pasaporte o carné de extranjería.",
+    "Copia de los documentos académicos que acrediten estudios realizados, grado ó título profesional obtenido.",
+    "Pago por derechos de matrícula según escala: · Estudiantes de la UNSAAC, por crédito S/. 2.50 · Estudiantes de otras universidades, por crédito S/. 4.50 · Egresados, por crédito S/. 8.50 · Estudiantes Extranjeros, por crédito S/. 12.50"
+   ],
+   "pagina": 106
+  },
+  {
+   "codigo": "SE510037B6",
+   "denominacion": "Matrícula de Graduados o Titulados",
+   "descripcion": "Procedimiento a través del cual el graduado o titulado que alcanza vacante en la Modalidad Especial de Admisión: Graduado y Titulado, registra matrícula previa asignación del código de estudiante que realiza el Centro de Cómputo y mediante resolución del Decano de la Facultad, quién autoriza la matrícula respectiva. Matrícula, acto formal y voluntario que confiere la calidad de estudiante de la UNSAAC. Plazo de atención: 1 día hábil.",
+   "monto": 545.0,
+   "oficina": "Decanato de la Facultad",
+   "requisitos": [
+    "Copia simple de la Resolución de Adjudicación de Vacante.",
+    "Formato de matrícula llenado y visado por el Director de la Escuela Profesional.",
+    "Pago por derechos de matrícula."
+   ],
+   "pagina": 108
+  },
+  {
+   "codigo": "SE5100D179",
+   "denominacion": "Reinicio de Estudios",
+   "descripcion": "Procedimiento a través del cual el estudiante que dejó súbitamente sus estudios no matriculándose en más de dos semestres hasta un límite de 06 semestres desea recuperar la condición de alumno regular y continuar estudios. Plazo de atención: 5 días hábiles. Notas: 1.- Pago por derechos de reinicio de estudios: S/ 22.00 Por Semestre.",
+   "monto": 22.0,
+   "oficina": "Decanato de la Facultad",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Constancia de notas del último semestre cursado.",
+    "Pago por derechos de reinicio de estudios",
+    "Si el caso lo requiere, presentar la constancia de homologación o convalidación"
+   ],
+   "pagina": 110
+  },
+  {
+   "codigo": "SE51004D55",
+   "denominacion": "Certificado de Estudios",
+   "descripcion": "Procedimiento a través del cual el estudiante solicita su certificado de estudios, documento que proporciona información oficial sobre los promedios finales de las asignaturas del Plan de Estudios, cursadas por el estudiante en su Escuela Profesional. Se expide por semestre académico. Plazo de atención: 2 días hábiles.",
+   "monto": 9.0,
+   "oficina": "Decanato de la Facultad",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Fotografías tamaño carné a color de acuerdo al número de hojas.",
+    "Ficha de seguimiento académico",
+    "Pago por derechos de certificado: · Por Semestre a partir del año 1985 S/. 9.00 · Por Semestre desde el año 1974 a 1984 S/. 21.00 · Por año antes de 1974 S/. 76.00"
+   ],
+   "pagina": 112
+  },
+  {
+   "codigo": "SE51002B1A",
+   "denominacion": "Carta de Presentación de Decano",
+   "descripcion": "Procedimiento a través del cual, se expide Carta de Presentación de Decano para realizar prácticas pre profesionales, al alumno que lo solicite. Plazo de atención: 1 día hábil.",
+   "monto": 10.0,
+   "oficina": "Decanato de la Facultad",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Ficha de seguimiento académico.",
+    "Pago por derechos de Tramite."
+   ],
+   "pagina": 114
+  },
+  {
+   "codigo": "SE51008F61",
+   "denominacion": "Constancia de Estudios",
+   "descripcion": "Procedimiento a través del cual el administrado, solicita la expedición de dicho documento, que acredita su condición de estudiante. Plazo de atención: 1 día hábil.",
+   "monto": 15.0,
+   "oficina": "Decanato de la Facultad",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Constancia de matrícula.",
+    "Pago por derechos de trámite."
+   ],
+   "pagina": 115
+  },
+  {
+   "codigo": "SE5100B580",
+   "denominacion": "Constancia de Créditos Acumulados o de Egresado",
+   "descripcion": "Procedimiento a través del cual el administrado, solicita la expedición de dicho documento, para acreditar su situación académica. Plazo de atención: 1 día hábil.",
+   "monto": 12.0,
+   "oficina": "Dirección del Centro de Computo",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Ficha de Seguimiento Académico.",
+    "Pago por derechos de constancia."
+   ],
+   "pagina": 117
+  },
+  {
+   "codigo": "SE510073ED",
+   "denominacion": "Constancia de Tercio, Quinto y Décimo Superior",
+   "descripcion": "Procedimiento a través del cual, se deja constancia del orden de mérito basado en el promedio aritmético de semestre académico concluido, ocupado por el estudiante. Plazo de atención: 3 días hábiles.",
+   "monto": 15.0,
+   "oficina": "Decanato de la Facultad",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Informe del Centro de Cómputo del Cuadro de Promedio Aritmético del semestre académico concluido.",
+    "Pago por derechos de constancia."
+   ],
+   "pagina": 119
+  },
+  {
+   "codigo": "SE5100DCFE",
+   "denominacion": "Constancia de no ser deudor a la Universidad",
+   "descripcion": "Procedimiento a través del cual, se establece la existencia de alguna carencia pendiente de pago, o bien utilizado no devuelto y que el administrado necesita poseer para realizar trámites de su interés. Plazo de atención: 1 día hábil.",
+   "monto": 15.0,
+   "oficina": "Dirección del Centro de Computo",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Pago por derechos de constancia."
+   ],
+   "pagina": 121
+  },
+  {
+   "codigo": "SE5100C57C",
+   "denominacion": "Duplicado de Constancia de Matrícula",
+   "descripcion": "Procedimiento a través del cual el administrado, solicita la expedición del duplicado de dicho documento, que acredita su condición de estudiante, para trámites que viera por conveniente. Plazo de atención: 1 día hábil.",
+   "monto": 8.0,
+   "oficina": "Dirección del Centro de Computo",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Pago por derechos de duplicado de constancia."
+   ],
+   "pagina": 123
+  },
+  {
+   "codigo": "SE510014AE",
+   "denominacion": "Duplicado de Constancia de Notas",
+   "descripcion": "Procedimiento a través del cual el administrado, solicita la expedición de dicho documento, que acredita su condición de estudiante, para trámites que viera por conveniente. Plazo de atención: 1 día hábil.",
+   "monto": 8.0,
+   "oficina": "Dirección del Centro de Computo",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Pago por derechos de duplicado de constancia de notas."
+   ],
+   "pagina": 125
+  },
+  {
+   "codigo": "SE51001442",
+   "denominacion": "Duplicado de Acta de Evaluación",
+   "descripcion": "Procedimiento a través del cual el docente que regenta una asignatura, solicita Duplicado de Acta de Evaluación con autorización escrita del Director del Departamento Académico, para enmendar errores u omisiones. Plazo de atención: 1 día hábil.",
+   "monto": 20.0,
+   "oficina": "Dirección del Centro de Computo",
+   "requisitos": [
+    "Pago por derechos de duplicado de Acta.",
+    "Autorización escrita del Director de Departamento Académico."
+   ],
+   "pagina": 127
+  },
+  {
+   "codigo": "SE510080D9",
+   "denominacion": "Certificación de Diploma Original",
+   "descripcion": "Procedimiento a través del cual el Secretario General de la UNSAAC certifica el Diploma original, solicitado por el interesado, para trámites de su interés. Plazo de atención: 1 día hábil.",
+   "monto": 20.0,
+   "oficina": "Secretaría General",
+   "requisitos": [
+    "Diploma Original",
+    "Pago por derechos de certificación"
+   ],
+   "pagina": 129
+  },
+  {
+   "codigo": "SE5100FD64",
+   "denominacion": "Certificación de Copia de Diploma",
+   "descripcion": "Procedimiento a través del cual el Secretario General de la UNSAAC certifica la copia de Diploma, solicitado por el graduado, para trámites de índole personal. Plazo de atención: 1 día hábil.",
+   "monto": 4.0,
+   "oficina": "Secretaría General",
+   "requisitos": [
+    "Diploma Original solo para verificar.",
+    "Copia simple del Diploma.",
+    "Pago por derechos de certificación."
+   ],
+   "pagina": 130
+  },
+  {
+   "codigo": "SE5100E4E4",
+   "denominacion": "Ficha de Seguimiento Académico",
+   "descripcion": "Procedimiento a través del cual, el estudiante obtiene el reporte del código, categoría de las asignaturas y notas cursadas por semestre académico, de acuerdo al Plan de Estudios. Documento emitido por el Centro de Cómputo. Plazo de atención: 1 día hábil.",
+   "monto": 4.0,
+   "oficina": "Centro de Cómputo",
+   "requisitos": [
+    "Pago por derechos de ficha de seguimiento."
+   ],
+   "pagina": 132
+  },
+  {
+   "codigo": "SE510018CA",
+   "denominacion": "Carné Universitario",
+   "descripcion": "Procedimiento a través del cual la Dirección de Registro y Servicios Académicos, hace entrega del Carné Universitario emitido para alumnos de matrícula vigente. Documento que acredita su condición de estudiante de la UNSAAC. Plazo de atención: 30 días hábiles.",
+   "monto": 12.6,
+   "oficina": "Dirección de Registros y Servicios Académicos",
+   "requisitos": [
+    "Tener matrícula vigente.",
+    "Imagen digitalizada con las siguientes características: · Imagen a color con fondo blanco. · Tomada de frente, sin gorra y sin gafas o lentes de color oscuro · Nombre del archivo: Código del estudiante · Extensión: .jpg · Dimensiones: 240 x 288 pixeles. · Resolución mínima de 300 dpi · Tamaño del archivo, no mayor a 50 Kb. · Sin sellos ni enmendaduras. · La imagen debe enfocarse en el rostro del estudiante a partir de los hombros · No mostrar medio cuerpo.",
+    "La imagen digitalizada y el recibo de pago escaneado, enviar vía correo electrónico a la dirección: servicios.académicos@unsaac.edu.pe. Desde su correo institucional",
+    "Pago por derechos de carné universitario."
+   ],
+   "pagina": 134
+  },
+  {
+   "codigo": "SE510018D2",
+   "denominacion": "Duplicado de Carné Universitario",
+   "descripcion": "Procedimiento a través del cual el estudiante, solicita duplicado de Carné Universitario por pérdida o sustracción. Requisito indispensable para hacer uso del servicio de transporte en lo que respecta a Pasaje Universitario y para que se le reconozca como estudiante de pregrado de la UNSAAC. Este documento es solicitado y distribuido por la Dirección de Registro y Servicios Académicos. Plazo de atención: 30 días hábiles.",
+   "monto": 12.6,
+   "oficina": "Dirección de Registros y Servicios Académicos",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Declaración Jurada por pérdida o sustracción de Carné Universitario.",
+    "Pago por duplicado de carné."
+   ],
+   "pagina": 136
+  },
+  {
+   "codigo": "SE5100706D",
+   "denominacion": "Copia Visada de Sílabos",
+   "descripcion": "Procedimiento a través del cual, el administrado solicita la expedición de sílabo visado, para los fines que viere por conveniente. Sílabo es el documento que contiene toda la información necesaria sobre la asignatura: objetivos, contenidos, secuencia didáctica, metodologías, mecanismos de evaluación y referencias bibliográficas. Plazo de atención: 1 día hábil.",
+   "monto": 5.0,
+   "oficina": "Dirección de Registros y Servicios Académicos",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Pago por sílabos."
+   ],
+   "pagina": 138
+  },
+  {
+   "codigo": "SE51004AB9",
+   "denominacion": "Carné de Biblioteca",
+   "descripcion": "Procedimiento a través del cual se otorga Carné de Lector de Biblioteca a los alumnos regulares de la UNSAAC, para hacer uso de este servicio. Plazo de atención: 1 día hábil.",
+   "monto": 6.0,
+   "oficina": "Dirección de Biblioteca Central",
+   "requisitos": [
+    "Pago por derechos de carné."
+   ],
+   "pagina": 140
+  },
+  {
+   "codigo": "SE51002AD0",
+   "denominacion": "Duplicado carné de Biblioteca para alumnos regulares",
+   "descripcion": "Procedimiento a través del cual se otorga Duplicado de Carné de Lector de Biblioteca al usuario de dicho servicio, por causas de pérdida o deterioro. Plazo de atención: 1 día hábil.",
+   "monto": 8.0,
+   "oficina": "Dirección de Biblioteca Central",
+   "requisitos": [
+    "Formato de Biblioteca Central llenado.",
+    "Declaración Jurada de pérdida de carné de Biblioteca.",
+    "Pago por derechos de duplicado de carné de Biblioteca."
+   ],
+   "pagina": 142
+  },
+  {
+   "codigo": "SE51008E52",
+   "denominacion": "Carné de Biblioteca para Egresados",
+   "descripcion": "Procedimiento a través del cual se otorga Carné de Lector de Biblioteca al egresado de la UNSAAC, para hacer uso de este servicio. Plazo de atención: 1 día hábil. Notas: 1.- (*) Solo para verificar identidad.",
+   "monto": 9.0,
+   "oficina": "Dirección de Biblioteca Central",
+   "requisitos": [
+    "Llenar formato de Biblioteca Central.",
+    "Presentar Documento Nacional de Identidad (DNI)*",
+    "Copia de DNI del garante.",
+    "Pago por derechos de carné."
+   ],
+   "pagina": 144
+  },
+  {
+   "codigo": "SE5100CE66",
+   "denominacion": "Carné de Biblioteca para Docentes o Administrativos",
+   "descripcion": "Procedimiento a través del cual se otorga Carné de Lector de Biblioteca al personal docente y administrativo de la UNSAAC, para hacer uso de este servicio. Plazo de atención: 1 día hábil. Notas: 1.- (*) Solo para verificar su identidad.",
+   "monto": 9.0,
+   "oficina": "Dirección de Biblioteca Central",
+   "requisitos": [
+    "Llenar el Formato de Biblioteca Central.",
+    "Presentar Documento Nacional de Identidad (DNI)*",
+    "Pago por derechos de carné."
+   ],
+   "pagina": 146
+  },
+  {
+   "codigo": "SE51007FF3",
+   "denominacion": "Carné de Biblioteca para Docentes Contratados",
+   "descripcion": "Carné de Biblioteca para Docentes Contratado Plazo de atención: 1 día hábil. Notas: 1.- (*) Solo para verificar su identidad.",
+   "monto": 9.0,
+   "oficina": "Dirección de Biblioteca Central",
+   "requisitos": [
+    "Formato llenado de Biblioteca Central.",
+    "Presentar Documento Nacional de Identidad (DNI)*",
+    "Copia de DNI del garante.",
+    "Pago por derechos de carné."
+   ],
+   "pagina": 148
+  },
+  {
+   "codigo": "SE510075F4",
+   "denominacion": "Atención a Visitantes",
+   "descripcion": "Procedimiento a través del cual se brinda la atención en sala a visitantes acreditados, para hacer uso del acervo bibliográfico de la UNSAAC (no aplica a documentación original histórica). Plazo de atención: 1 día hábil.",
+   "monto": 0.0,
+   "oficina": "Dirección de Biblioteca Central",
+   "requisitos": [
+    "Documento de Identidad (pasaporte o cané de extranjería).",
+    "Documento de acreditación de la Institución a la que pertenece."
+   ],
+   "pagina": 150
+  },
+  {
+   "codigo": "SE51006397",
+   "denominacion": "Pase para Escolares",
+   "descripcion": "Procedimiento a través del cual, los escolares tienen acceso a los servicios que brinda la Biblioteca Central, con atención en sala. Plazo de atención: 1 día hábil.",
+   "monto": 0.0,
+   "oficina": "Dirección de Biblioteca Central",
+   "requisitos": [
+    "DNI o carné de estudiante, para verificar su identidad."
+   ],
+   "pagina": 151
+  },
+  {
+   "codigo": "SE5100E38E",
+   "denominacion": "Rectificación de Nombre en Base de Datos del Centro de Computo",
+   "descripcion": "Procedimiento a través del cual, el administrado solicita rectificación de nombre al estar errado en Base de Datos del Centro de Cómputo. Corrección que se realiza de acuerdo a DNI. Plazo de atención: 5 días hábiles.",
+   "monto": 12.0,
+   "oficina": "Dirección de Sistemas de Información",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Número del Documento Nacional de Identidad DNI.",
+    "Pago por derechos de tramite."
+   ],
+   "pagina": 152
+  },
+  {
+   "codigo": "SE510057CA",
+   "denominacion": "Nombramiento de Asesor e inscripción de Tema de Tesis o Trabajo de Investigación",
+   "descripcion": "Procedimiento a través del cual el aspirante al Título Profesional inscribe su Plan de Tesis o Trabajo de Investigación y solicita nombramiento de Asesor, quién es un profesor especialista en el tema de tesis elegido para la orientación y desarrollo del mismo, según esquema reglamentado (Plan de Tesis que pueden ir desarrollando los estudiantes matriculados que cursan el sétimo o ulterior semestre de estudios regulares). Plazo de atención: 5 días hábiles. Notas: 1.- (***) solo para los alumnos que tienen más del 80% de créditos aprobados del Plan Curricular de la Escuela Profesional.",
+   "monto": 30.0,
+   "oficina": "Decanato de la Facultad",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Dos ejemplares del Plan de Tesis refrendado por el Asesor.",
+    "Carta de Aceptación del Asesor.",
+    "Ficha de Seguimiento Académico (***)",
+    "Pago por derechos de trámite."
+   ],
+   "pagina": 154
+  },
+  {
+   "codigo": "SE5100CBB9",
+   "denominacion": "Nombramiento de Dictaminadores de Tesis",
+   "descripcion": "Procedimiento a través del cual el trabajo de tesis es evaluado por los dictaminadores nombrados por Resolución del Decano, quienes emiten de manera individual informe fundamentado sobre la suficiencia y cumplimiento de los estándares de investigación propuesta, que permite establecer si el trabajo presentado está o no en condiciones de ser defendible en acto público. Plazo de atención: 5 días hábiles. Notas: 1.- (*) La Tesis debe ser sometida al Sistema Antiplagio, para el otorgamiento del certificado correspondiente",
+   "monto": 28.0,
+   "oficina": "Decanato de la Facultad",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Informe del Asesor",
+    "Resolución de Aprobación de Expediente de Título.",
+    "02 ejemplares de tesis anillado.",
+    "Certificado de Originalidad de la Tesis , firmado por el Asesor (*).",
+    "Pago por derechos de trámite."
+   ],
+   "pagina": 156
+  },
+  {
+   "codigo": "SE5100E625",
+   "denominacion": "Determinación de Fecha, Hora y Lugar para Sustentación de Tesis o Examen de Suficiencia Profesional o Examen por Servicios a Nivel Profesional",
+   "descripcion": "Plazo de atención: 5 días hábiles.",
+   "monto": 30.0,
+   "oficina": "Decanato de la Facultad",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Copia de la Resolución de Aprobación de Dictamen de Tesis.",
+    "05 ejemplares de tesis o dos ejemplares de informe técnico según modalidad optada por el graduado. · En caso de la Modalidad de Suficiencia Profesional: Desarrollo del Temario (Examen escrito u oral) solo en forma individual ante jurado.",
+    "Pago por derechos de trámite"
+   ],
+   "pagina": 158
+  },
+  {
+   "codigo": "SE510085A1",
+   "denominacion": "Rotulado de Diploma de Título Profesional",
+   "descripcion": "Procedimiento a través del cual, la UNSAAC emite el diploma de Título Profesional en el cual se consigna toda la información requerida mediante reglamento respectivo, así como se le asigna el código de barras y número correlativo con el objetivo de realizar su inscripción en SUNEDU, luego de que el titulado levante las observaciones y hace entrega de ejemplares de Tesis empastadas. Plazo de atención: 20 días hábiles.",
+   "monto": 102.0,
+   "oficina": "Decanato de la Facultad",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Dos fotografías a color tamaño carné de 4 cm de alto x 3 cm de ancho (terno oscuro y camisa blanca).",
+    "Dos ejemplares de Tesis empastada (Uno para la Biblioteca Especializada de la Escuela Profesional correspondiente y Otro para el Repositorio Institucional).",
+    "Constancia de Depósito del Repositorio Institucional (Previa entrega de un ejemplar de Tesis empastada más un CD).",
+    "Pago por derechos de rotulado de diploma."
+   ],
+   "pagina": 160
+  },
+  {
+   "codigo": "SE510053AA",
+   "denominacion": "Duplicado de diplomas de grado o título: Por Motivo de Pérdida del Original",
+   "descripcion": "Plazo de atención: 30 días hábiles. Notas: 1.- (*) El monto cubre el costo de la publicación en el Diario Oficial el Peruano.",
+   "monto": 1003.0,
+   "oficina": "Rectorado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Constancia de la Denuncia Policial.",
+    "Constancia de inscripción de grado o título expedida por el Registro Nacional de Grados y Títulos - SUNEDU (Constancia de inscripción en línea).",
+    "Número de Resolución que confiere el grado académico, título profesional, título de segunda especialidad, según sea el caso.",
+    "Dos fotografías a color tamaño pasaporte (terno oscuro y camisa blanca).",
+    "Pago por derechos de duplicado de Diploma. (*)."
+   ],
+   "pagina": 162
+  },
+  {
+   "codigo": "SE5100BC2C",
+   "denominacion": "Duplicado de diplomas de grado o título: Por motivo de Deterioro o Mutilación del Diploma Original",
+   "descripcion": "Plazo de atención: 30 días hábiles. Notas: 1.- (*) El monto cubre el costo de la publicación en el Diario Oficial el Peruano.",
+   "monto": 1003.0,
+   "oficina": "Rectorado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Diploma original deteriorado o mutilado.",
+    "Constancia de inscripción de grado o título expedida por el Registro Nacional de Grados y Títulos - SUNEDU (Constancia de inscripción en línea).",
+    "Número de Resolución que confiere el grado académico, título profesional, título de segunda especialidad, según sea el caso.",
+    "Dos fotografías a color tamaño pasaporte (terno oscuro y camisa blanca).",
+    "Pago por derechos de duplicado de Diploma. (*)."
+   ],
+   "pagina": 164
+  },
+  {
+   "codigo": "SE5100ACA6",
+   "denominacion": "Anotación Marginal en diploma de Grados Académicos, Título Profesional y Título de Segunda Especialidad",
+   "descripcion": "Procedimiento a través del cual el graduado puede contar con su Diploma de Grado Académico, Título Profesional o Título de Segunda Especialidad Profesional, con la información correcta, subsanándose los errores que existieron en el original. Plazo de atención: 20 días hábiles.",
+   "monto": 31.0,
+   "oficina": "Rectorado",
+   "requisitos": [
+    "Solicitud dirigida al Rector, peticionando la anotación marginal en el diploma de grado académico, título profesional o título de segunda especialidad incluyendo los datos a corregir.",
+    "Copia de la Resolución Rectoral que dispone la corrección de errores o rectificación de nombre.",
+    "Constancia de inscripción de grados y títulos expedida por el Registro Nacional de Grados y Títulos de la SUNEDU (Constancia de inscripción en línea).",
+    "Diploma original de Grado Académico, Título Profesional o Título de Segunda Especialidad.",
+    "Pago por derechos correspondientes."
+   ],
+   "pagina": 166
+  },
+  {
+   "codigo": "SE510003FA",
+   "denominacion": "Proceso de Admisión a Maestrías",
+   "descripcion": "Procedimiento a través del cual el Bachiller o Titulado, se inscribe para postular a una Maestría en la Escuela de Posgrado. Plazo de atención: 1 día hábil. Notas: 1.- (*) El formato de solicitud de inscripción del postulante, formatos de declaraciones juradas y modelo de perfil se publican en la página web de la Escuela de Posgrado – postgrado@unsaac.edu.pe",
+   "monto": 313.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "Solicitud de Pre-inscripción vía internet(*) .",
+    "Copia de diploma de Grado de Bachiller.",
+    "Perfil de investigación. (*).",
+    "Declaración Jurada de : Capacidad de pago, no ser deudor a la Escuela de Posgrado y veracidad y exactitud de información escrita en la solicitud de inscripción del postulante. (*).",
+    "Pago por derechos de inscripción."
+   ],
+   "pagina": 168
+  },
+  {
+   "codigo": "SE5100A8DF",
+   "denominacion": "Proceso de Admisión a Doctorados",
+   "descripcion": "Procedimiento a través del cual el Titulado en maestría, pueden postular a realizar estudios de Doctorado de la Escuela de Posgrado. Plazo de atención: 1 día hábil. Notas: 1.- (*) El formato de solicitud de inscripción del postulante, formatos de declaraciones juradas y modelo de perfil se publican en la página web de la Escuela de Posgrado – postgrado@unsaac.edu.pe",
+   "monto": 313.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "Solicitud de Pre-inscripción vía internet(*)",
+    "Copia de diploma de Grado de Maestro.",
+    "Perfil de investigación. (*)",
+    "Declaración Jurada de : capacidad de pago, de no ser deudor a la Escuela de Posgrado y de veracidad y exactitud de información escrita en la solicitud de inscripción del postulante (*)",
+    "Pago por derechos de inscripción."
+   ],
+   "pagina": 170
+  },
+  {
+   "codigo": "SE51002D8F",
+   "denominacion": "Matrícula y Derechos de Enseñanza en Maestría",
+   "descripcion": "Procedimiento a través del cual, el postulante que ha alcanzado una plaza vacante para una maestría de la Escuela de Posgrado, activa su matrícula previa generación de código por el Centro de Cómputo y pago por dicho derecho e ingreso de asignaturas que forman parte del Plan de Estudios. Plazo de atención: 1 día hábil. Notas: 1.- (**) Los derechos de matrícula y enseñanza, están establecidos en el cronograma de pagos firmado por el ingresante.",
+   "monto": 6000.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "Constancia de ingreso.",
+    "No ser deudor a la Escuela de Posgrado",
+    "Pagos según cronograma (**). · Derechos de Matrícula: S/. 400.00 por semestre · Derechos de Enseñanza: S/. 5,200.00 · Pago bimestral S/. 1,300.00"
+   ],
+   "pagina": 172
+  },
+  {
+   "codigo": "SE5100FD85",
+   "denominacion": "Matrícula y Derechos de Enseñanza en Doctorados",
+   "descripcion": "Procedimiento a través del cual, el postulante que ha alcanzado una plaza vacante para un doctorado de la Escuela de Posgrado, activa su matrícula previa generación de código por el Centro de Cómputo y pago por dicho derecho e ingreso de asignaturas que forman parte del Plan de Estudios. Plazo de atención: 1 día hábil. Notas: 1.- (**) Los derechos de matrícula y enseñanza, están establecidos en el cronograma de pagos firmado por el ingresante.",
+   "monto": 11200.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "Constancia de ingreso.",
+    "No ser deudor por ningún concepto a la Escuela de Posgrado.",
+    "Pagos según cronograma (**)."
+   ],
+   "pagina": 174
+  },
+  {
+   "codigo": "SE5100C76A",
+   "denominacion": "Reinicio de Estudios en Maestría o Doctorado",
+   "descripcion": "Procedimiento a través del cual el estudiante que dejó súbitamente sus estudios no matriculándose, dese recuperar la condición de alumno regular y continuar estudios matriculándose en cualquier momento del período programado por la Escuela de Posgrado. Plazo de atención: 7 días hábiles.",
+   "monto": 54.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Pago por derecho de reinicio de estudios ."
+   ],
+   "pagina": 176
+  },
+  {
+   "codigo": "SE510036E7",
+   "denominacion": "Homologación de Asignaturas en Maestría o Doctorado",
+   "descripcion": "Procedimiento a través del cual se realiza el reconocimiento traducido en número de créditos de los estudios realizados por el estudiante en determinada asignatura aprobada por otra que tiene diferente denominación vigente en el Plan de Estudios, ya sea por traslado interno, de una maestría o doctorado a otra o cambio de sistema curricular en la misma maestría o doctorado. Plazo de atención: 7 días hábiles.",
+   "monto": 255.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Certificado de estudios de maestría o doctorado.",
+    "Pago por derechos de homologación."
+   ],
+   "pagina": 178
+  },
+  {
+   "codigo": "SE510087F6",
+   "denominacion": "Cursos Dirigidos en Maestría o Doctorado",
+   "descripcion": "Procedimiento a través del cual se brinda facilidad al estudiante para completar el Plan de Estudios con los créditos exigidos y matricularse en ciclo que no se ofrece la o las asignaturas. Este procedimiento es necesario para el estudiante en situación de egresar. Plazo de atención: 7 días hábiles. Notas: 1.- Pago por derechos de curso dirigido por asignatura: S/. 256.00 Por asignatura de Maestría.",
+   "monto": 256.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Pago por derechos de curso dirigido por asignatura ."
+   ],
+   "pagina": 180
+  },
+  {
+   "codigo": "SE51007460",
+   "denominacion": "Inscripción del Proyecto de Tesis y Nombramiento de Asesor en Maestría o Doctorado",
+   "descripcion": "Procedimiento a través del cual el aspirante a optar al grado de maestro o doctor presenta e inscribe su proyecto de tesis y nombramiento de asesor. El asesor es un profesor especialista en el tema de tesis elegido, para la orientación y desarrollo del mismo, según esquema aprobado por la Escuela de Posgrado. Plazo de atención: 7 días hábiles. Notas: 1.- (*) Descargar formato de estructura en el Link http://postgrado.unsaac.edu.pe (**) Descargar Anexos en el Link http://postgrado.unsaac.edu.pe",
+   "monto": 50.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Un ejemplar anillado del Proyecto de Tesis para Maestría o Doctorado, refrendado por el Asesor (*)",
+    "Carta escrita de aceptación por el asesor.",
+    "Hoja de rúbrica con la evaluación favorable del proyecto de tesis firmado por el Asesor (**)",
+    "Pago por derechos de trámite."
+   ],
+   "pagina": 182
+  },
+  {
+   "codigo": "SE5100F9C3",
+   "denominacion": "Aprobación de Expediente para optar al Grado Académico de Maestro o Doctor",
+   "descripcion": "Procedimiento a través del cual el graduando presenta un expediente con los documentos exigidos para ser declarado apto al grado académico de maestro o doctor. Plazo de atención: 7 días hábiles.",
+   "monto": 900.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Certificado de dominio de idioma extranjero preferentemente el idioma Ingles o lengua nativa, con un mínimo de 180 horas. Un (01) idioma caso de maestro y dos (02) idiomas caso de doctor.",
+    "Una fotografía tamaño carné (terno oscuro y camisa blanca en fondo blanco).",
+    "Pago por derechos de Grado de Maestro o Doctor (en caso de exoneración adjuntar la resolución de la Unidad de Talento Humano)."
+   ],
+   "pagina": 184
+  },
+  {
+   "codigo": "SE51002A5D",
+   "denominacion": "Nombramiento de Dictaminadores de Tesis para Maestría, Doctorado",
+   "descripcion": "Procedimiento a través del cual, la tesis o trabajo de investigación es objeto de un previo examen sobre la suficiencia y cumplimiento de los estándares de investigación propuesta y que permite establecer si la tesis está o no en condiciones de ser defendible. Informe de Dictamen que lo realizan los dictaminadores de tesis, designados por Resolución del Director de la Escuela de Posgrado a propuesta del Director de la Unidad de Posgrado. Plazo de atención: 7 días hábiles. Notas: 1.- (*) Descargar formato de estructura en el Link http://postgrado.unsaac.edu.pe (**) Descargar Anexos en el Link http://postgrado.unsaac.edu.pe (***) La Tesis debe ser sometida al Sistema Antiplagio, para el otorgamiento del certificado correspondiente.",
+   "monto": 39.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Hoja de rubrica con la evaluación favorable de la Tesis firmada por el Asesor (Anexo 4) proporcionado por la Escuela de Posgrado(*)",
+    "Dos ejemplares anillados del informe final de la Tesis (Anexo N° 2) (**)",
+    "Certificado de Originalidad de la Tesis , firmado por el Asesor (***)",
+    "Pago por derechos de trámite."
+   ],
+   "pagina": 186
+  },
+  {
+   "codigo": "SE5100CEAA",
+   "denominacion": "Determinación de fecha, hora y lugar para sustentación de tesis de Maestría, Doctorado",
+   "descripcion": "Procedimiento a través del cual, el aspirante al grado de Maestría, Doctorado y Segunda Especialidad Profesional, presenta su tesis de manera oral y en acto público ante una Comisión Evaluadora, la cual evalúa la calidad y pertinencia del tema propuesto, así como el dominio del aspirante de las áreas del conocimiento involucradas en el mismo. Plazo de atención: 7 días hábiles. Notas: 1.- (*) http://postgrado.unsaac.edu.pe/laescuela/reglamentoresoluciones.php",
+   "monto": 38.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "Solicitud dirigida al Rector (*)",
+    "Informe favorable de los dictaminantes..",
+    "Cinco ejemplares anillados de tesis en borrador.",
+    "Pago por derechos de trámite."
+   ],
+   "pagina": 188
+  },
+  {
+   "codigo": "SE51004508",
+   "denominacion": "Rotulado de diploma de Grado de Maestro, Doctor y Título",
+   "descripcion": "Procedimiento a través del cual, la UNSAAC emite los diplomas de Maestro, Doctor en los cuales se consigna toda la información requerida mediante reglamento respectivo, así como se le asigna el código de barras y número correlativo con el objetivo de realizar su inscripción en SUNEDU.. Plazo de atención: 30 días hábiles. Notas: 1.- (*) Descargar formato de estructura en el Link http://postgrado.unsaac.edu.pe",
+   "monto": 124.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Informe del Presidente del Jurado de Grado de levantamiento de observaciones (*)",
+    "Dos fotografías a color tamaño carné de 4 de alto x 3 de ancho (terno oscuro y camisa blanca).",
+    "Un ejemplar de Tesis empastada (Para la Biblioteca de la Escuela de Posgrado - Biblioteca Central).",
+    "Constancia de Depósito de tesis y/o trabajo de investigación en CD (Tesis digital, reporte de similitud de turnitin completo y autorización para su publicación)",
+    "Un ejemplar del artículo científico (para ingresantes a partir del año 2017).",
+    "Constancia de inscripción de Grado de Bachiller expedido por el Registro Nacional de Grados y Títulos (SUNEDU) constancia en línea.",
+    "Pago por derechos de rotulado de diploma."
+   ],
+   "pagina": 190
+  },
+  {
+   "codigo": "SE5100A398",
+   "denominacion": "Acto de Juramentación o Promesa de Honor para Pre-grado y Posgrado",
+   "descripcion": "Procedimiento a través del cual, el nuevo profesional, solicita Juramentación o Promesa de Honor o Colación. Acto académico que se realiza en acto público, que tiene por objeto rescatar el espíritu del Protocolo Académico. Plazo de atención: 1 día hábil.",
+   "monto": 75.0,
+   "oficina": "Decanato de la Facultad",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Pago por derechos de medalla, solapera, alquiler de toga y birrete."
+   ],
+   "pagina": 192
+  },
+  {
+   "codigo": "SE51002D31",
+   "denominacion": "Certificado de Estudios de Maestría o Doctorado",
+   "descripcion": "Procedimiento a través del cual el estudiante solicita su certificado de estudios, documento que proporciona información oficial sobre los promedios finales de las asignaturas del Plan de Estudios, cursadas por el estudiante en su Maestría, Doctorado . Se expide por semestre académico. Plazo de atención: 2 días hábiles.",
+   "monto": 63.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Ficha de seguimiento académico",
+    "3.- Pago por derechos de certificados de Maestría o Doctorado."
+   ],
+   "pagina": 194
+  },
+  {
+   "codigo": "SE5100E2CC",
+   "denominacion": "Constancia de Estudios de Maestría o Doctorado",
+   "descripcion": "Procedimiento a través del cual el administrado de la Escuela de Posgrado, solicita dicho documento Académico de reconocimiento oficial de los estudios realizados. Plazo de atención: 2 días hábiles.",
+   "monto": 50.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Pago por derechos de constancia de estudios de Maestría o Doctorado."
+   ],
+   "pagina": 196
+  },
+  {
+   "codigo": "SE51001BC6",
+   "denominacion": "Acta Adicional de Estudios de Maestría o Doctorado. (*)",
+   "descripcion": "Acta Adicional de Estudios de Maestría o Doctorado. (* Por no estar al día en los pagos) Plazo de atención: 2 días hábiles. Notas: 1.- (*) Por no estar al día en los pagos.",
+   "monto": 28.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Pago por derechos de acta adicional de Maestría o Doctorado."
+   ],
+   "pagina": 198
+  },
+  {
+   "codigo": "SE51001F09",
+   "denominacion": "Sílabos de Estudios en Maestrías o Doctorados",
+   "descripcion": "Procedimiento a través del cual, el administrado solicita la expedición de sílabo visado, para los fines que viere por conveniente. Sílabo es el documento que contiene toda la información necesaria sobre la asignatura: objetivos, contenidos, secuencia didáctica, metodologías, mecanismos de evaluación y referencias bibliográficas. Plazo de atención: 2 días hábiles. Notas: 1.- Pago por derechos de reinicio de estudios: S/ 22.00 Por Asignatura.",
+   "monto": 16.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Pago por derechos de sílabos de Maestría o Doctorado"
+   ],
+   "pagina": 200
+  },
+  {
+   "codigo": "SE51009B57",
+   "denominacion": "Constancia de No Ser Deudor a la Escuela de Posgrado",
+   "descripcion": "Procedimiento a través del cual, se establece la existencia de alguna carencia pendiente de pago, o bien utilizado no devuelto y que el administrado necesita poseer para realizar trámites de su interés. Plazo de atención: 2 días hábiles.",
+   "monto": 50.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Pago por derechos de constancia."
+   ],
+   "pagina": 202
+  },
+  {
+   "codigo": "SE5100541A",
+   "denominacion": "Ficha de Seguimiento de Maestría y Doctorado",
+   "descripcion": "Procedimiento a través del cual, el estudiante obtiene el reporte del código, categoría de las asignaturas y notas cursadas por semestre académico, de acuerdo al Plan de Estudios previsto. Plazo de atención: 2 días hábiles.",
+   "monto": 10.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Pago por Derechos de ficha de seguimiento."
+   ],
+   "pagina": 204
+  },
+  {
+   "codigo": "SE51006299",
+   "denominacion": "Proceso de Admisión a Segunda Especialidad Profesional",
+   "descripcion": "Plazo de atención: 1 día hábil. Notas: 1.- (*) Documento Nacional de Identidad solo para verificar.",
+   "monto": 313.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "Inscripción Vía internet",
+    "Copia del Título Profesional registrado en la SUNEDU.",
+    "Hoja de vida no documentada.",
+    "DNI o Carné de Extranjería o Pasaporte. (*)",
+    "Declaración Jurada de: Capacidad de pago, de no ser deudor a la Escuela de Posgrado, veracidad y exactitud de información escrita en la solicitud de inscripción del postulante.",
+    "Pago por derechos de admisión."
+   ],
+   "pagina": 206
+  },
+  {
+   "codigo": "SE51006AAD",
+   "denominacion": "Matrícula Regular en Segunda Especialidad Profesional",
+   "descripcion": "Procedimiento a través del cual, el postulante que ha alcanzado una plaza vacante a la Segunda Especialidad Profesional, activa su matrícula previa generación de código por el Centro de Cómputo e ingreso de asignaturas que forman parte del Plan de Estudios, para el semestre correspondiente. Plazo de atención: 1 día hábil.",
+   "monto": 200.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "No ser deudor por ningún concepto a la Escuela de Posgrado.",
+    "Pago por derechos de matricula."
+   ],
+   "pagina": 208
+  },
+  {
+   "codigo": "SE51002DA5",
+   "denominacion": "Derechos de enseñanza Segunda Especialidad Derechos de enseñanza Segunda Especialidad Educación Especial y Conservación y Restauración de Inmuebles",
+   "descripcion": "Procedimiento a través del cual, el estudiante de la Segunda Especialidad Profesional efectúa el pago por Derechos de Enseñanza, derecho que tiene el propósito de garantizar el disfrute a la educación como catalizador para lograr un desarrollo sostenible. Plazo de atención: 1 día hábil.",
+   "monto": 306.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "No ser deudor por ningún concepto a la Escuela de Posgrado.",
+    "Pago por derechos de enseñanza mensual."
+   ],
+   "pagina": 210
+  },
+  {
+   "codigo": "SE51009348",
+   "denominacion": "Certificado de Estudios de la Segunda Especialidad Profesional",
+   "descripcion": "Procedimiento a través del cual el estudiante solicita su certificado de estudios, documento que proporciona información oficial sobre los promedios finales de las asignaturas del Plan de Estudios, cursadas por el estudiante en su Segunda Especialidad Profesional. Se expide por semestre académico. Plazo de atención: 2 días hábiles.",
+   "monto": 63.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Ficha de seguimiento académico",
+    "Pago por derechos de certificado."
+   ],
+   "pagina": 212
+  },
+  {
+   "codigo": "SE51006433",
+   "denominacion": "Inscripción de Proyecto de Tesis y Nombramiento de Asesor en Segunda Especialidad Profesional",
+   "descripcion": "Plazo de atención: 7 días hábiles. Notas: 1.- (**) El formato de solicitud de inscripción del postulante, formatos de declaraciones juradas y modelo de perfil se publican en la pagina web de la Escuela de Posgrado - postgrado@unsaac.edu.pe (***) Copia que será adjuntado por la Escuela de Posgrado. (***) El procedimiento para la aplicación del Sistema antiplagio se encuentra en el Reglamento aprobado por Resolución N° CU-0382- 2018-UNSAAC",
+   "monto": 51.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Un ejemplar Anillado del proyecto de tesis de Segunda Especialidad Profesional, con visto bueno del Asesor (**)",
+    "Carta de aceptación escrita y firmada por el Asesor.",
+    "4.- Hoja de rúbrica con la evaluación favorable del proyecto de tesis firmado por el Asesor (***)",
+    "Pago por derechos de Inscripción de Proyecto de Tesis."
+   ],
+   "pagina": 214
+  },
+  {
+   "codigo": "SE5100E859",
+   "denominacion": "Nombramiento de Dictaminadores de Tesis para optar el Título de Segunda Especialidad Profesional",
+   "descripcion": "Procedimiento a través del cual, la tesis o trabajo de investigación es objeto de un previo examen sobre la suficiencia y cumplimiento de los estándares de investigación propuesta y que permite establecer si la tesis está o no en condiciones de ser defendible. Informe de Dictamen que lo realizan los dictaminadores de tesis, designados por Resolución del Director de la Escuela de Posgrado a propuesta del Coordinador y con conocimiento del Director de la Unidad de Posgrado. Plazo de atención: 7 días hábiles.",
+   "monto": 39.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Constancia de notas del último semestre cursado.",
+    "Dos ejemplares anillados del informe final de la tesis firmados por el Asesor.",
+    "Certificado de Originalidad de la Tesis , firmado por el Asesor.",
+    "Pago por derechos de trámite."
+   ],
+   "pagina": 216
+  },
+  {
+   "codigo": "SE51008E62",
+   "denominacion": "Determinación de fecha, hora y lugar para Sustentación de Tesis de Segunda Especialidad Profesional",
+   "descripcion": "Plazo de atención: 7 días hábiles.",
+   "monto": 38.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Informe favorable de los dictaminadores.",
+    "Cinco ejemplares anillados de tesis.",
+    "Pago por derechos de trámite."
+   ],
+   "pagina": 218
+  },
+  {
+   "codigo": "SE510012AE",
+   "denominacion": "Rotulado de diploma de Título de Segunda Especialidad Profesional",
+   "descripcion": "Procedimiento a través del cual, la UNSAAC emite los diplomas de Segunda Especialidad Profesional en los cuales se consigna toda la información requerida mediante reglamento respectivo, así como se le asigna el código de barras y número correlativo con el objetivo de realizar su inscripción en SUNEDU. Plazo de atención: 30 días hábiles.",
+   "monto": 124.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "Solicitud dirigida al Rector.",
+    "Informe del Presidente del Jurado evaluador del levantamiento de observaciones.",
+    "Dos fotografías tamaño carné de 4 de alto x 3 de ancho (terno oscuro y camisa blanca).",
+    "Dos ejemplares de Tesis empastada (uno para la Biblioteca de la Escuela de Posgrado y otro para el Repositorio Institucional).",
+    "Constancia de Depósito del Repositorio Institucional (Previa entrega de un ejemplar de Tesis empastada más un CD).",
+    "Un ejemplar del artículo científico (para ingresantes a partir del año 2017) .",
+    "Pago por derechos de rotulado de diploma."
+   ],
+   "pagina": 220
+  },
+  {
+   "codigo": "SE510092BC",
+   "denominacion": "Residentado Médico: Inscripción al Concurso de Admisión Programa de Segunda Especialización de Medicina Humana - Residentado Médico",
+   "descripcion": "Procedimiento a través del cual, el egresado de la Escuela Profesional de Medicina Humana, desea realizar su Residentado Médico que es una modalidad académica de capacitación de posgrado con estudios universitarios de segunda especialización y entrenamiento presencial e intensivo en servicio de los profesionales de medicina humana, bajo la modalidad de docencia en servicio, con el objetivo de lograr la más alta capacitación para el estudiante. Plazo de atención: 1 día hábil.",
+   "monto": 500.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "Constancia de Inscripción vía internet (CONSEJO NACIONAL DE RESIDENTADO MEDICO CONAREME).",
+    "Solicitud de postulación inscripción (con foto pegada). Según lo establecido por CONAREME.",
+    "Declaración Jurada con firma legalizada ante Notario Público.",
+    "Título de MEDICO CIRUJANO (copia autenticada por Secretaría General de la Universidad de origen, por la Universidad que revalidó el título o por la SUNEDU y reconocido por el COLEGIO MEDICO DEL PERU Ley Nro. 30453.",
+    "Constancia de Registro y Habilidad Profesional expedida por el Colegio Médico del Perú (original).",
+    "Documento emitido por la Universidad que acredite que el postulante pertenece al quinto superior en pregrado de Medicina Humana, incluyendo en la calificación del internado.",
+    "Documento emitido por la Universidad que consigne el promedio de notas obtenido por el postulante en el pregrado, que incluya la calificación del internado.",
+    "Resolución de SECIGRA o SERUMS (copia simple).",
+    "Certificado de Salud Física y Certificado Médico de Salud Mental (originales) no mayor de 3 meses.",
+    "Constancia de haber rendido el Examen Nacional de Medicina (ENAM).",
+    "Constancia de trabajo como médico cirujano, en el caso de tener dos a más años en el primer nivel de atención de un establecimiento de salud del sector público, emitida por la autoridad correspondiente.",
+    "Tres (03) fotografías de frente a color fondo blanco, TAMAÑO CARNÉ.",
+    "Copia de DNI legalizada o carné de extranjería.",
+    "Pago por derechos de inscripción a CONAREME.",
+    "Pago por derecho a Examen escrito cuenta de la Universidad Católica de Santa María."
+   ],
+   "pagina": 222
+  },
+  {
+   "codigo": "SE5100820E",
+   "denominacion": "Residentado Médico: Matrícula en Segunda Especialización de Medicina Humana - Residentado Médico",
+   "descripcion": "Procedimiento a través del cual el graduado que ha sido admitido para realizar su Residentado Médico, realiza su matrícula, conforme está reglamentado. Plazo de atención: 1 día hábil.",
+   "monto": 200.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "Constancia de ingreso.",
+    "Pago por derecho de matrícula anual."
+   ],
+   "pagina": 224
+  },
+  {
+   "codigo": "SE5100C92C",
+   "denominacion": "Residentado Médico: Mensualidad en Segunda Especialización de Medicina Humana - Residentado Médico",
+   "descripcion": "Procedimiento a través del cual el graduado que ha sido admitido para realizar su Residentado Médico, efectúa el pago de su mensualidad por derechos de enseñanza, conforme está reglamentado. Plazo de atención: 1 día hábil.",
+   "monto": 306.0,
+   "oficina": "Dirección de la Escuela de Posgrado",
+   "requisitos": [
+    "Constancia de ingreso.",
+    "Pago por derecho de pensión mensual."
+   ],
+   "pagina": 226
+  }
+ ]
+}

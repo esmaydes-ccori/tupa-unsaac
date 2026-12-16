@@ -1,0 +1,69 @@
+{
+  "name": "unsaac-tupa-platform",
+  "version": "3.0.0",
+  "description": "Plataforma Web para la Optimización de la Gestión del TUPA de la UNSAAC",
+  "main": "backend/src/server.js",
+  "scripts": {
+    "start": "node backend/src/server.js",
+    "dev": "node --watch backend/src/server.js",
+    "db:crear": "node backend/src/scripts/crearBase.js",
+    "db:catalogo": "node backend/src/scripts/cargarCatalogo.js",
+    "db:seed": "node backend/src/scripts/seedDemoUsers.js",
+    "db:demo": "node backend/src/scripts/crearDemo.js",
+    "setup": "npm run db:crear && npm run db:catalogo && npm run db:seed && npm run db:demo",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "test:backend": "node --experimental-vm-modules node_modules/jest/bin/jest.js tests/backend",
+    "test:frontend": "node --experimental-vm-modules node_modules/jest/bin/jest.js tests/frontend",
+    "test:coverage": "npm test -- --coverage"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testTimeout": 30000,
+    "testPathIgnorePatterns": [
+      "/node_modules/"
+    ],
+    "collectCoverageFrom": [
+      "backend/src/**/*.js",
+      "public/js/utils.js",
+      "!backend/src/scripts/**",
+      "!backend/src/server.js"
+    ]
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "multer": "^2.0.1",
+    "mysql2": "^3.11.0",
+    "nodemailer": "^10.6.7",
+    "pdfkit": "^0.21.0",
+    "write-excel-file": "^4.1.17"
+  },
+  "devDependencies": {
+    "jest": "^30.4.2",
+    "pdf-parse": "^1.1.1",
+    "puppeteer-core": "^25.1.0",
+    "read-excel-file": "^9.3.28",
+    "smtp-server": "^3.21.12",
+    "supertest": "^7.2.2"
+  },
+  "contributors": [
+    "Miguel Angel Moreano Villena",
+    "Yeni Ruth Porroa Sivana",
+    "Esmaydes Ccori Taco",
+    "Yhasmin Graciela Ccansaya Corrales"
+  ],
+  "overrides": {
+    "write-excel-file": {
+      "minimatch": ">=11.0.8"
+    }
+  }
+}

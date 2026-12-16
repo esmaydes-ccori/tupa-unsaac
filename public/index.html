@@ -1,0 +1,2908 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNSAAC - Plataforma de Gestión del TUPA</title>
+  
+  <!-- Premium Typography: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    /* -------------------------------------------------------------
+       DESIGN SYSTEM (Vanilla CSS with Modern Aesthetics)
+       Theme: Premium Slate Dark Mode with Neon Ultraviolet and Cyan accents
+       ------------------------------------------------------------- */
+    :root {
+      --bg-base: #F7F1F2;
+      --bg-surface: rgba(255, 255, 255, 0.95);
+      --bg-surface-opaque: #FFFFFF;
+      --bg-card: rgba(255, 255, 255, 0.90);
+      --border-glow: rgba(123, 24, 40, 0.15);
+      --border-color: rgba(123, 24, 40, 0.10);
+
+      --color-primary: #7B1828; /* Guinda UNSAAC */
+      --color-primary-glow: rgba(123, 24, 40, 0.30);
+      --color-secondary: #A52035; /* Guinda claro */
+      --color-secondary-glow: rgba(165, 32, 53, 0.20);
+      --color-success: #16a34a;
+      --color-warning: #d97706;
+      --color-danger: #dc2626;
+
+      --text-main: #1C0A0E;
+      --text-muted: #7A3040;
+      --text-glow: #2D1018;
+
+      --shadow-premium: 0 8px 32px 0 rgba(123, 24, 40, 0.10);
+      --shadow-glow: 0 0 20px rgba(123, 24, 40, 0.08);
+
+      --font-display: 'Outfit', sans-serif;
+      --font-body: 'Inter', sans-serif;
+
+      --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-primary) #F0E8EA;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F0E8EA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--color-primary);
+      border-radius: 3px;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(123, 24, 40, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(123, 24, 40, 0.03) 0%, transparent 45%);
+    }
+
+    /* -------------------------------------------------------------
+       LAYOUT UTILITIES
+       ------------------------------------------------------------- */
+    .glow-header {
+      background: #7B1828;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 0.8rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(123, 24, 40, 0.30);
+    }
+
+    .brand-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      box-shadow: 0 0 15px var(--color-primary-glow);
+    }
+
+    .brand-info h1 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      background: linear-gradient(to right, #ffffff, #f5d0d8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-info p {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.70);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .portal-toggle {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 30px;
+      padding: 0.25rem;
+      display: flex;
+      gap: 0.25rem;
+      box-shadow: var(--shadow-premium);
+    }
+
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255,255,255,0.80);
+      padding: 0.5rem 1.25rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      font-family: var(--font-display);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition-smooth);
+    }
+
+    .toggle-btn.active {
+      background: #FFFFFF;
+      color: #7B1828;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.20);
+    }
+
+    /* Core container */
+    .app-main {
+      display: flex;
+      flex: 1;
+      position: relative;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      width: 250px;
+      border-right: 1px solid var(--border-color);
+      background: #FFFFFF;
+      padding: 2rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      box-shadow: 2px 0 8px rgba(123,24,40,0.05);
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      border: 1px solid transparent;
+    }
+
+    .nav-item:hover {
+      background: rgba(123, 24, 40, 0.05);
+      color: var(--color-primary);
+    }
+
+    .nav-item.active {
+      background: rgba(123, 24, 40, 0.09);
+      border-color: rgba(123, 24, 40, 0.25);
+      color: var(--color-primary);
+      font-weight: 600;
+      box-shadow: inset 0 0 12px rgba(123, 24, 40, 0.05);
+    }
+
+    /* Content Area */
+    .content-viewport {
+      flex: 1;
+      padding: 2.5rem;
+      overflow-y: auto;
+      height: calc(100vh - 70px);
+    }
+
+    /* Glass Panels */
+    .glass-panel {
+      background: var(--bg-surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: var(--shadow-premium);
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    }
+
+    /* Titles & Typography */
+    h2.section-title {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #7B1828 30%, #A52035 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    p.section-subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+    }
+
+    /* -------------------------------------------------------------
+       COMPONENT: TUPA CATALOG & SEARCH
+       ------------------------------------------------------------- */
+    .search-bar-container {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .search-input-wrapper {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-input-wrapper i {
+      position: absolute;
+      left: 1.2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .search-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--border-color);
+      padding: 1rem 1rem 1rem 3rem;
+      border-radius: 14px;
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      transition: var(--transition-smooth);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 15px rgba(123, 24, 40, 0.15);
+    }
+
+    .filter-select {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0 1.5rem;
+      border-radius: 14px;
+      font-weight: 500;
+      outline: none;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .filter-select:focus {
+      border-color: var(--color-primary);
+    }
+
+    /* Catalog Cards Grid */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .catalog-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: var(--transition-smooth);
+      position: relative;
+    }
+
+    .catalog-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(123, 24, 40, 0.35);
+      box-shadow: 0 10px 25px rgba(123,24,40,0.12), 0 0 15px rgba(123, 24, 40, 0.08);
+    }
+
+    .card-header-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .procedure-code {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      background: rgba(123, 24, 40, 0.08);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .procedure-office {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: rgba(123, 24, 40, 0.05);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      max-width: 150px;
+    }
+
+    .procedure-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--text-main);
+      margin-top: 0.5rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      height: 2.8rem;
+    }
+
+    .procedure-description {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(123,24,40,0.08);
+      padding-top: 1rem;
+    }
+
+    .monto-badge {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--color-success);
+    }
+
+    .btn-card-action {
+      background: rgba(123, 24, 40, 0.08);
+      border: 1px solid rgba(123, 24, 40, 0.20);
+      color: var(--color-primary);
+      padding: 0.4rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: var(--transition-smooth);
+    }
+
+    .catalog-card:hover .btn-card-action {
+      background: var(--color-primary);
+      color: #fff;
+      box-shadow: 0 0 10px rgba(123, 24, 40, 0.25);
+    }
+
+    /* -------------------------------------------------------------
+       COMPONENT: MODALS / DETAIL VIEWS
+       ------------------------------------------------------------- */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(28, 10, 14, 0.65);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition-smooth);
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-container {
+      background: var(--bg-surface-opaque);
+      border: 1px solid rgba(123, 24, 40, 0.12);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      transform: scale(0.9);
+      transition: var(--transition-smooth);
+    }
+
+    .modal-overlay.open .modal-container {
+      transform: scale(1);
+    }
+
+    .modal-header {
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      padding: 0.2rem;
+    }
+
+    .modal-close:hover {
+      color: var(--color-primary);
+    }
+
+    .modal-body {
+      padding: 2rem;
+    }
+
+    .detail-section-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid rgba(123,24,40,0.10);
+      padding-bottom: 0.5rem;
+    }
+
+    .requisite-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .requisite-list li {
+      background: rgba(123, 24, 40, 0.03);
+      border-left: 3px solid var(--color-primary);
+      padding: 0.85rem 1.2rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    .cost-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.85rem;
+      background: rgba(16, 185, 129, 0.05);
+      border: 1px dashed rgba(16, 185, 129, 0.2);
+      padding: 1.25rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+    }
+
+    .cost-label {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .cost-value {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--color-success);
+      font-size: 1.15rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+      border-top: 1px solid var(--border-color);
+      padding-top: 1.5rem;
+    }
+
+    .btn {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: none;
+    }
+
+    .btn-secondary {
+      background: rgba(123, 24, 40, 0.06);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(123, 24, 40, 0.12);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      color: #fff;
+      box-shadow: 0 4px 15px var(--color-primary-glow);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 6px 20px rgba(123, 24, 40, 0.40);
+      transform: translateY(-2px);
+    }
+
+    .btn-tertiary {
+      background: rgba(123, 24, 40, 0.06);
+      color: var(--color-primary);
+      border: 1px solid rgba(123, 24, 40, 0.25);
+    }
+
+    .btn-tertiary:hover {
+      background: rgba(123, 24, 40, 0.12);
+      transform: translateY(-1px);
+    }
+
+    /* -------------------------------------------------------------
+       COMPONENT: TRÁMITE REGISTRATION FORM
+       ------------------------------------------------------------- */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group.full-width {
+      grid-column: span 2;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    .input-control {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      transition: var(--transition-smooth);
+    }
+
+    .input-control:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 10px rgba(123, 24, 40, 0.12);
+    }
+
+    /* Dropzone Upload */
+    .dropzone-container {
+      border: 2px dashed rgba(123, 24, 40, 0.30);
+      background: rgba(123, 24, 40, 0.02);
+      border-radius: 14px;
+      padding: 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      position: relative;
+    }
+
+    .dropzone-container:hover {
+      border-color: var(--color-primary);
+      background: rgba(123, 24, 40, 0.04);
+    }
+
+    .dropzone-icon {
+      font-size: 2.2rem;
+      color: var(--color-primary);
+      margin-bottom: 0.75rem;
+      transition: var(--transition-smooth);
+    }
+
+    .dropzone-container:hover .dropzone-icon {
+      transform: translateY(-5px);
+      color: var(--color-secondary);
+    }
+
+    .dropzone-text h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 0.25rem;
+    }
+
+    .dropzone-text p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+
+
+
+
+
+
+
+
+    .payment-confirmation-panel {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 16px;
+      padding: 1rem 1.25rem;
+      margin-top: 1rem;
+      color: #e9f7ef;
+    }
+
+    .payment-confirmation-panel strong {
+      color: #fff;
+    }
+
+    .uploaded-files-list {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .file-badge {
+      background: rgba(123,24,40,0.04);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.5rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+
+    .file-name {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-main);
+    }
+
+    .file-name i {
+      color: var(--color-primary);
+    }
+
+    .btn-remove-file {
+      background: transparent;
+      border: none;
+      color: var(--color-danger);
+      cursor: pointer;
+    }
+
+    /* -------------------------------------------------------------
+       COMPONENT: PROCEDURE TRACKING TIMELINE
+       ------------------------------------------------------------- */
+    .tracking-search {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .tracking-timeline {
+      margin-top: 2rem;
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .tracking-timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(123, 24, 40, 0.15);
+    }
+
+    .timeline-step {
+      position: relative;
+      margin-bottom: 2rem;
+    }
+
+    .timeline-node {
+      position: absolute;
+      left: -27px;
+      top: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--bg-base);
+      border: 3px solid var(--text-muted);
+      transition: var(--transition-smooth);
+    }
+
+    .timeline-step.active .timeline-node {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 10px var(--color-primary-glow);
+    }
+
+    .timeline-step.completed .timeline-node {
+      border-color: var(--color-success);
+      background: var(--color-success);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+    }
+
+    .timeline-content {
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.25rem;
+      transition: var(--transition-smooth);
+    }
+
+    .timeline-step.active .timeline-content {
+      background: rgba(123, 24, 40, 0.04);
+      border-color: rgba(123, 24, 40, 0.22);
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .timeline-time {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .timeline-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* -------------------------------------------------------------
+       COMPONENT: ADMIN DASHBOARD CARDS & STATS
+       ------------------------------------------------------------- */
+    .stat-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      position: relative;
+    }
+
+    .stat-icon-wrapper {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .stat-icon-wrapper.purple { background: rgba(123, 24, 40, 0.10); color: var(--color-primary); }
+    .stat-icon-wrapper.cyan { background: rgba(165, 32, 53, 0.08); color: var(--color-secondary); }
+    .stat-icon-wrapper.green { background: rgba(22, 163, 74, 0.10); color: var(--color-success); }
+    .stat-icon-wrapper.amber { background: rgba(217, 119, 6, 0.10); color: var(--color-warning); }
+
+    .stat-info h3 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .stat-info p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Admin Procedures Table */
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      background: #FFFFFF;
+    }
+
+    .premium-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    .premium-table th {
+      background: var(--color-primary);
+      padding: 1rem 1.25rem;
+      font-family: var(--font-display);
+      font-weight: 600;
+      color: #fff;
+      border-bottom: 1px solid rgba(123,24,40,0.20);
+    }
+
+    .premium-table td {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+
+    .premium-table tr:hover {
+      background: rgba(123, 24, 40, 0.03);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 20px;
+    }
+
+    .status-badge.solicitado { background: rgba(123,24,40,0.10); color: var(--color-primary); }
+    .status-badge.en_proceso { background: rgba(217,119,6,0.12); color: var(--color-warning); }
+    .status-badge.pagado { background: rgba(165,32,53,0.10); color: var(--color-secondary); }
+    .status-badge.cerrado { background: rgba(22,163,74,0.12); color: var(--color-success); }
+    .status-badge.observado { background: rgba(217,119,6,0.20); color: #92400e; }
+    .status-badge.pagado_sin_adjunto { background: rgba(165,32,53,0.10); color: var(--color-secondary); }
+    .status-badge.anulado { background: rgba(220,38,38,0.12); color: var(--color-danger); }
+
+    .report-filters {
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    }
+
+    .report-filters .form-group,
+    .report-filters .input-control {
+      min-width: 0;
+      width: 100%;
+      grid-column: auto;
+    }
+
+    .report-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .report-figures {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+
+    .report-figures div {
+      background: rgba(123, 24, 40, 0.05);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .report-figures strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--color-primary);
+    }
+
+    #report-result h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      margin: 1.75rem 0 0.75rem;
+    }
+
+    #report-result .numero {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .maintenance-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .maintenance-tabs [aria-selected="true"] {
+      background: var(--color-primary);
+      color: #fff;
+    }
+
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .row-actions .btn {
+      padding: 0.35rem 0.7rem;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .requisite-row {
+      display: flex;
+      gap: 0.5rem;
+      align-items: flex-start;
+      margin-bottom: 0.5rem;
+    }
+
+    .requisite-row textarea {
+      flex: 1;
+      min-width: 0;
+      resize: vertical;
+    }
+
+    .requisite-row .btn {
+      padding: 0.6rem 0.75rem;
+    }
+
+    .check-option {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      color: var(--text-main);
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-action-icon {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-action-icon:hover {
+      color: #fff;
+      border-color: var(--color-primary);
+      background: var(--color-primary);
+    }
+
+    /* Charts & Statistics Section */
+    .admin-analytics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .chart-panel {
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 1.5rem;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .chart-panel h4 {
+      font-family: var(--font-display);
+      color: var(--text-main);
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .chart-container-mock {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      height: 180px;
+      padding-top: 1rem;
+      border-bottom: 2px solid rgba(123,24,40,0.12);
+      position: relative;
+    }
+
+    .chart-bar-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      flex: 1;
+    }
+
+    .chart-bar {
+      width: 30px;
+      border-radius: 6px 6px 0 0;
+      background: linear-gradient(to top, var(--color-primary), var(--color-secondary));
+      transition: var(--transition-smooth);
+      position: relative;
+    }
+
+    .chart-bar::after {
+      content: attr(data-val);
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .chart-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 600;
+      white-space: nowrap;
+      max-width: 70px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .donut-chart-mock {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      height: 180px;
+    }
+
+    .donut-graphic {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: conic-gradient(
+        var(--color-primary) 0% 45%,
+        var(--color-secondary) 45% 70%,
+        var(--color-success) 70% 90%,
+        var(--color-warning) 90% 100%
+      );
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .donut-inner {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: var(--bg-surface-opaque);
+    }
+
+    .donut-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+    }
+
+    .legend-color {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    /* -------------------------------------------------------------
+       ANIMATIONS
+       ------------------------------------------------------------- */
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(123, 24, 40, 0.40); }
+      70% { box-shadow: 0 0 0 8px rgba(123, 24, 40, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(123, 24, 40, 0); }
+    }
+
+    .pulse-node {
+      animation: pulse 2s infinite;
+    }
+
+    /* Tab Transition classes */
+    .tab-view {
+      display: none;
+    }
+
+    .tab-view.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* -------------------------------------------------------------
+       RESPONSIVE: MOBILE (<= 768px)
+       El layout de escritorio usa un sidebar fijo de 250px y un alto
+       de contenido calculado sobre un header de 70px; en pantallas
+       angostas eso deja casi sin ancho al contenido y desalinea el
+       recorte vertical cuando el header crece a dos líneas.
+       ------------------------------------------------------------- */
+    @media (max-width: 768px) {
+      .glow-header {
+        padding: 0.6rem 1rem;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .brand-info p {
+        display: none;
+      }
+
+      .portal-toggle {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .app-main {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 0.75rem;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        gap: 0.5rem;
+        box-shadow: none;
+      }
+
+      .nav-item {
+        flex-shrink: 0;
+        white-space: nowrap;
+        padding: 0.6rem 0.9rem;
+      }
+
+      .content-viewport {
+        height: auto;
+        padding: 1.25rem;
+      }
+
+      .glass-panel {
+        padding: 1.25rem;
+        border-radius: 16px;
+      }
+
+      .form-grid,
+      .admin-analytics-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .search-bar-container,
+      .tracking-search {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .search-bar-container .filter-select {
+        width: 100%;
+      }
+
+      .modal-container {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="demo-banner" role="note" hidden style="background:#FEF3C7; color:#78350F; text-align:center; padding:0.5rem 1rem; font-size:0.85rem; font-weight:600;">Demostración: los expedientes y las personas de este sitio son ficticios. No es un sitio oficial de la UNSAAC.</div>
+
+  <!-- Premium Header Navbar -->
+  <header class="glow-header">
+    <div class="brand-container">
+      <div class="brand-logo">U</div>
+      <div class="brand-info">
+        <h1>UNSAAC TUPA</h1>
+        <p>Gestión de Procedimientos Administrativos</p>
+      </div>
+    </div>
+    
+    <div class="portal-toggle">
+      <button class="toggle-btn active" id="btn-student-view" onclick="switchPortal('student')">
+        <i class="fa-solid fa-user-graduate"></i> Estudiantes
+      </button>
+      <button class="toggle-btn" id="btn-admin-view" onclick="switchPortal('admin')">
+        <i class="fa-solid fa-user-tie"></i> Oficinas UNSAAC
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <!-- Student Links -->
+      <div id="student-nav-group">
+        <div class="nav-item active" onclick="switchTab('student-catalog')" data-tab="student-catalog">
+          <i class="fa-solid fa-book-open"></i> Catálogo TUPA
+        </div>
+        <div class="nav-item" onclick="switchTab('student-submit')" data-tab="student-submit">
+          <i class="fa-solid fa-file-signature"></i> Iniciar Trámite
+        </div>
+        <div class="nav-item" onclick="openPaymentModal()">
+          <i class="fa-solid fa-money-bill-transfer"></i> Registrar Pago
+        </div>
+        <div class="nav-item" onclick="switchTab('student-track')" data-tab="student-track">
+          <i class="fa-solid fa-route"></i> Trazabilidad / Rastro
+        </div>
+      </div>
+      
+      <!-- Admin Links -->
+      <div id="admin-nav-group" style="display:none;">
+        <div class="nav-item active" data-permiso="VER_ESTADISTICAS" onclick="switchTab('admin-dashboard')" data-tab="admin-dashboard">
+          <i class="fa-solid fa-chart-pie"></i> Panel General
+        </div>
+        <div class="nav-item" onclick="switchTab('admin-requests')" data-tab="admin-requests">
+          <i class="fa-solid fa-file-invoice"></i> Bandeja de Trámites
+        </div>
+        <div class="nav-item" data-permiso="EXPORTAR_REPORTES" onclick="switchTab('admin-reports'); Reportes.abrir()" data-tab="admin-reports">
+          <i class="fa-solid fa-file-excel"></i> Analíticas / Reportes
+        </div>
+        <div class="nav-item" data-permiso="MANTENIMIENTO" onclick="switchTab('admin-maintenance'); Mantenimiento.abrir()" data-tab="admin-maintenance">
+          <i class="fa-solid fa-screwdriver-wrench"></i> Mantenimiento
+        </div>
+        <div class="nav-item" id="admin-session-info" style="cursor:default; opacity:0.75; font-size:0.8rem;"></div>
+        <div class="nav-item" onclick="handleAdminLogout()">
+          <i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Frame -->
+    <section class="content-viewport">
+
+      <!-- ==========================================
+           STUDENT VIEWS
+           ========================================== -->
+      
+      <!-- TAB 1: TUPA CATALOG -->
+      <div class="tab-view active" id="student-catalog">
+        <div class="glass-panel">
+          <h2 class="section-title"><i class="fa-solid fa-magnifying-glass"></i> Catálogo de Trámites TUPA</h2>
+          <p class="section-subtitle">Busca y consulta en tiempo real los requisitos oficiales, tasas, costos y dependencias responsables de los trámites del Texto Único de Procedimientos Administrativos de la UNSAAC.</p>
+          
+          <div class="search-bar-container">
+            <div class="search-input-wrapper">
+              <i class="fa-solid fa-search"></i>
+              <input type="text" class="search-input" id="catalog-search-box" oninput="filterCatalog()" placeholder="Busca por denominación del trámite, palabra clave o código (e.g. matrícula, carné, grado)...">
+            </div>
+            <select class="filter-select" id="catalog-office-filter" onchange="filterCatalog()">
+              <option value="">Todas las Oficinas</option>
+            </select>
+          </div>
+
+          <div class="catalog-grid" id="catalog-cards-container">
+            <!-- Dynamic catalog cards go here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: INITIATE TRAMITE FORM -->
+      <div class="tab-view" id="student-submit">
+        <div class="glass-panel">
+          <h2 class="section-title"><i class="fa-solid fa-paper-plane"></i> Formulario de Solicitud de Trámite Digital</h2>
+          <p class="section-subtitle">Completa tus datos personales, adjunta la documentación solicitada y registra tu comprobante de pago bancario para iniciar la validación de tu trámite digital en la UNSAAC.</p>
+
+          <form id="submit-tramite-form" onsubmit="handleTramiteSubmission(event)">
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label for="submit-tramite-select">Selecciona el Trámite TUPA a Iniciar</label>
+                <select class="input-control" id="submit-tramite-select" onchange="updateFormRequisites()" required>
+                  <!-- Dynamically populated from catalog -->
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="student-code">Código de Estudiante (UNSAAC) <span style="font-weight:400; color:var(--text-muted);">(opcional)</span></label>
+                <input type="text" class="input-control" id="student-code" placeholder="Ej. 211048" maxlength="15">
+              </div>
+
+              <div class="form-group">
+                <label for="student-dni">DNI / Documento de Identidad</label>
+                <input type="text" class="input-control" id="student-dni" placeholder="Ej. 74382910" required maxlength="8" pattern="\d{8}" title="8 dígitos">
+              </div>
+
+              <div class="form-group">
+                <label for="student-names">Nombres</label>
+                <input type="text" class="input-control" id="student-names" placeholder="Ej. Juan Carlos" required maxlength="30">
+              </div>
+
+              <div class="form-group">
+                <label for="student-apellido-paterno">Apellido Paterno</label>
+                <input type="text" class="input-control" id="student-apellido-paterno" placeholder="Ej. Quispe" required maxlength="30">
+              </div>
+
+              <div class="form-group">
+                <label for="student-apellido-materno">Apellido Materno</label>
+                <input type="text" class="input-control" id="student-apellido-materno" placeholder="Ej. Condori" maxlength="30">
+              </div>
+
+              <div class="form-group">
+                <label for="student-email">Correo Electrónico</label>
+                <input type="email" class="input-control" id="student-email" placeholder="Ej. juan.quispe@unsaac.edu.pe" required>
+              </div>
+
+              <div class="form-group">
+                <label for="student-phone">Teléfono / Celular</label>
+                <input type="text" class="input-control" id="student-phone" placeholder="Ej. 984729182" required maxlength="9">
+              </div>
+            </div>
+
+            <!-- Requisites Dynamic checklist -->
+            <div class="detail-section-title"><i class="fa-solid fa-clipboard-check"></i> Requisitos del Trámite</div>
+            <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:0.75rem;">Marca cada requisito que cumples. Marca también los que no correspondan a tu caso (por ejemplo, los que son solo para una escuela profesional).</p>
+            <div class="requisite-list" id="form-requisite-checklist" style="margin-bottom: 1.5rem;">
+              <!-- Dynamically populated checklist -->
+            </div>
+
+            <!-- Upload dropzone -->
+            <div class="dropzone-container" onclick="triggerFileInput()">
+              <input type="file" id="form-file-input" style="display:none;" onchange="handleFileSelected(event)" accept=".pdf,.jpg,.jpeg,.png" multiple>
+              <div class="dropzone-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+              <div class="dropzone-text">
+                <h4>Haz clic aquí para elegir tus documentos</h4>
+                <p>Hasta 5 archivos PDF, JPG o PNG (máx. 15 MB cada uno)</p>
+              </div>
+            </div>
+
+            <div class="uploaded-files-list" id="uploaded-files-container">
+              <!-- Uploaded filesbadges go here -->
+            </div>
+
+            <!-- Payment Registration Section -->
+            <div class="detail-section-title" style="margin-top:2rem;"><i class="fa-solid fa-credit-card"></i> Validación del Pago Bancario</div>
+            
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="payment-voucher">Número de Voucher Bancario <span style="font-weight:400; color:var(--text-muted);">(si ya pagaste)</span></label>
+                <input type="text" class="input-control" id="payment-voucher" placeholder="Ej. 18293849" maxlength="10">
+                <small style="color:var(--text-muted);">Si aún no pagaste, puedes registrarlo después en "Registrar Pago".</small>
+              </div>
+              <div class="form-group">
+                <label>Monto a Validar (Soles)</label>
+                <div class="input-control" id="payment-monto-label" style="background:rgba(16,185,129,0.08); font-weight:700; color:var(--color-success);">
+                  S/. 0.00
+                </div>
+              </div>
+            </div>
+
+            <div class="modal-actions" style="margin-top:2rem;">
+              <button type="button" class="btn btn-secondary" onclick="resetSubmitForm()">Limpiar Formulario</button>
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Enviar Trámite Digital</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB 2.1: PAYMENT REGISTRATION SERVICE -->
+      <!-- MODAL: PASARELA DE PAGOS (abre en overlay, no en pestaña) -->
+      <div class="modal-overlay" id="payment-modal-overlay" onclick="handlePaymentOverlayClick(event)">
+        <div class="modal-container" style="max-width:880px; padding:0;" id="payment-modal-content">
+          <div class="modal-header" style="padding:1.5rem 2rem; border-bottom:1px solid var(--border-color);">
+            <div>
+              <h3 style="font-family:var(--font-display); color:var(--text-main); font-size:1.3rem; font-weight:700;">
+                <i class="fa-solid fa-credit-card" style="color:var(--color-primary);"></i> Registrar Pago de un Expediente
+              </h3>
+              <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.25rem;">
+                Paga la tasa por los canales oficiales de la UNSAAC y registra aquí tu comprobante. Tesorería lo validará.
+              </p>
+            </div>
+            <button class="modal-close" onclick="closePaymentModal()"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="modal-body" style="padding:2rem; overflow-y:auto; max-height:calc(90vh - 100px);">
+          <form id="submit-payment-form" onsubmit="handlePaymentSubmission(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="payment-request-id">Código de Trámite</label>
+                <input type="text" class="input-control" id="payment-request-id" placeholder="Ej. 026PN5" required maxlength="10">
+              </div>
+              <div class="form-group">
+                <label for="payment-student-dni">DNI del Solicitante</label>
+                <input type="text" class="input-control" id="payment-student-dni" placeholder="Ej. 74382910" required maxlength="8" inputmode="numeric">
+              </div>
+              <div class="form-group full-width">
+                <label for="payment-only-voucher">Número de Voucher Bancario</label>
+                <input type="text" class="input-control" id="payment-only-voucher" placeholder="Ej. 18293849" required minlength="4" maxlength="10">
+              </div>
+            </div>
+
+            <div class="detail-section-title"><i class="fa-solid fa-cloud-arrow-up"></i> Comprobante de Pago</div>
+            <div class="dropzone-container" onclick="triggerPaymentFileInput()">
+              <input type="file" id="payment-file-input" style="display:none;" onchange="handlePaymentFileSelected(event)" accept=".pdf,.jpg,.jpeg,.png" multiple>
+              <div class="dropzone-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+              <div class="dropzone-text">
+                <h4>Haz clic aquí para elegir el comprobante</h4>
+                <p>Hasta 2 archivos PDF, JPG o PNG (máx. 15 MB cada uno)</p>
+              </div>
+            </div>
+            <div class="uploaded-files-list" id="payment-uploaded-files-container"></div>
+
+            <div class="modal-actions" style="margin-top:2rem;">
+              <button type="button" class="btn btn-secondary" onclick="resetPaymentForm()">Limpiar Formulario</button>
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-receipt"></i> Registrar Pago</button>
+            </div>
+          </form>
+          </div><!-- /modal-body -->
+        </div><!-- /modal-container -->
+      </div><!-- /payment-modal-overlay -->
+
+      <!-- TAB 3: TRÁMITE TRACKING -->
+      <div class="tab-view" id="student-track">
+        <div class="glass-panel">
+          <h2 class="section-title"><i class="fa-solid fa-route"></i> Trazabilidad del Trámite en Tiempo Real</h2>
+          <p class="section-subtitle">Ingresa el código de trámite y el DNI del solicitante para consultar el estado exacto, la oficina evaluadora actual y el historial de revisiones de tu trámite administrativo.</p>
+
+          <div class="tracking-search">
+            <div class="search-input-wrapper">
+              <i class="fa-solid fa-receipt"></i>
+              <input type="text" class="search-input" id="tracking-input-id" aria-label="Código de trámite" placeholder="Código de trámite (ej. 026PN5)" maxlength="10">
+            </div>
+            <div class="search-input-wrapper">
+              <i class="fa-solid fa-id-card"></i>
+              <input type="text" class="search-input" id="tracking-input-dni" aria-label="DNI del solicitante" placeholder="DNI del solicitante" maxlength="8" inputmode="numeric">
+            </div>
+            <button class="btn btn-primary" onclick="searchTrackingData()"><i class="fa-solid fa-search"></i> Buscar Rastro</button>
+          </div>
+
+          <div id="tracking-result-box" style="display:none;">
+            <!-- Dynamic tracking cards and timeline content will load here -->
+          </div>
+
+          <div id="tracking-empty-state" class="text-center" style="padding: 3rem 0; color: var(--text-muted); text-align: center;">
+            <i class="fa-solid fa-route" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+            <h4>No hay búsquedas de rastro activas</h4>
+            <p>Ingresa tu código y DNI para rastrear el progreso de tu expediente digital.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           ADMIN VIEWS (OFFICES OF UNSAAC)
+           ========================================== -->
+      
+      <!-- TAB 4: ADMIN GENERAL DASHBOARD -->
+      <div class="tab-view" id="admin-dashboard">
+        <div class="glass-panel">
+          <h2 class="section-title"><i class="fa-solid fa-chart-pie"></i> Control General de Procedimientos UNSAAC</h2>
+          <p class="section-subtitle">Panel estadístico y flujo global de trámites administrados por oficinas. Permite evaluar rendimientos académicos y cuellos de botella.</p>
+
+          <div class="stat-cards-grid">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper purple"><i class="fa-solid fa-folder-open"></i></div>
+              <div class="stat-info">
+                <h3 id="stat-total-requests">—</h3>
+                <p>Expedientes Totales</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-wrapper amber"><i class="fa-solid fa-hourglass-half"></i></div>
+              <div class="stat-info">
+                <h3 id="stat-pending-requests">—</h3>
+                <p>En Evaluación</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-wrapper cyan"><i class="fa-solid fa-credit-card"></i></div>
+              <div class="stat-info">
+                <h3 id="stat-paid-requests">—</h3>
+                <p>Pagados, por Cerrar</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-wrapper green"><i class="fa-solid fa-circle-check"></i></div>
+              <div class="stat-info">
+                <h3 id="stat-closed-requests">—</h3>
+                <p>Trámites Resueltos</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Mock Analytics -->
+          <div class="admin-analytics-grid">
+            
+            <div class="chart-panel">
+              <h4>Trámites por Dependencia (las 6 con más expedientes)</h4>
+              <div class="chart-container-mock" id="office-bar-chart">
+                <!-- Poblado dinámicamente desde /api/dashboard/stats -->
+              </div>
+            </div>
+
+            <div class="chart-panel">
+              <h4>Distribución de Estado de Solicitudes Digitales</h4>
+              <div class="donut-chart-mock">
+                <div class="donut-graphic" id="status-donut-graphic">
+                  <div class="donut-inner"></div>
+                </div>
+                <div class="donut-legend" id="status-donut-legend">
+                  <!-- Poblado dinámicamente desde /api/dashboard/stats -->
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: ADMIN REQUESTS BANDBOX -->
+      <div class="tab-view" id="admin-requests">
+        <div class="glass-panel">
+          <h2 class="section-title"><i class="fa-solid fa-inbox"></i> Bandeja de Recepción de Trámites</h2>
+          <p class="section-subtitle">Administra, audita y valida los requisitos adjuntados de forma digital por los alumnos. Selecciona la oficina reguladora actual para filtrar solicitudes.</p>
+
+          <div class="search-bar-container" style="margin-bottom:1.5rem;">
+            <select class="filter-select" id="admin-office-filter" aria-label="Filtrar por oficina" onchange="buscarEnBandeja()" style="padding: 0.8rem 1.5rem;">
+              <option value="">Todas las Oficinas</option>
+            </select>
+            <select class="filter-select" id="admin-status-filter" aria-label="Filtrar por estado" onchange="buscarEnBandeja()" style="padding: 0.8rem 1.5rem;">
+              <option value="">Todos los estados</option>
+              <option>SOLICITADO</option>
+              <option>EN PROCESO</option>
+              <option>OBSERVADO</option>
+              <option>PAGADO</option>
+              <option>PAGADO SIN ADJUNTO</option>
+              <option>CERRADO</option>
+              <option>ANULADO</option>
+            </select>
+            <div class="search-input-wrapper">
+              <i class="fa-solid fa-filter"></i>
+              <input type="text" class="search-input" style="padding-top:0.8rem; padding-bottom:0.8rem;" id="admin-table-search" aria-label="Buscar expediente" oninput="buscarEnBandejaConPausa()" placeholder="Buscar por código de trámite, alumno o DNI...">
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table class="premium-table">
+              <thead>
+                <tr>
+                  <th>Cod. Trámite</th>
+                  <th>Solicitante</th>
+                  <th>Trámite Solicitado</th>
+                  <th>Oficina Resp.</th>
+                  <th>Monto Pago</th>
+                  <th>Estado</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="admin-table-body">
+                <!-- Dynamically populated table rows -->
+              </tbody>
+            </table>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:1rem;">
+            <span id="admin-page-info" style="color:var(--text-muted); font-size:0.85rem;"></span>
+            <div style="display:flex; gap:0.5rem;">
+              <button type="button" class="btn btn-secondary" id="admin-page-prev" onclick="cambiarPagina(-1)">Anterior</button>
+              <button type="button" class="btn btn-secondary" id="admin-page-next" onclick="cambiarPagina(1)">Siguiente</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 7: MANTENIMIENTO (lógica en js/mantenimiento.js) -->
+      <div class="tab-view" id="admin-maintenance">
+        <div class="glass-panel">
+          <h2 class="section-title"><i class="fa-solid fa-screwdriver-wrench"></i> Mantenimiento</h2>
+          <p class="section-subtitle">Administra el catálogo del TUPA, las oficinas y las cuentas del panel. Cada cambio queda en el historial.</p>
+
+          <div class="maintenance-tabs" role="tablist">
+            <button type="button" class="btn btn-secondary" role="tab" data-seccion="tramites">Trámites</button>
+            <button type="button" class="btn btn-secondary" role="tab" data-seccion="oficinas">Oficinas</button>
+            <button type="button" class="btn btn-secondary" role="tab" data-seccion="usuarios">Usuarios</button>
+            <button type="button" class="btn btn-secondary" role="tab" data-seccion="notificaciones">Notificaciones</button>
+            <button type="button" class="btn btn-secondary" role="tab" data-seccion="auditoria">Historial de cambios</button>
+          </div>
+
+          <div class="search-bar-container" id="maintenance-toolbar">
+            <div class="search-input-wrapper">
+              <i class="fa-solid fa-search"></i>
+              <input type="text" class="search-input" id="maintenance-search" aria-label="Buscar en mantenimiento" placeholder="Buscar...">
+            </div>
+            <select class="filter-select" id="maintenance-filter" aria-label="Filtrar trámites">
+              <option value="">Todos los trámites</option>
+              <option value="sin-requisitos">Sin requisitos registrados</option>
+              <option value="sin-oficina">Sin oficina asignada</option>
+              <option value="ocultos">Ocultos del catálogo</option>
+            </select>
+            <button type="button" class="btn btn-primary" id="maintenance-new"><i class="fa-solid fa-plus"></i> <span></span></button>
+          </div>
+
+          <p id="maintenance-info" role="status" style="color:var(--text-muted); font-size:0.85rem; margin-bottom:1rem;"></p>
+          <div class="table-container">
+            <table class="premium-table">
+              <thead id="maintenance-head"></thead>
+              <tbody id="maintenance-body"></tbody>
+            </table>
+          </div>
+          <div id="maintenance-pager" style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:1rem;">
+            <button type="button" class="btn btn-secondary" id="maintenance-prev">Anterior</button>
+            <button type="button" class="btn btn-secondary" id="maintenance-next">Siguiente</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: ADMIN ANALYTICS & REPORTS -->
+      <div class="tab-view" id="admin-reports">
+        <div class="glass-panel">
+          <h2 class="section-title"><i class="fa-solid fa-file-pdf"></i> Reportes</h2>
+          <p class="section-subtitle">Consulta expedientes, ingresos y tiempos de atención, y descárgalos. El PDF es un resumen sin datos personales; Excel y CSV incluyen el detalle de cada expediente.</p>
+
+          <form id="report-form" novalidate>
+            <div class="form-grid report-filters">
+              <div class="form-group">
+                <label for="report-from">Registrados desde</label>
+                <input type="date" class="input-control" id="report-from">
+              </div>
+              <div class="form-group">
+                <label for="report-to">Hasta</label>
+                <input type="date" class="input-control" id="report-to">
+              </div>
+              <div class="form-group">
+                <label for="report-office">Oficina</label>
+                <select class="input-control" id="report-office"></select>
+              </div>
+              <div class="form-group">
+                <label for="report-status">Estado</label>
+                <select class="input-control" id="report-status"></select>
+              </div>
+            </div>
+            <div class="report-actions">
+              <button type="submit" class="btn btn-primary">Ver reporte</button>
+              <button type="button" class="btn btn-secondary" data-formato="pdf"><i class="fa-solid fa-file-pdf"></i> Descargar PDF</button>
+              <button type="button" class="btn btn-secondary" data-formato="xlsx"><i class="fa-solid fa-file-excel"></i> Descargar Excel</button>
+              <button type="button" class="btn btn-secondary" data-formato="csv"><i class="fa-solid fa-file-csv"></i> Descargar CSV</button>
+            </div>
+            <p id="report-message" role="status" style="min-height:1.3rem; margin:0.75rem 0; font-size:0.9rem;"></p>
+          </form>
+          <div id="report-result"></div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ==========================================
+       MODAL DE DETALLE DE TRÁMITE
+       ========================================== -->
+  <div class="modal-overlay" id="procedure-detail-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div>
+          <div class="procedure-code" id="modal-proc-code">PA88401484E</div>
+          <h3 id="modal-proc-title" style="font-family:var(--font-display); font-size:1.3rem; margin-top:0.5rem; color:var(--text-main);"></h3>
+        </div>
+        <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="detail-section-title"><i class="fa-solid fa-circle-info"></i> Descripción del Trámite</div>
+        <p id="modal-proc-desc" style="font-size:0.9rem; color:var(--text-muted); line-height:1.6; margin-bottom:2rem;"></p>
+
+        <div class="detail-section-title"><i class="fa-solid fa-list-check"></i> Requisitos Legales del TUPA</div>
+        <ul class="requisite-list" id="modal-proc-requisites">
+          <!-- Populated dynamically -->
+        </ul>
+
+        <div class="detail-section-title"><i class="fa-solid fa-coins"></i> Tasa Administrativa</div>
+        <div class="cost-grid">
+          <div>
+            <div class="cost-label" id="modal-proc-cost-desc">PAGO POR DERECHO DE TRAMITE</div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">Banco de la Nación / Caja UNSAAC (Código Banco: <span id="modal-proc-bank">0023</span>)</div>
+          </div>
+          <div class="cost-value" id="modal-proc-cost-value">S/. 220.80</div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn btn-secondary" onclick="closeModal()">Cerrar Consulta</button>
+          <button class="btn btn-primary" id="btn-modal-initiate" onclick="initiateFromModal()"><i class="fa-solid fa-file-signature"></i> Iniciar Trámite Digital</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL DE GESTIÓN ADMINISTRATIVA (OFICINA)
+       ========================================== -->
+  <div class="modal-overlay" id="admin-action-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div>
+          <span class="procedure-code" id="admin-modal-id">TR-2026-0391</span>
+          <h3 id="admin-modal-student" style="font-family:var(--font-display); font-size:1.25rem; margin-top:0.5rem; color:var(--text-main);"></h3>
+        </div>
+        <button class="modal-close" onclick="closeAdminModal()"><i class="fa-solid fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        
+        <div class="detail-section-title"><i class="fa-solid fa-file-lines"></i> Información de la Solicitud</div>
+        <div class="form-grid" style="margin-bottom: 1.5rem;">
+          <div>
+            <label>Trámite Solicitado</label>
+            <p id="admin-modal-proc-name" style="font-size:0.9rem; color:var(--text-main); font-weight:600;"></p>
+          </div>
+          <div>
+            <label>Código de Alumno / Especialidad</label>
+            <p id="admin-modal-student-meta" style="font-size:0.9rem; color:var(--text-main);"></p>
+          </div>
+          <div>
+            <label>Código de Voucher Bancario</label>
+            <p id="admin-modal-voucher" style="font-size:0.9rem; color:var(--color-secondary); font-weight:700;"></p>
+          </div>
+          <div>
+            <label>Monto del Trámite</label>
+            <p id="admin-modal-cost" style="font-size:0.9rem; color:var(--color-success); font-weight:700;"></p>
+          </div>
+        </div>
+
+        <div class="detail-section-title"><i class="fa-solid fa-paperclip"></i> Archivos Digitales Cargados</div>
+        <div class="uploaded-files-list" id="admin-modal-files" style="margin-bottom: 2rem;">
+          <!-- Dynamically populated files to view/approve -->
+        </div>
+
+        <div class="detail-section-title"><i class="fa-solid fa-clock-rotate-left"></i> Historial</div>
+        <ul class="requisite-list" id="admin-modal-history" style="margin-bottom:2rem; max-height:220px; overflow-y:auto;"></ul>
+
+        <div class="detail-section-title"><i class="fa-solid fa-signature"></i> Calificar y Resolver Solicitud</div>
+        <p style="font-size:0.9rem; margin-bottom:1rem;">Estado actual: <strong id="admin-modal-current-status"></strong></p>
+        <p id="admin-no-transitions" style="display:none; color:var(--text-muted); font-size:0.9rem; margin-bottom:2rem;"></p>
+        <div id="admin-resolution-fields">
+          <div class="form-group" style="margin-bottom:1rem;">
+            <label for="admin-change-status">Nuevo Estado</label>
+            <select class="input-control" id="admin-change-status"></select>
+          </div>
+          <div class="form-group" style="margin-bottom:1rem;">
+            <label for="admin-observation">Observación <span style="font-weight:400; color:var(--text-muted);">(obligatoria al observar o anular; el solicitante podrá leerla)</span></label>
+            <textarea class="input-control" id="admin-observation" rows="3" maxlength="500"></textarea>
+          </div>
+        </div>
+        <p id="admin-resolution-error" role="alert" style="color:var(--color-danger); font-size:0.85rem; min-height:1.2rem; margin-bottom:0.5rem;"></p>
+
+        <div class="modal-actions">
+          <button class="btn btn-secondary" onclick="closeAdminModal()">Cancelar</button>
+          <button class="btn btn-primary" id="btn-save-resolution" onclick="saveAdminResolution()"><i class="fa-solid fa-save"></i> Guardar Resolución</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL DE LOGIN ADMINISTRATIVO
+       ========================================== -->
+  <div class="modal-overlay" id="admin-login-modal">
+    <div class="modal-container" style="max-width:420px;">
+      <div class="modal-header">
+        <div>
+          <h3 style="font-family:var(--font-display); font-size:1.2rem; color:var(--text-main);">
+            <i class="fa-solid fa-lock" style="color:var(--color-primary);"></i> Acceso Administrativo
+          </h3>
+          <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.25rem;">Ingresa con tus credenciales de oficina UNSAAC.</p>
+        </div>
+        <button class="modal-close" onclick="closeAdminLoginModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="admin-login-form" onsubmit="handleAdminLogin(event)">
+          <div class="form-group full-width" style="margin-bottom:1rem;">
+            <label for="admin-login-user">Usuario</label>
+            <input type="text" class="input-control" id="admin-login-user" placeholder="Ej. ADMIN" required autocomplete="username">
+          </div>
+          <div class="form-group full-width" style="margin-bottom:0.5rem;">
+            <label for="admin-login-password">Contraseña</label>
+            <input type="password" class="input-control" id="admin-login-password" placeholder="••••••••" required autocomplete="current-password">
+          </div>
+          <p id="admin-login-error" style="color:var(--color-danger); font-size:0.85rem; min-height:1.2rem; margin-bottom:0.5rem;"></p>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" onclick="closeAdminLoginModal()">Cancelar</button>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-right-to-bracket"></i> Ingresar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE MANTENIMIENTO (el contenido lo arma js/mantenimiento.js) -->
+  <div class="modal-overlay" id="maintenance-modal" role="dialog" aria-modal="true" aria-labelledby="maintenance-modal-title">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 id="maintenance-modal-title" style="font-family:var(--font-display); font-size:1.25rem; color:var(--text-main);"></h3>
+        <button type="button" class="modal-close" id="maintenance-modal-close" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="maintenance-form" novalidate>
+          <div id="maintenance-fields"></div>
+          <p id="maintenance-error" role="alert" style="color:var(--color-danger); font-size:0.9rem; min-height:1.3rem; margin-bottom:0.5rem;"></p>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" id="maintenance-cancel">Cancelar</button>
+            <button type="submit" class="btn btn-primary" id="maintenance-save">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Funciones puras reutilizadas y cubiertas por pruebas unitarias (ver tests/frontend) -->
+  <script src="js/utils.js"></script>
+
+  <!-- ==========================================
+       JAVASCRIPT LOGIC & DATABASE SIMULATOR
+       ========================================== -->
+  <script>
+    // -------------------------------------------------------------
+    // Application state (backed by the real REST API + MySQL)
+    // -------------------------------------------------------------
+    let catalog = [];
+    let uploadedFiles = [];
+    let paymentUploadedFiles = [];
+    let subsanacionFiles = [];
+    let currentSelectedProcedure = null;
+    let adminSolicitudes = [];
+    let currentAdminRequestId = null;
+
+    let adminPagina = 1;
+    let adminPaginas = 1;
+    let adminConsulta = 0;
+    let esperaBusqueda = null;
+    const { escapeHtml } = TupaUtils;
+
+    // La sesión dura lo que dure la pestaña. Se limpian las sesiones que
+    // versiones anteriores dejaban guardadas en el navegador.
+    localStorage.removeItem('unsaac_admin_token');
+    localStorage.removeItem('unsaac_admin_user');
+    let adminToken = sessionStorage.getItem('unsaac_admin_token') || null;
+    let adminUser = JSON.parse(sessionStorage.getItem('unsaac_admin_user') || 'null');
+
+    // Initialize Application
+    document.addEventListener("DOMContentLoaded", async () => {
+      await loadCatalog();
+      fetch('/api/demostracion').then(r => r.json())
+        .then(d => { document.getElementById('demo-banner').hidden = !d.demostracion; }).catch(() => {});
+      updateAdminSessionUI();
+    });
+
+    // -------------------------------------------------------------
+    // API HELPERS
+    // -------------------------------------------------------------
+    function getAdminHeaders() {
+      return adminToken ? { 'Authorization': `Bearer ${adminToken}` } : {};
+    }
+
+    async function adminFetch(url, options = {}) {
+      const headers = { ...(options.headers || {}), ...getAdminHeaders() };
+      const res = await fetch(url, { ...options, headers });
+      if (res.status === 401) {
+        handleAdminLogout();
+        openAdminLoginModal();
+        throw new Error('Tu sesión expiró. Vuelve a iniciar sesión.');
+      }
+      return res;
+    }
+
+    async function loadCatalog() {
+      try {
+        const res = await fetch('/api/catalogo');
+        const data = await res.json();
+        catalog = data.catalog || [];
+      } catch (err) {
+        console.error('No se pudo cargar el catálogo TUPA', err);
+        catalog = [];
+      }
+      renderCatalog(catalog);
+      populateSelectCatalog(catalog);
+      populateOfficeFilters(catalog);
+      updateFormRequisites();
+    }
+
+    function populateOfficeFilters(items) {
+      const offices = [...new Set(items.map(i => i.office))].sort();
+      ['catalog-office-filter'].forEach(id => {
+        const select = document.getElementById(id);
+        if (!select) return;
+        const current = select.value;
+        select.innerHTML = '<option value="">Todas las Oficinas</option>';
+        offices.forEach(office => {
+          const opt = document.createElement('option');
+          opt.value = office;
+          opt.innerText = office;
+          select.appendChild(opt);
+        });
+        select.value = current;
+      });
+    }
+
+    // -------------------------------------------------------------
+    // ADMIN AUTHENTICATION
+    // -------------------------------------------------------------
+    function openAdminLoginModal() {
+      document.getElementById('admin-login-modal').classList.add('open');
+    }
+
+    function closeAdminLoginModal() {
+      document.getElementById('admin-login-modal').classList.remove('open');
+      document.getElementById('admin-login-error').textContent = '';
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const clogin = document.getElementById('admin-login-user').value.trim();
+      const password = document.getElementById('admin-login-password').value;
+      const errorEl = document.getElementById('admin-login-error');
+      errorEl.textContent = '';
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ clogin, password })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'No se pudo iniciar sesión.');
+
+        adminToken = data.token;
+        adminUser = data.user;
+        sessionStorage.setItem('unsaac_admin_token', adminToken);
+        sessionStorage.setItem('unsaac_admin_user', JSON.stringify(adminUser));
+
+        closeAdminLoginModal();
+        document.getElementById('admin-login-form').reset();
+        setPortalUI('admin');
+        await activateAdminPortal();
+      } catch (err) {
+        errorEl.textContent = err.message;
+      }
+    }
+
+    function handleAdminLogout() {
+      Mantenimiento.cerrarVentana();
+      closeAdminModal();
+      adminToken = null;
+      adminUser = null;
+      sessionStorage.removeItem('unsaac_admin_token');
+      sessionStorage.removeItem('unsaac_admin_user');
+      updateAdminSessionUI();
+      switchPortal('student');
+    }
+
+    function updateAdminSessionUI() {
+      const info = document.getElementById('admin-session-info');
+      if (!info) return;
+      info.innerHTML = adminUser
+        ? `<i class="fa-solid fa-user-shield"></i> ${escapeHtml(adminUser.perfil)}<br><small>${escapeHtml(adminUser.nombres || adminUser.clogin)}</small>`
+        : '';
+    }
+
+    // -------------------------------------------------------------
+    // PORTAL NAVIGATION & ROUTING
+    // -------------------------------------------------------------
+    function openPaymentModal() {
+      document.getElementById('payment-modal-overlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePaymentModal() {
+      document.getElementById('payment-modal-overlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function handlePaymentOverlayClick(e) {
+      if (e.target === document.getElementById('payment-modal-overlay')) {
+        closePaymentModal();
+      }
+    }
+
+    function switchPortal(portal) {
+      if (portal === 'admin' && !adminToken) {
+        openAdminLoginModal();
+        return;
+      }
+      setPortalUI(portal);
+      if (portal === 'admin') {
+        activateAdminPortal();
+      } else {
+        switchTab('student-catalog');
+      }
+    }
+
+    function setPortalUI(portal) {
+      document.getElementById("btn-student-view").classList.toggle("active", portal === 'student');
+      document.getElementById("btn-admin-view").classList.toggle("active", portal === 'admin');
+      document.getElementById("student-nav-group").style.display = portal === 'student' ? "block" : "none";
+      document.getElementById("admin-nav-group").style.display = portal === 'admin' ? "block" : "none";
+
+      document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
+      const targetTabId = portal === 'student' ? 'student-catalog' : pestanaInicialAdmin();
+      document.querySelector(`[data-tab="${targetTabId}"]`)?.classList.add("active");
+    }
+
+    function tienePermiso(permiso) {
+      return Boolean(adminUser?.permisos?.includes(permiso));
+    }
+
+    function pestanaInicialAdmin() {
+      return tienePermiso('VER_ESTADISTICAS') ? 'admin-dashboard' : 'admin-requests';
+    }
+
+    async function activateAdminPortal() {
+      updateAdminSessionUI();
+      // Solo se muestran las opciones del perfil; el servidor también lo verifica.
+      document.querySelectorAll('[data-permiso]').forEach(el => {
+        el.style.display = tienePermiso(el.dataset.permiso) ? '' : 'none';
+      });
+      switchTab(pestanaInicialAdmin());
+      await loadAdminOffices();
+      await refreshAdminData();
+    }
+
+    async function loadAdminOffices() {
+      const select = document.getElementById('admin-office-filter');
+      try {
+        const { unidades } = await (await fetch('/api/unidades')).json();
+        select.innerHTML = '<option value="">Todas las Oficinas</option>' +
+          unidades.map(u => `<option value="${Number(u.id)}">${escapeHtml(u.nombre)}</option>`).join('') +
+          '<option value="0">Sin oficina asignada</option>';
+      } catch (err) {
+        console.error('No se pudieron cargar las oficinas', err);
+      }
+    }
+
+    async function refreshAdminData() {
+      await Promise.all([
+        tienePermiso('VER_ESTADISTICAS') ? updateDashboardStats() : null,
+        renderAdminTable()
+      ]);
+    }
+
+    function switchTab(tabId) {
+      // Hide all tabs
+      document.querySelectorAll(".tab-view").forEach(tab => tab.classList.remove("active"));
+      
+      // Highlight sidebar item
+      document.querySelectorAll(".nav-item").forEach(nav => {
+        if (nav.getAttribute("data-tab") === tabId) {
+          nav.classList.add("active");
+        } else {
+          nav.classList.remove("active");
+        }
+      });
+
+      // Show requested tab
+      const targetTab = document.getElementById(tabId);
+      if (targetTab) {
+        targetTab.classList.add("active");
+      }
+    }
+
+    // -------------------------------------------------------------
+    // STUDENT PORTAL LOGIC
+    // -------------------------------------------------------------
+    function renderCatalog(catalogItems) {
+      const container = document.getElementById("catalog-cards-container");
+      container.innerHTML = "";
+
+      if (catalogItems.length === 0) {
+        container.innerHTML = `
+          <div style="grid-column: span 3; text-align:center; padding:3rem; color:var(--text-muted);">
+            <i class="fa-solid fa-folder-open" style="font-size:3rem; margin-bottom:1rem; opacity:0.3;"></i>
+            <h4>No se encontraron trámites con esos términos</h4>
+            <p>Intenta buscar otra palabra clave.</p>
+          </div>
+        `;
+        return;
+      }
+
+      catalogItems.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "catalog-card";
+        card.onclick = () => openModal(item.codigo);
+        
+        card.innerHTML = `
+          <div>
+            <div class="card-header-info">
+              <span class="procedure-code">${escapeHtml(item.codigo)}</span>
+              <span class="procedure-office"><i class="fa-solid fa-building-columns"></i> ${escapeHtml(item.office)}</span>
+            </div>
+            <h3 class="procedure-title">${escapeHtml(item.denominacion)}</h3>
+            <p class="procedure-description">${escapeHtml(item.descripcion)}</p>
+          </div>
+          <div class="card-footer">
+            <span class="monto-badge">S/. ${Number(item.monto).toFixed(2)}</span>
+            <button class="btn-card-action">Ver Requisitos <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function filterCatalog() {
+      const query = document.getElementById("catalog-search-box").value;
+      const office = document.getElementById("catalog-office-filter").value;
+      const filtered = TupaUtils.filterCatalogItems(catalog, query, office);
+      renderCatalog(filtered);
+    }
+
+    // Modal Details
+    function openModal(code) {
+      const item = catalog.find(c => c.codigo == code);
+      if (!item) return;
+
+      currentSelectedProcedure = item;
+      document.getElementById("modal-proc-code").innerText = item.codigo;
+      document.getElementById("modal-proc-title").innerText = item.denominacion;
+      document.getElementById("modal-proc-desc").innerText = item.descripcion;
+      document.getElementById("modal-proc-bank").innerText = item.codigoBanco || "BN-023";
+      document.getElementById("modal-proc-cost-value").innerText = `S/. ${Number(item.monto).toFixed(2)}`;
+
+      const reqContainer = document.getElementById("modal-proc-requisites");
+      reqContainer.innerHTML = "";
+      item.requisites.forEach(req => {
+        const li = document.createElement("li");
+        li.innerText = req;
+        reqContainer.appendChild(li);
+      });
+
+      document.getElementById("procedure-detail-modal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("procedure-detail-modal").classList.remove("open");
+    }
+
+    function initiateFromModal() {
+      closeModal();
+      if (currentSelectedProcedure) {
+        document.getElementById("submit-tramite-select").value = currentSelectedProcedure.codigo;
+        updateFormRequisites();
+        switchTab('student-submit');
+      }
+    }
+
+    // -------------------------------------------------------------
+    // FORM REGISTRATION LOGIC
+    // -------------------------------------------------------------
+    function populateSelectCatalog(items) {
+      const select = document.getElementById("submit-tramite-select");
+      select.innerHTML = "";
+
+      items.forEach(item => {
+        const opt = document.createElement("option");
+        opt.value = item.codigo;
+        opt.innerText = `[${item.codigo}] ${item.denominacion}`;
+        select.appendChild(opt);
+      });
+    }
+
+    function updateFormRequisites() {
+      const code = document.getElementById("submit-tramite-select").value;
+      const item = catalog.find(c => c.codigo == code);
+      if (!item) return;
+
+      document.getElementById("payment-monto-label").innerText = `S/. ${Number(item.monto).toFixed(2)}`;
+
+      const checkListContainer = document.getElementById("form-requisite-checklist");
+      checkListContainer.innerHTML = "";
+      
+      item.requisites.forEach((req, idx) => {
+        const itemDiv = document.createElement("div");
+        itemDiv.style.display = "flex";
+        itemDiv.style.alignItems = "flex-start";
+        itemDiv.style.gap = "0.75rem";
+        itemDiv.style.padding = "0.6rem 0";
+        
+        itemDiv.innerHTML = `
+          <input type="checkbox" id="req-check-${idx}" style="margin-top: 0.25rem;" required>
+          <label for="req-check-${idx}" style="color:var(--text-main); font-weight:500; line-height:1.4; cursor:pointer;">
+            ${escapeHtml(req)}
+          </label>
+        `;
+        checkListContainer.appendChild(itemDiv);
+      });
+    }
+
+    // File Upload Simulation
+    function triggerFileInput() {
+      document.getElementById("form-file-input").click();
+    }
+
+    function renderSelectedFiles(containerId, files, onRemove) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      files.forEach((file, idx) => {
+        const badge = document.createElement("div");
+        badge.className = "file-badge";
+        badge.innerHTML = `
+          <div class="file-name">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>${escapeHtml(file.name)} (${(file.size / 1024 / 1024).toFixed(2)} MB)</span>
+          </div>
+          <button class="btn-remove-file" type="button" aria-label="Quitar archivo">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        `;
+        badge.querySelector('button').addEventListener('click', () => onRemove(idx));
+        container.appendChild(badge);
+      });
+    }
+
+    function agregarArchivos(actuales, event, maximo) {
+      const juntos = [...actuales, ...event.target.files];
+      event.target.value = '';
+      if (juntos.length > maximo) alert(`Puedes adjuntar ${maximo} archivos como máximo.`);
+      return juntos.slice(0, maximo);
+    }
+
+    function renderUploadedFiles() {
+      renderSelectedFiles('uploaded-files-container', uploadedFiles, idx => {
+        uploadedFiles.splice(idx, 1);
+        renderUploadedFiles();
+      });
+    }
+
+    function renderPaymentFiles() {
+      renderSelectedFiles('payment-uploaded-files-container', paymentUploadedFiles, idx => {
+        paymentUploadedFiles.splice(idx, 1);
+        renderPaymentFiles();
+      });
+    }
+
+    function handleFileSelected(event) {
+      uploadedFiles = agregarArchivos(uploadedFiles, event, 5);
+      renderUploadedFiles();
+    }
+
+    function triggerPaymentFileInput() {
+      document.getElementById("payment-file-input").click();
+    }
+
+    function handlePaymentFileSelected(event) {
+      paymentUploadedFiles = agregarArchivos(paymentUploadedFiles, event, 2);
+      renderPaymentFiles();
+    }
+
+    function resetSubmitForm() {
+      document.getElementById("submit-tramite-form").reset();
+      uploadedFiles = [];
+      renderUploadedFiles();
+      updateFormRequisites();
+    }
+
+    function resetPaymentForm() {
+      document.getElementById("submit-payment-form").reset();
+      paymentUploadedFiles = [];
+      renderPaymentFiles();
+    }
+
+    async function mostrarRastreo(codigo, dni) {
+      document.getElementById("tracking-input-id").value = codigo;
+      document.getElementById("tracking-input-dni").value = dni;
+      await searchTrackingData();
+      switchTab('student-track');
+    }
+
+    // Evita que un doble clic envíe el formulario dos veces.
+    async function conBotonBloqueado(form, accion) {
+      const boton = form.querySelector('button[type="submit"]');
+      if (boton.disabled) return;
+      boton.disabled = true;
+      try {
+        await accion();
+      } catch (error) {
+        alert(error.message);
+      } finally {
+        boton.disabled = false;
+      }
+    }
+
+    async function handlePaymentSubmission(e) {
+      e.preventDefault();
+      const codigo = document.getElementById("payment-request-id").value.trim().toUpperCase();
+      const dni = document.getElementById("payment-student-dni").value.trim();
+
+      const formData = new FormData();
+      formData.append('dni', dni);
+      formData.append('voucher', document.getElementById("payment-only-voucher").value.trim());
+      paymentUploadedFiles.forEach(file => formData.append('files', file));
+
+      await conBotonBloqueado(e.target, async () => {
+        const response = await fetch(`/api/solicitudes/${encodeURIComponent(codigo)}/pago`, { method: 'POST', body: formData });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'No se pudo registrar el pago.');
+
+        resetPaymentForm();
+        closePaymentModal();
+        alert(`Comprobante registrado en el expediente ${data.id}.\nTesorería validará el pago.`);
+        await mostrarRastreo(data.id, dni);
+      });
+    }
+
+    async function handleTramiteSubmission(e) {
+      e.preventDefault();
+
+      const code = document.getElementById("submit-tramite-select").value;
+      const item = catalog.find(c => c.codigo == code);
+      if (!item) return;
+
+      const checkboxes = document.querySelectorAll('#form-requisite-checklist input[type="checkbox"]');
+      const requisitesChecked = Array.from(checkboxes).filter(cb => cb.checked).length;
+      const valor = id => document.getElementById(id).value.trim();
+      const dni = valor("student-dni");
+
+      const validation = TupaUtils.validateSolicitudForm({
+        dni,
+        nombres: valor("student-names"),
+        apellidoPaterno: valor("student-apellido-paterno"),
+        requisitesTotal: checkboxes.length,
+        requisitesChecked
+      });
+      if (!validation.valid) {
+        alert(validation.error);
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append('procedureCode', item.codigo);
+      formData.append('dni', dni);
+      formData.append('nombres', valor("student-names"));
+      formData.append('apellidoPaterno', valor("student-apellido-paterno"));
+      formData.append('apellidoMaterno', valor("student-apellido-materno"));
+      formData.append('codigoAlumno', valor("student-code"));
+      formData.append('correo', valor("student-email"));
+      formData.append('telefono', valor("student-phone"));
+      formData.append('tipoSolicitante', '1');
+      formData.append('voucher', valor("payment-voucher"));
+      uploadedFiles.forEach(file => formData.append('files', file));
+
+      await conBotonBloqueado(e.target, async () => {
+        const response = await fetch('/api/solicitudes', { method: 'POST', body: formData });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'No se pudo registrar la solicitud.');
+
+        resetSubmitForm();
+        alert(`¡Solicitud enviada con éxito!\nCódigo de Trámite: ${data.id}\nConserva este código: lo necesitarás junto con tu DNI para hacer seguimiento.`);
+        await mostrarRastreo(data.id, dni);
+      });
+    }
+
+    // -------------------------------------------------------------
+    // TRACKING / TRACEABILITY LOGIC
+    // -------------------------------------------------------------
+    async function searchTrackingData() {
+      const codigo = document.getElementById("tracking-input-id").value.trim().toUpperCase();
+      const dni = document.getElementById("tracking-input-dni").value.trim();
+      const resultBox = document.getElementById("tracking-result-box");
+      const emptyState = document.getElementById("tracking-empty-state");
+
+      if (!codigo || !dni) {
+        alert("Ingresa el código de trámite y el DNI del solicitante.");
+        return;
+      }
+
+      let request = null;
+      let mensaje = 'No se pudo consultar el expediente. Intenta de nuevo.';
+      try {
+        const res = await fetch(`/api/solicitudes/rastreo?${new URLSearchParams({ codigo, dni })}`);
+        const data = await res.json();
+        if (res.ok) request = data;
+        else mensaje = data.error || mensaje;
+      } catch (err) {
+        console.error(err);
+      }
+
+      if (!request) {
+        emptyState.style.display = "block";
+        resultBox.style.display = "none";
+        emptyState.innerHTML = `
+          <i class="fa-solid fa-circle-exclamation" style="font-size: 3rem; color:var(--color-danger); margin-bottom: 1rem;"></i>
+          <h4>Expediente No Encontrado</h4>
+          <p>${escapeHtml(mensaje)}</p>
+        `;
+        return;
+      }
+
+      emptyState.style.display = "none";
+      resultBox.style.display = "block";
+
+      // Render request metadata card and step timeline
+      resultBox.innerHTML = [request].map(request => {
+        const meta = TupaUtils.getStatusMeta(request.status);
+        const statusClass = request.status.toLowerCase().replace(/ /g, "_");
+
+        return `
+          <div class="glass-panel" style="background:rgba(123,24,40,0.03); border-color:rgba(123,24,40,0.08); padding:1.5rem; margin-bottom:1.5rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+              <div>
+                <span class="procedure-code" style="font-size:0.85rem;">Expediente: ${escapeHtml(request.id)}</span>
+                <h3 style="font-family:var(--font-display); color:var(--text-main); font-size:1.25rem; margin-top:0.3rem;">${escapeHtml(request.procedureName || 'Trámite TUPA')}</h3>
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.25rem;">
+                  <i class="fa-solid fa-building-columns"></i> Dependencia: ${escapeHtml(request.office)} | <i class="fa-solid fa-receipt"></i> ${request.monto === 0 ? 'Trámite gratuito' : request.pagoRegistrado ? 'Voucher registrado' : 'Pago pendiente'}
+                </p>
+              </div>
+              <div>
+                <span class="status-badge ${statusClass}">
+                  <i class="fa-solid ${meta.icon}"></i> ${meta.label}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          ${request.status === 'OBSERVADO' ? formularioSubsanacion(request) : ''}
+          <h4 style="font-family:var(--font-display); color:var(--text-main); margin-bottom:1.5rem;"><i class="fa-solid fa-list-check"></i> Historial de Trazabilidad Administrativa</h4>
+          <div class="tracking-timeline" style="margin-bottom:2rem;">
+            ${request.history.map((hist, idx) => {
+              const isLatest = idx === 0;
+              const completedClass = isLatest ? "active" : "completed";
+              return `
+                <div class="timeline-step ${completedClass}">
+                  <div class="timeline-node ${isLatest ? 'pulse-node' : ''}"></div>
+                  <div class="timeline-content">
+                    <div class="timeline-header">
+                      <span class="timeline-title">${escapeHtml(hist.status)}</span>
+                      <span class="timeline-time">${escapeHtml(hist.fecha)}</span>
+                    </div>
+                    <p class="timeline-desc">${escapeHtml(hist.descripcion)}</p>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }).join('');
+
+      subsanacionFiles = [];
+      document.getElementById('subsanacion-form')?.addEventListener('submit', e => enviarSubsanacion(e, request.id, dni));
+      document.getElementById('subsanacion-archivos')?.addEventListener('change', e => {
+        subsanacionFiles = agregarArchivos(subsanacionFiles, e, 5);
+        renderSubsanacionFiles();
+      });
+    }
+
+    function formularioSubsanacion(request) {
+      return `
+        <form id="subsanacion-form" class="glass-panel" style="border:2px solid #b45309; padding:1.5rem; margin-bottom:1.5rem;">
+          <h4 style="margin-bottom:0.75rem;">Corrige la observación para continuar</h4>
+          <p id="subsanacion-motivo" style="margin-bottom:1rem; line-height:1.5; overflow-wrap:anywhere;">${escapeHtml(request.history[0]?.descripcion)}</p>
+          <div class="form-group" style="margin-bottom:1rem;">
+            <label for="subsanacion-archivos">Archivos corregidos (hasta 5 PDF, JPG o PNG)</label>
+            <input type="file" id="subsanacion-archivos" accept=".pdf,.jpg,.jpeg,.png" multiple>
+          </div>
+          <div class="uploaded-files-list" id="subsanacion-lista"></div>
+          ${request.monto > 0 ? `<div class="form-group" style="margin-bottom:1rem;">
+            <label for="subsanacion-voucher">Voucher corregido (solo si te lo pidieron)</label>
+            <input class="input-control" id="subsanacion-voucher" maxlength="10">
+          </div>` : ''}
+          <div class="form-group" style="margin-bottom:1rem;">
+            <label for="subsanacion-comentario">Explicación (opcional)</label>
+            <textarea class="input-control" id="subsanacion-comentario" rows="2" maxlength="400"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Enviar subsanación</button>
+        </form>`;
+    }
+
+    function renderSubsanacionFiles() {
+      renderSelectedFiles('subsanacion-lista', subsanacionFiles, idx => {
+        subsanacionFiles.splice(idx, 1);
+        renderSubsanacionFiles();
+      });
+    }
+
+    async function enviarSubsanacion(e, id, dni) {
+      e.preventDefault();
+      const formData = new FormData();
+      formData.append('dni', dni);
+      formData.append('voucher', document.getElementById('subsanacion-voucher')?.value.trim() || '');
+      formData.append('comentario', document.getElementById('subsanacion-comentario').value.trim());
+      subsanacionFiles.forEach(file => formData.append('files', file));
+
+      await conBotonBloqueado(e.target, async () => {
+        const response = await fetch(`/api/solicitudes/${encodeURIComponent(id)}/subsanacion`, { method: 'POST', body: formData });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'No se pudo enviar la subsanación.');
+        alert('Recibimos tu subsanación. La oficina la revisará.');
+        await mostrarRastreo(id, dni);
+      });
+    }
+
+    // -------------------------------------------------------------
+    // ADMINISTRATIVE PORTAL LOGIC (OFFICES)
+    // -------------------------------------------------------------
+    function buscarEnBandeja() {
+      adminPagina = 1;
+      return renderAdminTable();
+    }
+
+    function buscarEnBandejaConPausa() {
+      clearTimeout(esperaBusqueda);
+      esperaBusqueda = setTimeout(buscarEnBandeja, 300);
+    }
+
+    function cambiarPagina(paso) {
+      adminPagina = Math.min(adminPaginas, Math.max(1, adminPagina + paso));
+      return renderAdminTable();
+    }
+
+    async function renderAdminTable() {
+      const tbody = document.getElementById("admin-table-body");
+      const consulta = ++adminConsulta;
+      const params = new URLSearchParams({
+        pagina: adminPagina,
+        officeId: document.getElementById("admin-office-filter").value,
+        estado: document.getElementById("admin-status-filter").value,
+        search: document.getElementById("admin-table-search").value.trim()
+      });
+
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:2rem; color:var(--text-muted);">Cargando expedientes...</td></tr>`;
+
+      try {
+        const res = await adminFetch(`/api/solicitudes?${params}`);
+        const data = await res.json();
+        if (consulta !== adminConsulta) return; // ya hay una búsqueda más reciente
+        if (!res.ok) throw new Error(data.error || 'No se pudo cargar la bandeja de trámites.');
+        adminSolicitudes = data.resultados;
+        adminPaginas = data.paginas;
+        document.getElementById("admin-page-info").innerText = `${data.total} expediente(s) · Página ${data.pagina} de ${data.paginas}`;
+        document.getElementById("admin-page-prev").disabled = data.pagina <= 1;
+        document.getElementById("admin-page-next").disabled = data.pagina >= data.paginas;
+      } catch (err) {
+        if (consulta !== adminConsulta) return;
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:2rem; color:var(--color-danger);">${escapeHtml(err.message)}</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = "";
+
+      if (adminSolicitudes.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" style="text-align:center; padding:3rem; color:var(--text-muted);">
+              <i class="fa-solid fa-folder-open" style="font-size:2.5rem; margin-bottom:1rem; opacity:0.3;"></i>
+              <p>No hay expedientes con esos filtros.</p>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      adminSolicitudes.forEach(req => {
+        const apellidos = [req.apellidoPaterno, req.apellidoMaterno].filter(Boolean).join(' ');
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td style="font-weight:700; color:var(--color-primary);">${escapeHtml(req.id)}</td>
+          <td>
+            <div style="font-weight:600; color:var(--text-main);">${escapeHtml(`${req.nombres} ${apellidos}`)}</div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">Cód: ${escapeHtml(req.codigoAlumno || '-')} | DNI: ${escapeHtml(req.dni)}</div>
+          </td>
+          <td style="max-width:200px; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">${escapeHtml(req.procedureName || '')}</td>
+          <td><span style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">${escapeHtml(req.office)}</span></td>
+          <td style="font-weight:700; color:var(--color-success);">S/. ${Number(req.monto).toFixed(2)}</td>
+          <td>
+            <span class="status-badge ${req.status.toLowerCase().replace(/ /g, "_")}">
+              ${escapeHtml(req.status)}
+            </span>
+          </td>
+          <td>
+            <button class="btn-action-icon" title="Calificar expediente" aria-label="Calificar expediente">
+              <i class="fa-solid fa-stamp"></i>
+            </button>
+          </td>
+        `;
+        tr.querySelector('.btn-action-icon').addEventListener('click', () => openAdminModal(req.id));
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openAdminModal(id) {
+      const request = adminSolicitudes.find(r => r.id === id);
+      if (!request) return;
+
+      const apellidos = [request.apellidoPaterno, request.apellidoMaterno].filter(Boolean).join(' ');
+
+      currentAdminRequestId = id;
+      document.getElementById("admin-modal-id").innerText = request.id;
+      document.getElementById("admin-modal-student").innerText = `${request.nombres} ${apellidos}`;
+      document.getElementById("admin-modal-proc-name").innerText = request.procedureName || '';
+      document.getElementById("admin-modal-student-meta").innerText = `Código: ${request.codigoAlumno || '-'} | DNI: ${request.dni} | Correo: ${request.email || '-'}`;
+      document.getElementById("admin-modal-voucher").innerText = request.voucher || "Sin registrar";
+      document.getElementById("admin-modal-cost").innerText = `S/. ${Number(request.monto).toFixed(2)}`;
+
+      const filesContainer = document.getElementById("admin-modal-files");
+      filesContainer.innerHTML = "";
+      if (!request.files.length) {
+        filesContainer.innerHTML = `<p style="color:var(--text-muted); font-size:0.85rem;">No se adjuntaron archivos digitales.</p>`;
+      }
+      request.files.forEach(f => {
+        const badge = document.createElement("div");
+        badge.className = "file-badge";
+        badge.innerHTML = `
+          <div class="file-name">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>${escapeHtml(f.nombreOriginal)}${f.fecha ? ` <small>· ${escapeHtml(f.fecha)}</small>` : ''}${f.disponible ? '' : ' (archivo del sistema anterior, no disponible)'}</span>
+          </div>
+          ${f.disponible && tienePermiso('VER_ARCHIVOS') ? `<button type="button" class="btn btn-secondary" style="padding: 0.25rem 0.6rem; font-size:0.75rem;">
+            <i class="fa-solid fa-eye"></i> Ver
+          </button>` : ''}
+        `;
+        badge.querySelector('button')?.addEventListener('click', () => verArchivo(request.id, f.archivo));
+        filesContainer.appendChild(badge);
+      });
+
+      const etiquetas = {
+        'EN PROCESO': 'EN PROCESO (En evaluación de oficina)',
+        'PAGADO': 'PAGADO (Pago aprobado y verificado)',
+        'OBSERVADO': 'OBSERVADO (El solicitante debe corregir)',
+        'CERRADO': 'CERRADO (Procedimiento resuelto)',
+        'ANULADO': 'ANULADO (Solicitud rechazada)'
+      };
+      const hayOpciones = request.transiciones.length > 0;
+      document.getElementById("admin-modal-current-status").innerText = request.status;
+      document.getElementById("admin-change-status").innerHTML =
+        request.transiciones.map(e => `<option value="${e}">${request.status === 'OBSERVADO' && e === 'EN PROCESO' ? 'LEVANTAR OBSERVACIÓN (Vuelve a revisión)' : etiquetas[e]}</option>`).join('');
+      mostrarHistorialInterno(request.id);
+      document.getElementById("admin-observation").value = '';
+      document.getElementById("admin-resolution-error").textContent = '';
+      document.getElementById("admin-resolution-fields").style.display = hayOpciones ? '' : 'none';
+      document.getElementById("btn-save-resolution").style.display = hayOpciones ? '' : 'none';
+      const aviso = document.getElementById("admin-no-transitions");
+      aviso.style.display = hayOpciones ? 'none' : '';
+      aviso.innerText = ['CERRADO', 'ANULADO'].includes(request.status)
+        ? 'El expediente está en un estado final y ya no se puede modificar.'
+        : request.status === 'OBSERVADO' ? 'Esperando que el solicitante subsane la observación.'
+        : 'Tu perfil no tiene acciones disponibles para este estado.';
+      document.getElementById("admin-action-modal").classList.add("open");
+    }
+
+    async function mostrarHistorialInterno(id) {
+      const lista = document.getElementById("admin-modal-history");
+      lista.innerHTML = '<li>Cargando...</li>';
+      try {
+        const res = await adminFetch(`/api/solicitudes/${encodeURIComponent(id)}/historial`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error);
+        if (id !== currentAdminRequestId) return;
+        lista.innerHTML = data.historial.map(h => `
+          <li><strong>${escapeHtml(h.status)}</strong> · ${escapeHtml(h.fecha)} · ${escapeHtml(h.usuario)}<br>${escapeHtml(h.descripcion)}</li>
+        `).join('') || '<li>Sin movimientos registrados.</li>';
+      } catch (err) {
+        lista.innerHTML = '<li>No se pudo cargar el historial.</li>';
+      }
+    }
+
+    function closeAdminModal() {
+      document.getElementById("admin-action-modal").classList.remove("open");
+    }
+
+    // El archivo se pide con la sesión; no existe un enlace público.
+    async function verArchivo(id, archivo) {
+      const ventana = window.open('', '_blank');
+      try {
+        const res = await adminFetch(`/api/solicitudes/${encodeURIComponent(id)}/archivos/${encodeURIComponent(archivo)}`);
+        if (!res.ok) throw new Error((await res.json()).error || 'No se pudo abrir el archivo.');
+        const url = URL.createObjectURL(await res.blob());
+        if (ventana) ventana.location = url;
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+      } catch (err) {
+        ventana?.close();
+        alert(err.message);
+      }
+    }
+
+    async function saveAdminResolution() {
+      const request = adminSolicitudes.find(r => r.id === currentAdminRequestId);
+      if (!request) return;
+      const boton = document.getElementById("btn-save-resolution");
+      const errorEl = document.getElementById("admin-resolution-error");
+      errorEl.textContent = '';
+      boton.disabled = true;
+
+      try {
+        const res = await adminFetch(`/api/solicitudes/${encodeURIComponent(request.id)}/estado`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            estado: document.getElementById("admin-change-status").value,
+            observacion: document.getElementById("admin-observation").value,
+            estadoEsperado: request.status
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'No se pudo actualizar el expediente.');
+
+        closeAdminModal();
+        await refreshAdminData();
+        alert(`Expediente ${data.id} actualizado a ${data.status}.`);
+      } catch (err) {
+        errorEl.textContent = err.message;
+      } finally {
+        boton.disabled = false;
+      }
+    }
+
+    // -------------------------------------------------------------
+    // STATS & REPORTS
+    // -------------------------------------------------------------
+    async function updateDashboardStats() {
+      try {
+        const res = await adminFetch('/api/dashboard/stats');
+        const stats = await res.json();
+        if (!res.ok) throw new Error(stats.error || 'No se pudieron cargar las estadísticas.');
+
+        document.getElementById("stat-total-requests").innerText = stats.total;
+        document.getElementById("stat-pending-requests").innerText = stats.enProceso;
+        document.getElementById("stat-paid-requests").innerText = stats.pagado;
+        document.getElementById("stat-closed-requests").innerText = stats.cerrado;
+
+        renderOfficeBarChart(stats.porOficina);
+        renderStatusDonut(stats);
+      } catch (err) {
+        console.error(err.message);
+      }
+    }
+
+    function renderOfficeBarChart(porOficina) {
+      const container = document.getElementById('office-bar-chart');
+      if (!container) return;
+      if (!porOficina || !porOficina.length) {
+        container.innerHTML = '<p style="color:var(--text-muted); text-align:center; width:100%;">Aún no hay datos suficientes.</p>';
+        return;
+      }
+      const max = Math.max(...porOficina.map(o => o.total), 1);
+      container.innerHTML = porOficina.slice(0, 6).map(o => {
+        const heightPx = Math.max(8, Math.round((o.total / max) * 160));
+        return `
+          <div class="chart-bar-wrapper">
+            <div class="chart-bar" style="height: ${heightPx}px;" data-val="${o.total}"></div>
+            <div class="chart-label">${escapeHtml(o.office)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderStatusDonut(stats) {
+      const legend = document.getElementById('status-donut-legend');
+      const donut = document.getElementById('status-donut-graphic');
+      if (!legend || !donut) return;
+
+      const segments = [
+        { label: 'Solicitado', value: stats.solicitado, color: 'var(--color-primary)' },
+        { label: 'En Proceso', value: stats.enProceso, color: 'var(--color-warning)' },
+        { label: 'Observado', value: stats.observado, color: '#b45309' },
+        { label: 'Pagado', value: stats.pagado, color: 'var(--color-secondary)' },
+        { label: 'Cerrado', value: stats.cerrado, color: 'var(--color-success)' },
+        { label: 'Anulado', value: stats.anulado, color: '#94a3b8' }
+      ];
+      const total = stats.total || 1;
+
+      legend.innerHTML = segments.map(s => `
+        <div class="legend-item">
+          <div class="legend-color" style="background:${s.color}"></div>
+          <span>${s.label} (${Math.round((s.value / total) * 100)}%)</span>
+        </div>
+      `).join('');
+
+      let acc = 0;
+      const stops = segments.map(s => {
+        const start = (acc / total) * 360;
+        acc += s.value;
+        const end = (acc / total) * 360;
+        return `${s.color} ${start}deg ${end}deg`;
+      }).join(', ');
+      donut.style.background = `conic-gradient(${stops})`;
+    }
+  </script>
+  <script src="js/mantenimiento.js"></script>
+  <script src="js/reportes.js"></script>
+</body>
+</html>
