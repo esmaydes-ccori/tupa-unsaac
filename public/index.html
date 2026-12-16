@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
   <title>UNSAAC - Plataforma de Gestión del TUPA</title>
   
   <!-- Premium Typography: Outfit & Inter -->
@@ -1305,7 +1306,7 @@
   </style>
 </head>
 <body>
-  <div id="demo-banner" role="note" hidden style="background:#FEF3C7; color:#78350F; text-align:center; padding:0.5rem 1rem; font-size:0.85rem; font-weight:600;">Demostración: los expedientes y las personas de este sitio son ficticios. No es un sitio oficial de la UNSAAC.</div>
+  <div id="demo-banner" role="note" style="background:#FEF3C7; color:#78350F; text-align:center; padding:0.5rem 1rem; font-size:0.85rem; font-weight:600;">Proyecto académico: no es un sitio oficial de la UNSAAC. No ingreses datos personales reales.</div>
 
   <!-- Premium Header Navbar -->
   <header class="glow-header">
@@ -1971,7 +1972,7 @@
     document.addEventListener("DOMContentLoaded", async () => {
       await loadCatalog();
       fetch('/api/demostracion').then(r => r.json())
-        .then(d => { document.getElementById('demo-banner').hidden = !d.demostracion; }).catch(() => {});
+        .then(d => { if (d.demostracion) document.getElementById('demo-banner').append(' Los expedientes y las personas que aparecen son ficticios.'); }).catch(() => {});
       updateAdminSessionUI();
     });
 

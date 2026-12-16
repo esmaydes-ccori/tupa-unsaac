@@ -116,7 +116,7 @@ Definidos en `backend/src/dominio/estados.js`. Toda transición que no figure aq
 
 ### Notificaciones por correo
 
-Cada aviso se guarda en `tnotificacion` dentro de la misma transacción que el cambio, y un proceso en segundo plano lo envía por SMTP (revisa la cola cada 15 segundos). Si el envío falla, se reintenta a los 2, 4, 8 y 16 minutos; tras 5 intentos queda como `FALLIDA` y el administrador puede reenviarlo desde Mantenimiento.
+Cada aviso se guarda en `tnotificacion` dentro de la misma transacción que el cambio, y un proceso en segundo plano lo envía por SMTP o por la API de Brevo (revisa la cola cada 15 segundos). Si el envío falla, se reintenta a los 2, 4, 8 y 16 minutos; tras 5 intentos queda como `FALLIDA` y el administrador puede reenviarlo desde Mantenimiento.
 
 Para activarlo con Gmail: habilita la verificación en dos pasos, crea una *contraseña de aplicación* y completa en `.env`:
 
@@ -128,7 +128,7 @@ SMTP_PASSWORD=la contraseña de aplicación
 SMTP_FROM=TUPA UNSAAC <tu-cuenta@gmail.com>
 ```
 
-Sin `SMTP_HOST`, los avisos se registran como `OMITIDA` y no se envían. Las pruebas nunca envían correo real.
+Si el servidor bloquea SMTP (como Railway en sus planes básicos), usa `BREVO_API_KEY` y `MAIL_FROM`; tiene prioridad sobre SMTP. Sin ninguno de los dos, los avisos se registran como `OMITIDA` y no se envían. Las pruebas nunca envían correo real.
 
 ### Catálogo de trámites
 
@@ -194,7 +194,7 @@ Dockerfile, docker-compose.yml, docker-entrypoint.sh, railway.json, Procfile
 | Carga de archivos | `multer` |
 | Acceso a datos | `mysql2` (pool de conexiones, promesas) |
 | Contenedores | Docker, Docker Compose |
-| Despliegue sugerido | Railway (Dockerfile + plugin MySQL) o Render + MySQL externo |
+| Despliegue sugerido | Railway (Dockerfile + MySQL) |
 
 ## Requisitos
 
@@ -256,6 +256,7 @@ Definidas en `.env.example`:
 | `SEED_ADMIN_PASSWORD` / `SEED_DEMO_PASSWORD` | Contraseñas de las cuentas de demostración (8 caracteres o más) | — |
 | `SEED_ON_START` | En Docker, crea las cuentas al arrancar | `false` |
 | `DEMO_ON_START` | En Docker, carga los datos ficticios si no hay expedientes | `false` |
+| `BREVO_API_KEY`, `MAIL_FROM` | Envío de correo por HTTPS con Brevo | — |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | Servidor de correo | — |
 | `APP_URL` | Dirección que aparece en los correos | — |
 | `UPLOAD_DIR` | Carpeta donde se guardan los adjuntos | `uploads` |
@@ -366,18 +367,7 @@ El portal de estudiantes (catálogo, registro de solicitud, pagos, rastreo) es p
 
 ## Despliegue en la nube
 
-MySQL no está disponible como base de datos gestionada en Render, así que la ruta recomendada es **Railway** (soporta Dockerfile + plugin de MySQL en el mismo proyecto):
-
-1. Crea un proyecto en Railway y añade un servicio **MySQL** (plugin nativo).
-2. Añade un segundo servicio desde este repositorio (Railway detecta `railway.json` / el `Dockerfile` automáticamente).
-3. Copia las variables `MYSQLHOST`, `MYSQLPORT`, `MYSQLUSER`, `MYSQLPASSWORD`, `MYSQLDATABASE` que Railway genera para el servicio MySQL a las variables `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` del servicio de la app.
-4. Define `JWT_SECRET` (propio, aleatorio, de 32 caracteres o más; si no, la app no arranca en producción) y `TRUST_PROXY=1`.
-5. Define `SEED_ON_START=true`, `SEED_ADMIN_PASSWORD`, `SEED_DEMO_PASSWORD` y `DEMO_ON_START=true` solo para el primer arranque. La base, el catálogo, las cuentas y los datos ficticios se crean solos. Después pon ambas opciones `*_ON_START` en `false`.
-6. Despliega. Railway expone automáticamente una URL pública HTTPS.
-
-**Alternativa con Render:** crea un "Web Service" desde este repo (detecta el Dockerfile), y provee la base de datos MySQL en un proveedor externo (Railway, Aiven, PlanetScale, o tu propio VPS), configurando `DB_HOST`/`DB_PORT`/etc. como variables de entorno del servicio.
-
-`Procfile` está disponible como alternativa para plataformas basadas en buildpacks en vez de Docker.
+Los pasos para publicarlo en Railway están en [DESPLIEGUE.md](DESPLIEGUE.md). Al arrancar, el contenedor espera a MySQL, crea las tablas y carga el catálogo si la base está vacía. `GET /api/salud` indica si la aplicación y la base responden.
 
 ## Seguridad y privacidad
 

@@ -1,4 +1,4 @@
-const nodemailer = require('nodemailer');
+const enviadores = require('../utils/correo');
 const env = require('../config/env');
 const repo = require('../repositories/notificacionRepository');
 const { enTransaccion } = require('../utils/transaccion');
@@ -18,7 +18,7 @@ const TEXTOS = {
   [ESTADOS.ANULADO]: 'Tu expediente fue anulado.'
 };
 
-const correoConfigurado = () => Boolean(env.correo.host);
+const correoConfigurado = () => Boolean(env.correo.brevoApiKey || env.correo.host);
 
 /** No incluye nombre ni DNI: el correo lo escribe quien registra y podría no ser del titular. */
 function redactar({ codigo, tramite, estado, detalle }) {
@@ -50,19 +50,6 @@ async function encolar(conexion, { internalId, estado, detalle }) {
   });
 }
 
-function crearTransporte() {
-  const { host, puerto, usuario, clave } = env.correo;
-  return nodemailer.createTransport({
-    host,
-    port: puerto,
-    secure: puerto === 465,
-    auth: usuario ? { user: usuario, pass: clave } : undefined,
-    connectionTimeout: 10000,
-    greetingTimeout: 10000,
-    socketTimeout: 20000
-  });
-}
-
 /**
  * Envía los avisos pendientes. Si uno falla, se reintenta a los 2, 4, 8 y 16
  * minutos; tras 5 intentos queda como FALLIDA para que el administrador decida.
@@ -72,20 +59,18 @@ async function procesarPendientes({ id } = {}) {
   const avisos = await enTransaccion(conexion => repo.tomarPendientes(conexion, { id, limite: 20 }));
   if (!avisos.length) return 0;
 
-  const transporte = crearTransporte();
+  const correo = enviadores.crear(env.correo);
   try {
     for (const aviso of avisos) {
       try {
-        await transporte.sendMail({
-          from: env.correo.remitente, to: { name: '', address: aviso.correo }, subject: aviso.asunto, text: aviso.mensaje
-        });
+        await correo.enviar({ para: aviso.correo, asunto: aviso.asunto, texto: aviso.mensaje });
         await repo.marcarEnviada(aviso.id);
       } catch (error) {
         await repo.marcarError(aviso.id, error.message, aviso.intentos < MAX_INTENTOS ? 2 ** aviso.intentos : 0);
       }
     }
   } finally {
-    transporte.close();
+    correo.cerrar();
   }
   return avisos.length;
 }
@@ -93,10 +78,10 @@ async function procesarPendientes({ id } = {}) {
 /** Revisa la cola cada 15 segundos, sin solapar una ronda con otra. */
 function iniciarEnvios() {
   if (!correoConfigurado()) {
-    console.log('   Correo: sin configurar (define SMTP_HOST para enviar notificaciones)');
+    console.log('   Correo: sin configurar (define BREVO_API_KEY o SMTP_HOST para enviar notificaciones)');
     return null;
   }
-  console.log(`   Correo: ${env.correo.host}:${env.correo.puerto}`);
+  console.log(`   Correo: ${env.correo.brevoApiKey ? 'Brevo (HTTPS)' : `${env.correo.host}:${env.correo.puerto}`}`);
   let ocupado = false;
   const ronda = async () => {
     if (ocupado) return;

@@ -92,6 +92,7 @@ async function crearDemo(opciones = {}) {
     await conexion.query(
       'INSERT INTO tsolicitudarchivo (nidtsolicitudtramite, cnombreoriginal, carchivo, cmime, dfecha, ntamanio) VALUES ?', [archivos.map(a => [...a, pdf.length])]
     );
+    await fs.mkdir(UPLOAD_ROOT, { recursive: true });
     await Promise.all(archivos.map(([, , nombre]) => fs.writeFile(path.join(UPLOAD_ROOT, nombre), pdf)));
     await auditoria.registrar(conexion, {
       clogin: 'SISTEMA', accion: 'CARGAR', entidad: 'DEMO', identificador: `${expedientes.length} expedientes`,
