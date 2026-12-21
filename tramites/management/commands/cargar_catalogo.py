@@ -8,35 +8,37 @@ from decimal import Decimal
 from django.conf import settings
 from django.core.management.base import BaseCommand
 from django.db import transaction
+from django.utils import timezone
 
-from tramites.models import CatalogoTramite, RequisitoTramite, UnidadOrganizativa, UnidadTramite
+from tramites.models import CatalogoTramite, MontoTramite, RequisitoTramite, UnidadOrganizativa, UnidadTramite
 from tramites.servicios import auditoria
-from tramites.servicios.mantenimiento import CONCEPTO, cambiar_monto_vigente
+from tramites.servicios.mantenimiento import CONCEPTO
 from tramites.utils.bloqueo import bloquear
 
 FUENTE = settings.BASE_DIR / 'database' / 'tupa_unsaac_2024.json'
 
 
 def cargar(datos):
+    """Inserta en bloque los trámites que faltan: pocas consultas, aunque la base esté lejos."""
     with transaction.atomic():
         bloquear('tupa_catalogo')
+        existentes = set(CatalogoTramite.objects.values_list('codigo', flat=True))
+        nuevos = [t for t in datos['tramites'] if t['codigo'] not in existentes]
+        if not nuevos:
+            return 0
         oficinas = {o.nombre.upper(): o.id for o in UnidadOrganizativa.objects.all()}
-        nuevos = 0
-        for t in datos['tramites']:
-            if CatalogoTramite.objects.filter(codigo=t['codigo']).exists():
-                continue
-            CatalogoTramite.objects.create(codigo=t['codigo'], denominacion=t['denominacion'], descripcion=t.get('descripcion') or '',
-                                           tiene_monto_fijo=True, activo=True)
-            RequisitoTramite.objects.bulk_create([RequisitoTramite(tramite_id=t['codigo'], descripcion=r) for r in t['requisitos']])
-            nombre = t['oficina'].upper()
-            if nombre not in oficinas:
-                oficinas[nombre] = UnidadOrganizativa.objects.create(nombre=nombre).id
-            UnidadTramite.objects.create(tramite_id=t['codigo'], unidad_id=oficinas[nombre])
-            cambiar_monto_vigente(t['codigo'], Decimal(str(t['monto'])), CONCEPTO)
-            nuevos += 1
-        if nuevos:
-            auditoria.registrar('SISTEMA', 'CARGAR', 'CATALOGO', f'{nuevos} trámites', f"Fuente: {datos['fuente']}.")
-    return nuevos
+        for nombre in sorted({t['oficina'].upper() for t in nuevos} - set(oficinas)):
+            oficinas[nombre] = UnidadOrganizativa.objects.create(nombre=nombre).id
+        ahora = timezone.now()
+        CatalogoTramite.objects.bulk_create([CatalogoTramite(codigo=t['codigo'], denominacion=t['denominacion'],
+                                                             descripcion=t.get('descripcion') or '', tiene_monto_fijo=True, activo=True)
+                                             for t in nuevos])
+        RequisitoTramite.objects.bulk_create([RequisitoTramite(tramite_id=t['codigo'], descripcion=r) for t in nuevos for r in t['requisitos']])
+        UnidadTramite.objects.bulk_create([UnidadTramite(tramite_id=t['codigo'], unidad_id=oficinas[t['oficina'].upper()]) for t in nuevos])
+        MontoTramite.objects.bulk_create([MontoTramite(tramite_id=t['codigo'], monto=Decimal(str(t['monto'])), concepto=CONCEPTO,
+                                                       fecha_inicio=ahora) for t in nuevos])
+        auditoria.registrar('SISTEMA', 'CARGAR', 'CATALOGO', f'{len(nuevos)} trámites', f"Fuente: {datos['fuente']}.")
+    return len(nuevos)
 
 
 class Command(BaseCommand):
