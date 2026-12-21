@@ -1,5 +1,7 @@
 # Publicar el sistema en Railway
 
+> **Alternativa con costo.** Railway solo es gratuito durante su prueba de 30 días; su plan gratuito permanente admite un único volumen y este sistema necesita dos. Para publicarlo sin pagar, usa [DESPLIEGUE.md](DESPLIEGUE.md) (Alwaysdata).
+
 Railway ejecuta la aplicación con el `Dockerfile` del proyecto y le da una dirección HTTPS. Se necesitan dos servicios en el mismo proyecto: **MySQL** y **la aplicación**.
 
 ## Antes de empezar
