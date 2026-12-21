@@ -336,6 +336,8 @@ Django crea una base de pruebas aparte (el usuario de PostgreSQL necesita permis
 
 ## Despliegue en la nube
 
+**Sitio publicado:** https://tupa-unsaac.onrender.com (plan gratuito: si nadie lo usa durante 15 minutos se suspende y la primera visita tarda cerca de un minuto).
+
 Los pasos para publicarlo gratis y sin tarjeta en Render (aplicación) y Neon (PostgreSQL) están en [DESPLIEGUE.md](DESPLIEGUE.md). Hay guías alternativas para Alwaysdata y Railway. La guía para probarlo con usuarios está en [PRUEBA_USUARIOS.md](PRUEBA_USUARIOS.md). `GET /api/salud` indica si la aplicación y la base responden.
 
 ## Seguridad y privacidad
