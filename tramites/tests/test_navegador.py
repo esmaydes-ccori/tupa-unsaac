@@ -62,7 +62,7 @@ class Navegador(LiveServerTestCase):
         self.pagina.on('dialog', self.aceptar)
         self.mensajes = []
         self.pagina.goto(self.live_server_url)
-        self.pagina.wait_for_selector('.catalog-card')
+        self.pagina.wait_for_selector('#home-categories .categoria-inicio')
 
     def tearDown(self):
         self.pagina.close()
@@ -114,8 +114,11 @@ class Navegador(LiveServerTestCase):
 
     def test_buscar_en_el_catalogo(self):
         p = self.pagina
-        total = p.locator('.catalog-card').count()
-        self.assertEqual(total, 115)
+        p.click('[data-tab="student-catalog"]')
+        expect(p.locator('#catalog-count')).to_have_text('115 trámites encontrados.')
+        expect(p.locator('.catalog-card')).to_have_count(12)  # 12 por página
+        p.click('#catalog-pager button[data-ir="1"]')
+        expect(p.locator('#catalog-pager')).to_contain_text('Página 2 de 10')
         p.fill('#catalog-search-box', 'SE510018CA')
         expect(p.locator('.catalog-card')).to_have_count(1)
         p.fill('#catalog-search-box', 'texto-que-no-existe-en-ningun-tramite')
@@ -186,3 +189,66 @@ class Navegador(LiveServerTestCase):
         p.fill('#maintenance-search', 'E2E-001')
         expect(p.locator('#maintenance-body')).to_contain_text('Trámite creado en la prueba')
         p.wait_for_function("() => typeof catalog !== 'undefined' && catalog.some(t => t.codigo === 'E2E-001' && t.monto === 15.5)")
+
+    def test_inicio_filtros_y_ficha(self):
+        p = self.pagina
+        expect(p.locator('#home-stat-total')).to_have_text('115')
+        p.fill('#home-search', 'carné universitario')
+        p.click('#home-search-form button[type=submit]')
+        expect(p.locator('#student-catalog')).to_be_visible()
+        expect(p.locator('.catalog-card').first).to_contain_text('Carné Universitario')
+
+        p.click('#catalog-category-chips .chip[data-categoria="admision"]')
+        p.fill('#catalog-search-box', '')
+        p.locator('#catalog-search-box').dispatch_event('input')
+        expect(p.locator('#catalog-count')).to_have_text('13 trámites encontrados.')
+        p.select_option('#catalog-cost-filter', 'gratis')
+        gratuitos = p.locator('.catalog-card .monto-badge')
+        self.assertTrue(gratuitos.count() > 0)
+        for texto in gratuitos.all_inner_texts():
+            self.assertEqual(texto, 'Gratuito')
+        p.click('.btn-limpiar')
+        expect(p.locator('#catalog-count')).to_have_text('115 trámites encontrados.')
+
+        p.locator('.catalog-card').first.click()
+        expect(p.locator('#modal-proc-term')).not_to_have_text('—')
+        ficha = p.get_attribute('#modal-proc-ficha', 'href')
+        respuesta = p.request.get(self.live_server_url + ficha)
+        self.assertEqual(respuesta.status, 200)
+        self.assertTrue(respuesta.body().startswith(b'%PDF'))
+
+    def test_asistente_happy(self):
+        p = self.pagina
+        codigo = self.registrar('70112233')
+        p.click('#happy-boton')
+        p.fill('#happy-texto', '¿Cuánto cuesta el carné universitario?')
+        p.press('#happy-texto', 'Enter')
+        expect(p.locator('.happy-msg.bot').last).to_contain_text('S/ 12.60')
+        p.click('#happy-sugerencias button:has-text("¿Qué requisitos pide?")')
+        expect(p.locator('.happy-msg.bot').last).to_contain_text('Requisitos de')
+        p.fill('#happy-texto', f'{codigo} 70112233')
+        p.press('#happy-texto', 'Enter')
+        expect(p.locator('.happy-msg.bot').last).to_contain_text('SOLICITADO')
+        avisos = len(self.mensajes)
+        p.fill('#happy-texto', '<img src=x onerror=alert(1)>')
+        p.press('#happy-texto', 'Enter')
+        expect(p.locator('.happy-msg.yo').last).to_have_text('<img src=x onerror=alert(1)>')
+        p.wait_for_timeout(300)
+        self.assertEqual(len(self.mensajes), avisos)  # el texto se muestra, no se ejecuta
+
+    def test_se_adapta_a_celulares(self):
+        contexto = self.navegador.new_context(viewport={'width': 375, 'height': 760}, is_mobile=True, has_touch=True)
+        p = contexto.new_page()
+        p.on('pageerror', lambda e: self.errores.append(str(e)))
+        p.goto(self.live_server_url)
+        p.wait_for_selector('#home-categories .categoria-inicio')
+        barra = p.locator('.sidebar').bounding_box()
+        self.assertGreater(barra['y'], 650)  # la navegación queda abajo
+        sin_desborde = '() => document.documentElement.scrollWidth <= window.innerWidth'
+        for pestana in ('student-home', 'student-catalog', 'student-submit', 'student-track'):
+            p.click(f'.sidebar [data-tab="{pestana}"]')
+            expect(p.locator(f'#{pestana}')).to_be_visible()
+            self.assertTrue(p.evaluate(sin_desborde), pestana)
+        p.click('#happy-boton')
+        expect(p.locator('#happy-panel')).to_be_visible()
+        contexto.close()

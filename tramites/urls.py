@@ -9,6 +9,7 @@ urlpatterns = [
     path('auth/me', v.yo),
     path('catalogo', v.catalogo_lista),
     path('catalogo/<str:codigo>', v.catalogo_detalle),
+    path('catalogo/<str:codigo>/ficha.pdf', v.catalogo_ficha),
     path('unidades', v.unidades),
     path('solicitudes', v.solicitudes_raiz),
     path('solicitudes/rastreo', v.rastreo),

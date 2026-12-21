@@ -1303,6 +1303,257 @@
         max-width: 100%;
       }
     }
+
+    /* -------------------------------------------------------------
+       INICIO, CATÁLOGO AMPLIADO Y ASISTENTE
+       ------------------------------------------------------------- */
+    .txt-corto { display: none; }
+    a.btn { text-decoration: none; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      padding: 2.5rem;
+      border-radius: 22px;
+      color: #fff;
+      background: linear-gradient(135deg, #5E1220 0%, #7B1828 55%, #A52035 100%);
+      box-shadow: var(--shadow-premium);
+      margin-bottom: 1.5rem;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      right: -80px; top: -80px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+    }
+    .hero-texto { flex: 1; position: relative; z-index: 1; min-width: 0; }
+    .hero h2 { font-family: var(--font-display); font-size: 2.1rem; line-height: 1.15; margin-bottom: 0.75rem; }
+    .hero p { opacity: 0.92; line-height: 1.6; max-width: 640px; margin-bottom: 1.5rem; }
+    .hero-busqueda { display: flex; gap: 0.75rem; max-width: 720px; }
+    .hero-busqueda .input-control { flex: 1; min-width: 0; padding: 0.95rem 1.1rem; border-radius: 12px; border: none; font-size: 1rem; }
+    .hero-boton { background: #E3B341 !important; color: #3A0A13 !important; box-shadow: none !important; justify-content: center; }
+    .hero-acciones { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+    .hero-secundario {
+      background: transparent; color: #fff; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.55); border-radius: 10px;
+      padding: 0.55rem 0.95rem; font-family: var(--font-display); font-weight: 600; font-size: 0.9rem;
+    }
+    .hero-secundario:hover { background: rgba(255,255,255,0.12); }
+    .hero-icono {
+      position: relative; z-index: 1;
+      width: 150px; height: 150px; flex-shrink: 0;
+      border-radius: 50%; display: grid; place-items: center;
+      background: rgba(255,255,255,0.12); border: 2px solid rgba(227,179,65,0.7);
+      font-size: 4rem; color: #F4D58A;
+    }
+
+    .cifras-inicio { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+    .cifra-inicio { background: #fff; border: 1px solid var(--border-color); border-radius: 14px; padding: 1rem 1.25rem; }
+    .cifra-inicio strong { display: block; font-family: var(--font-display); font-size: 1.8rem; color: var(--color-primary); }
+    .cifra-inicio span { color: var(--text-muted); font-size: 0.85rem; }
+
+    .bloque-inicio { margin-bottom: 2rem; }
+    .bloque-inicio h3 { font-family: var(--font-display); font-size: 1.35rem; color: var(--text-main); margin-bottom: 1rem; }
+    .bloque-cabecera { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+    .bloque-cabecera a { color: var(--color-primary); font-weight: 600; font-size: 0.9rem; }
+
+    .categorias-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 0.85rem; }
+    .categoria-inicio {
+      display: flex; align-items: center; gap: 0.9rem; text-align: left; cursor: pointer;
+      background: #fff; border: 1px solid var(--border-color); border-radius: 14px; padding: 1rem;
+      font-family: var(--font-body); transition: var(--transition-smooth);
+    }
+    .categoria-inicio:hover { border-color: var(--color-primary); transform: translateY(-2px); box-shadow: var(--shadow-glow); }
+    .categoria-inicio i {
+      width: 42px; height: 42px; flex-shrink: 0; border-radius: 12px; display: grid; place-items: center;
+      background: rgba(123,24,40,0.08); color: var(--color-primary); font-size: 1.1rem;
+    }
+    .categoria-inicio strong { display: block; color: var(--text-main); font-size: 0.95rem; }
+    .categoria-inicio small { color: var(--text-muted); }
+
+    .pasos-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.85rem; }
+    .paso-inicio { background: #fff; border: 1px solid var(--border-color); border-radius: 14px; padding: 1.1rem; }
+    .paso-inicio span {
+      display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+      background: var(--color-primary); color: #fff; font-weight: 700; margin-bottom: 0.6rem;
+    }
+    .paso-inicio h4 { font-family: var(--font-display); margin-bottom: 0.3rem; }
+    .paso-inicio p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.5; }
+
+    .frecuentes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 0.85rem; }
+    .frecuente {
+      display: flex; flex-direction: column; gap: 0.35rem; text-align: left; cursor: pointer;
+      background: #fff; border: 1px solid var(--border-color); border-left: 4px solid #E3B341;
+      border-radius: 12px; padding: 1rem; font-family: var(--font-body); transition: var(--transition-smooth);
+    }
+    .frecuente:hover { box-shadow: var(--shadow-glow); transform: translateY(-2px); }
+    .frecuente small { text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.7rem; color: var(--text-muted); }
+    .frecuente strong { color: var(--color-primary); font-size: 0.98rem; }
+    .frecuente span { color: var(--text-main); font-weight: 600; font-size: 0.9rem; }
+
+    .faq details { background: #fff; border: 1px solid var(--border-color); border-radius: 12px; margin-bottom: 0.5rem; }
+    .faq summary { cursor: pointer; padding: 1rem 1.2rem; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: '+'; color: var(--color-primary); font-size: 1.2rem; line-height: 1; }
+    .faq details[open] summary::after { content: '−'; }
+    .faq details p { padding: 0 1.2rem 1rem; color: var(--text-muted); line-height: 1.6; }
+    .faq-ayuda { margin-top: 0.75rem; color: var(--text-muted); }
+
+    .chips-categorias { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0; }
+    .chip {
+      border: 1px solid var(--border-color); background: #fff; color: var(--text-main); cursor: pointer;
+      border-radius: 999px; padding: 0.45rem 0.9rem; font-size: 0.85rem; font-family: var(--font-body); white-space: nowrap;
+    }
+    .chip.activo { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+    .filtros-catalogo { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 0.85rem; align-items: end; margin: -0.75rem 0 1rem; }
+    .filtros-catalogo label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); min-width: 0; }
+    .filtros-catalogo .filter-select { height: 46px; width: 100%; min-width: 0; padding: 0 0.9rem; }
+    .btn-limpiar { height: 46px; justify-content: center; }
+    .conteo-catalogo { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem; }
+    .card-categoria { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin: 0.6rem 0 0.2rem; }
+    .plazo-badge { font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; }
+    .card-footer { flex-wrap: wrap; gap: 0.5rem; }
+    .paginacion-catalogo { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; }
+    .paginacion-catalogo button[disabled] { opacity: 0.45; cursor: default; }
+    .datos-rapidos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1.5rem; }
+    .datos-rapidos div { background: rgba(123,24,40,0.04); border-radius: 10px; padding: 0.7rem 0.85rem; min-width: 0; }
+    .datos-rapidos span { display: block; font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.2rem; }
+    .datos-rapidos strong { font-size: 0.88rem; overflow-wrap: anywhere; }
+    .modal-actions { flex-wrap: wrap; }
+    .form-group { min-width: 0; }
+    .input-control, select.input-control { max-width: 100%; min-width: 0; }
+
+    body.portal-admin .happy-boton, body.portal-admin .happy-panel { display: none !important; }
+    /* Asistente Happy */
+    .happy-boton {
+      position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 1800;
+      display: flex; align-items: center; gap: 0.6rem;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); color: #fff;
+      border: none; border-radius: 999px; padding: 0.45rem 1.1rem 0.45rem 0.45rem; cursor: pointer;
+      font-family: var(--font-display); font-weight: 600; box-shadow: 0 8px 24px rgba(123,24,40,0.35);
+    }
+    .happy-avatar {
+      width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0;
+      background: #F4D58A; color: #5E1220; font-size: 1.1rem;
+    }
+    .happy-panel {
+      position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 1900;
+      width: min(380px, calc(100vw - 2rem)); height: min(560px, calc(100vh - 2.5rem));
+      background: #fff; border-radius: 18px; box-shadow: 0 20px 50px rgba(28,10,14,0.35);
+      display: none; flex-direction: column; overflow: hidden;
+    }
+    .happy-panel.abierto { display: flex; }
+    .happy-cabecera { display: flex; align-items: center; gap: 0.7rem; padding: 0.85rem 1rem; background: var(--color-primary); color: #fff; }
+    .happy-cabecera div { flex: 1; }
+    .happy-cabecera strong { display: block; font-family: var(--font-display); }
+    .happy-cabecera small { opacity: 0.85; font-size: 0.75rem; }
+    .happy-cerrar { background: rgba(255,255,255,0.15); color: #fff; border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; }
+    .happy-mensajes { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: 0.6rem; background: #FBF8F8; }
+    .happy-msg { max-width: 86%; padding: 0.65rem 0.85rem; border-radius: 14px; line-height: 1.45; font-size: 0.9rem; overflow-wrap: anywhere; }
+    .happy-msg.bot { align-self: flex-start; background: #fff; border: 1px solid var(--border-color); border-bottom-left-radius: 4px; }
+    .happy-msg.yo { align-self: flex-end; background: var(--color-primary); color: #fff; border-bottom-right-radius: 4px; }
+    .happy-msg .happy-acciones { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.55rem; }
+    .happy-msg ul { margin: 0.4rem 0 0 1.1rem; }
+    .happy-accion {
+      background: #FFF7E3; border: 1px solid #E3B341; color: #5E1220; border-radius: 999px;
+      padding: 0.3rem 0.7rem; font-size: 0.8rem; cursor: pointer; font-family: var(--font-body);
+    }
+    .happy-sugerencias { display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0.5rem 0.75rem; border-top: 1px solid var(--border-color); }
+    .happy-sugerencias button { background: #fff; border: 1px solid var(--border-color); border-radius: 999px; padding: 0.3rem 0.65rem; font-size: 0.78rem; cursor: pointer; color: var(--text-main); }
+    .happy-form { display: flex; gap: 0.5rem; padding: 0.65rem 0.75rem; border-top: 1px solid var(--border-color); }
+    .happy-form input { flex: 1; min-width: 0; border: 1px solid var(--border-color); border-radius: 999px; padding: 0.6rem 0.9rem; font-size: 16px; font-family: var(--font-body); }
+    .happy-form button { border: none; border-radius: 999px; padding: 0 1rem; background: var(--color-primary); color: #fff; font-weight: 600; cursor: pointer; }
+    .happy-escribiendo { color: var(--text-muted); font-style: italic; }
+
+    @media (max-width: 1100px) {
+      .pasos-grid { grid-template-columns: repeat(2, 1fr); }
+      .filtros-catalogo { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* -------------------------------------------------------------
+       CELULARES: barra de navegación inferior, modales como hojas
+       y una sola columna.
+       ------------------------------------------------------------- */
+    @media (max-width: 768px) {
+      body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+      #demo-banner { font-size: 0.72rem !important; padding: 0.35rem 0.75rem !important; }
+      .glow-header { padding: 0.55rem 0.85rem; flex-wrap: nowrap; }
+      .brand-logo { width: 34px; height: 34px; font-size: 1rem; }
+      .brand-info h1 { font-size: 1rem; }
+      .portal-toggle { order: 0; width: auto; padding: 3px; }
+      .toggle-btn { padding: 0.4rem 0.6rem; font-size: 0.75rem; }
+
+      .sidebar {
+        position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 1500;
+        width: 100%; height: calc(64px + env(safe-area-inset-bottom));
+        padding: 0 0.25rem env(safe-area-inset-bottom); overflow: visible;
+        border-top: 1px solid var(--border-color); border-bottom: none;
+        box-shadow: 0 -4px 18px rgba(123,24,40,0.10);
+        flex-direction: row; display: block;
+      }
+      #student-nav-group, #admin-nav-group { display: flex; height: 64px; align-items: stretch; justify-content: space-around; }
+      #admin-nav-group[style*="none"], #student-nav-group[style*="none"] { display: none !important; }
+      .sidebar .nav-item {
+        flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; gap: 0.2rem;
+        padding: 0.3rem 0.1rem; border-radius: 10px; margin: 0.35rem 0.1rem;
+        font-size: 0.68rem; text-align: center; white-space: nowrap; border: none; box-shadow: none;
+      }
+      .sidebar .nav-item i { font-size: 1.15rem; }
+      .sidebar .nav-item.active { background: rgba(123,24,40,0.09); }
+      .txt-largo { display: none; }
+      .txt-corto { display: inline; }
+      #admin-session-info { display: none !important; }
+
+      .content-viewport { height: auto; overflow: visible; padding: 0.85rem 0.75rem 1.5rem; }
+      .glass-panel { padding: 1.1rem; border-radius: 16px; margin-bottom: 1rem; }
+      h2.section-title { font-size: 1.35rem; }
+      .section-subtitle { font-size: 0.88rem; }
+      .catalog-grid { grid-template-columns: 1fr; gap: 0.85rem; }
+      .catalog-card { padding: 1.1rem; }
+      .filtros-catalogo { grid-template-columns: 1fr 1fr; margin-top: -1rem; }
+      .filtros-catalogo label:first-child { grid-column: 1 / -1; }
+      .btn-limpiar { grid-column: 1 / -1; }
+      .chips-categorias { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.35rem; margin: 1rem -0.25rem; }
+
+      .hero { padding: 1.4rem 1.1rem; border-radius: 18px; }
+      .hero h2 { font-size: 1.5rem; }
+      .hero p { font-size: 0.92rem; margin-bottom: 1rem; }
+      .hero-icono { display: none; }
+      .hero-busqueda { flex-direction: column; }
+      .cifras-inicio { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+      .cifra-inicio { padding: 0.8rem 1rem; }
+      .cifra-inicio strong { font-size: 1.45rem; }
+      .pasos-grid { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+      .paso-inicio { padding: 0.9rem; }
+
+      .modal-overlay { align-items: flex-end; padding: 0; }
+      .modal-container, #payment-modal-content {
+        max-width: 100% !important; width: 100%; max-height: 92vh;
+        border-radius: 20px 20px 0 0; transform: translateY(30px);
+      }
+      .modal-overlay.open .modal-container { transform: translateY(0); }
+      .modal-header { padding: 1rem 1.1rem; }
+      .modal-body { padding: 1.1rem; }
+      .modal-actions { flex-direction: column-reverse; }
+      .modal-actions .btn { width: 100%; justify-content: center; }
+      .datos-rapidos { grid-template-columns: 1fr; gap: 0.4rem; }
+      .cost-grid { grid-template-columns: 1fr; }
+      .form-grid { gap: 1rem; grid-template-columns: 1fr !important; }
+      .form-group.full-width { grid-column: 1 / -1 !important; }
+      .toggle-btn .txt-toggle-largo { display: none; }
+      .form-actions, .form-footer { flex-direction: column-reverse; }
+      .table-container { -webkit-overflow-scrolling: touch; }
+      .table-container .premium-table { min-width: 760px; }
+
+      .happy-boton { bottom: calc(76px + env(safe-area-inset-bottom)); right: 0.75rem; padding: 0.35rem; }
+      .happy-boton .happy-texto { display: none; }
+      .happy-panel { right: 0; left: 0; bottom: 0; width: 100%; height: 100%; max-height: 100dvh; border-radius: 0; z-index: 2100; }
+    }
   </style>
 </head>
 <body>
@@ -1323,7 +1574,7 @@
         <i class="fa-solid fa-user-graduate"></i> Estudiantes
       </button>
       <button class="toggle-btn" id="btn-admin-view" onclick="switchPortal('admin')">
-        <i class="fa-solid fa-user-tie"></i> Oficinas UNSAAC
+        <i class="fa-solid fa-user-tie"></i> Oficinas<span class="txt-toggle-largo"> UNSAAC</span>
       </button>
     </div>
   </header>
@@ -1334,37 +1585,40 @@
     <aside class="sidebar">
       <!-- Student Links -->
       <div id="student-nav-group">
-        <div class="nav-item active" onclick="switchTab('student-catalog')" data-tab="student-catalog">
-          <i class="fa-solid fa-book-open"></i> Catálogo TUPA
+        <div class="nav-item active" onclick="switchTab('student-home')" data-tab="student-home">
+          <i class="fa-solid fa-house"></i> <span class="txt-largo">Inicio</span><span class="txt-corto">Inicio</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('student-catalog')" data-tab="student-catalog">
+          <i class="fa-solid fa-book-open"></i> <span class="txt-largo">Catálogo TUPA</span><span class="txt-corto">Catálogo</span>
         </div>
         <div class="nav-item" onclick="switchTab('student-submit')" data-tab="student-submit">
-          <i class="fa-solid fa-file-signature"></i> Iniciar Trámite
+          <i class="fa-solid fa-file-signature"></i> <span class="txt-largo">Iniciar Trámite</span><span class="txt-corto">Iniciar</span>
         </div>
         <div class="nav-item" onclick="openPaymentModal()">
-          <i class="fa-solid fa-money-bill-transfer"></i> Registrar Pago
+          <i class="fa-solid fa-money-bill-transfer"></i> <span class="txt-largo">Registrar Pago</span><span class="txt-corto">Pagar</span>
         </div>
         <div class="nav-item" onclick="switchTab('student-track')" data-tab="student-track">
-          <i class="fa-solid fa-route"></i> Trazabilidad / Rastro
+          <i class="fa-solid fa-route"></i> <span class="txt-largo">Trazabilidad / Rastro</span><span class="txt-corto">Seguir</span>
         </div>
       </div>
       
       <!-- Admin Links -->
       <div id="admin-nav-group" style="display:none;">
         <div class="nav-item active" data-permiso="VER_ESTADISTICAS" onclick="switchTab('admin-dashboard')" data-tab="admin-dashboard">
-          <i class="fa-solid fa-chart-pie"></i> Panel General
+          <i class="fa-solid fa-chart-pie"></i> <span class="txt-largo">Panel General</span><span class="txt-corto">Panel</span>
         </div>
         <div class="nav-item" onclick="switchTab('admin-requests')" data-tab="admin-requests">
-          <i class="fa-solid fa-file-invoice"></i> Bandeja de Trámites
+          <i class="fa-solid fa-file-invoice"></i> <span class="txt-largo">Bandeja de Trámites</span><span class="txt-corto">Bandeja</span>
         </div>
         <div class="nav-item" data-permiso="EXPORTAR_REPORTES" onclick="switchTab('admin-reports'); Reportes.abrir()" data-tab="admin-reports">
-          <i class="fa-solid fa-file-excel"></i> Analíticas / Reportes
+          <i class="fa-solid fa-file-excel"></i> <span class="txt-largo">Analíticas / Reportes</span><span class="txt-corto">Reportes</span>
         </div>
         <div class="nav-item" data-permiso="MANTENIMIENTO" onclick="switchTab('admin-maintenance'); Mantenimiento.abrir()" data-tab="admin-maintenance">
-          <i class="fa-solid fa-screwdriver-wrench"></i> Mantenimiento
+          <i class="fa-solid fa-screwdriver-wrench"></i> <span class="txt-largo">Mantenimiento</span><span class="txt-corto">Ajustes</span>
         </div>
         <div class="nav-item" id="admin-session-info" style="cursor:default; opacity:0.75; font-size:0.8rem;"></div>
         <div class="nav-item" onclick="handleAdminLogout()">
-          <i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión
+          <i class="fa-solid fa-right-from-bracket"></i> <span class="txt-largo">Cerrar Sesión</span><span class="txt-corto">Salir</span>
         </div>
       </div>
     </aside>
@@ -1376,25 +1630,112 @@
            STUDENT VIEWS
            ========================================== -->
       
+      <!-- INICIO -->
+      <div class="tab-view active" id="student-home">
+        <div class="hero">
+          <div class="hero-texto">
+            <h2>Tus trámites de la UNSAAC, en un solo lugar</h2>
+            <p>Consulta requisitos, costos y plazos de los <strong id="home-total-hero">—</strong> trámites del TUPA sin iniciar sesión, registra tu trámite en línea y sigue su avance.</p>
+            <form class="hero-busqueda" id="home-search-form">
+              <input type="search" id="home-search" class="input-control" aria-label="Buscar un trámite" placeholder="Ej.: constancia de estudios, carné, traslado...">
+              <button type="submit" class="btn btn-primary hero-boton"><i class="fa-solid fa-magnifying-glass"></i> Buscar</button>
+            </form>
+            <div class="hero-acciones">
+              <button type="button" class="hero-secundario" onclick="switchTab('student-track')"><i class="fa-solid fa-route"></i> Seguir un trámite</button>
+              <button type="button" class="hero-secundario" onclick="openPaymentModal()"><i class="fa-solid fa-receipt"></i> Registrar un pago</button>
+            </div>
+          </div>
+          <div class="hero-icono" aria-hidden="true"><i class="fa-solid fa-building-columns"></i></div>
+        </div>
+
+        <div class="cifras-inicio">
+          <div class="cifra-inicio"><strong id="home-stat-total">—</strong><span>trámites</span></div>
+          <div class="cifra-inicio"><strong id="home-stat-categorias">—</strong><span>categorías</span></div>
+          <div class="cifra-inicio"><strong id="home-stat-oficinas">—</strong><span>oficinas que atienden</span></div>
+          <div class="cifra-inicio"><strong id="home-stat-gratis">—</strong><span>sin costo</span></div>
+        </div>
+
+        <div class="bloque-inicio">
+          <div class="bloque-cabecera">
+            <h3>¿Qué necesitas tramitar?</h3>
+            <a href="#" onclick="abrirCatalogo(); return false;">Ver todo el catálogo <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+          <div class="categorias-grid" id="home-categories"></div>
+        </div>
+
+        <div class="bloque-inicio">
+          <h3>Cómo funciona</h3>
+          <div class="pasos-grid">
+            <div class="paso-inicio"><span>1</span><h4>Busca</h4><p>Revisa los requisitos, el costo y el plazo del trámite.</p></div>
+            <div class="paso-inicio"><span>2</span><h4>Registra</h4><p>Llena el formulario, adjunta tus documentos y guarda tu código.</p></div>
+            <div class="paso-inicio"><span>3</span><h4>Paga</h4><p>Paga en el banco o en la caja y registra tu voucher.</p></div>
+            <div class="paso-inicio"><span>4</span><h4>Sigue tu trámite</h4><p>Consulta el estado con tu código y tu DNI, y recibe correos con cada cambio.</p></div>
+          </div>
+        </div>
+
+        <div class="bloque-inicio">
+          <h3>Trámites frecuentes</h3>
+          <div class="frecuentes-grid" id="home-frequent"></div>
+        </div>
+
+        <div class="bloque-inicio">
+          <h3>Preguntas frecuentes</h3>
+          <div class="faq">
+            <details><summary>¿Necesito una cuenta para hacer un trámite?</summary><p>No. Al enviar el formulario recibes un código de trámite de 6 caracteres. Con ese código y tu DNI registras el pago, sigues el trámite y respondes observaciones.</p></details>
+            <details><summary>¿Cómo pago y cómo sé que se registró mi pago?</summary><p>Paga la tasa en el Banco de la Nación o en la caja de la UNSAAC con el código bancario del trámite. Luego, en «Registrar Pago», escribe tu código, tu DNI y el número de voucher. En el seguimiento verás «Voucher registrado» y, cuando Tesorería lo valide, el estado cambiará a PAGADO.</p></details>
+            <details><summary>¿Cómo sigo mi trámite?</summary><p>En «Trazabilidad / Rastro», escribe tu código de trámite y tu DNI. Verás el estado actual, la oficina y el historial con fecha y hora.</p></details>
+            <details><summary>¿Qué hago si mi trámite aparece como Observado?</summary><p>Busca tu trámite: aparecerá el motivo de la observación y un formulario para adjuntar lo que falta, corregir el voucher o escribir una explicación. Al enviarlo, el trámite vuelve a revisión.</p></details>
+            <details><summary>¿Qué archivos puedo adjuntar?</summary><p>PDF, JPG o PNG de hasta <span class="limite-mb">15</span> MB cada uno: hasta 5 en la solicitud y 2 en el registro del pago.</p></details>
+          </div>
+          <p class="faq-ayuda">¿Más dudas? Pregúntale a <strong>Happy</strong>, el asistente del TUPA, con el botón de abajo a la derecha.</p>
+        </div>
+      </div>
+
       <!-- TAB 1: TUPA CATALOG -->
-      <div class="tab-view active" id="student-catalog">
+      <div class="tab-view" id="student-catalog">
         <div class="glass-panel">
           <h2 class="section-title"><i class="fa-solid fa-magnifying-glass"></i> Catálogo de Trámites TUPA</h2>
           <p class="section-subtitle">Busca y consulta en tiempo real los requisitos oficiales, tasas, costos y dependencias responsables de los trámites del Texto Único de Procedimientos Administrativos de la UNSAAC.</p>
           
+          <div class="chips-categorias" id="catalog-category-chips" role="group" aria-label="Categorías"></div>
+
           <div class="search-bar-container">
             <div class="search-input-wrapper">
               <i class="fa-solid fa-search"></i>
-              <input type="text" class="search-input" id="catalog-search-box" oninput="filterCatalog()" placeholder="Busca por denominación del trámite, palabra clave o código (e.g. matrícula, carné, grado)...">
+              <input type="text" class="search-input" id="catalog-search-box" oninput="filterCatalog()" aria-label="Buscar trámite" placeholder="Busca por nombre, palabra clave o código (ej. matrícula, carné, grado)...">
             </div>
-            <select class="filter-select" id="catalog-office-filter" onchange="filterCatalog()">
-              <option value="">Todas las Oficinas</option>
-            </select>
           </div>
+          <div class="filtros-catalogo">
+            <label>Oficina
+              <select class="filter-select" id="catalog-office-filter" onchange="filterCatalog()">
+                <option value="">Todas las Oficinas</option>
+              </select>
+            </label>
+            <label>Costo
+              <select class="filter-select" id="catalog-cost-filter" onchange="filterCatalog()">
+                <option value="">Cualquiera</option>
+                <option value="gratis">Gratuito</option>
+                <option value="0.01-50">Hasta S/ 50</option>
+                <option value="50.01-200">S/ 50 a S/ 200</option>
+                <option value="200.01-">Más de S/ 200</option>
+              </select>
+            </label>
+            <label>Plazo
+              <select class="filter-select" id="catalog-term-filter" onchange="filterCatalog()">
+                <option value="">Cualquiera</option>
+                <option value="0-5">Hasta 5 días hábiles</option>
+                <option value="6-10">De 6 a 10 días hábiles</option>
+                <option value="11-">Más de 10 días hábiles</option>
+              </select>
+            </label>
+            <button type="button" class="btn btn-secondary btn-limpiar" onclick="limpiarFiltros()"><i class="fa-solid fa-eraser"></i> Limpiar</button>
+          </div>
+          <p class="conteo-catalogo" id="catalog-count" aria-live="polite"></p>
 
           <div class="catalog-grid" id="catalog-cards-container">
             <!-- Dynamic catalog cards go here -->
           </div>
+          <div class="paginacion-catalogo" id="catalog-pager"></div>
         </div>
       </div>
 
@@ -1790,9 +2131,14 @@
           <div class="procedure-code" id="modal-proc-code">PA88401484E</div>
           <h3 id="modal-proc-title" style="font-family:var(--font-display); font-size:1.3rem; margin-top:0.5rem; color:var(--text-main);"></h3>
         </div>
-        <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-times"></i></button>
+        <button class="modal-close" onclick="closeModal()" aria-label="Cerrar"><i class="fa-solid fa-times"></i></button>
       </div>
       <div class="modal-body">
+        <div class="datos-rapidos">
+          <div><span>Categoría</span><strong id="modal-proc-category">—</strong></div>
+          <div><span>Plazo de atención</span><strong id="modal-proc-term">—</strong></div>
+          <div><span>Oficina</span><strong id="modal-proc-office">—</strong></div>
+        </div>
         <div class="detail-section-title"><i class="fa-solid fa-circle-info"></i> Descripción del Trámite</div>
         <p id="modal-proc-desc" style="font-size:0.9rem; color:var(--text-muted); line-height:1.6; margin-bottom:2rem;"></p>
 
@@ -1811,7 +2157,8 @@
         </div>
 
         <div class="modal-actions">
-          <button class="btn btn-secondary" onclick="closeModal()">Cerrar Consulta</button>
+          <button class="btn btn-secondary" onclick="closeModal()">Cerrar</button>
+          <a class="btn btn-secondary" id="modal-proc-ficha" href="#" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Descargar ficha (PDF)</a>
           <button class="btn btn-primary" id="btn-modal-initiate" onclick="initiateFromModal()"><i class="fa-solid fa-file-signature"></i> Iniciar Trámite Digital</button>
         </div>
       </div>
@@ -2006,10 +2353,111 @@
         console.error('No se pudo cargar el catálogo TUPA', err);
         catalog = [];
       }
-      renderCatalog(catalog);
       populateSelectCatalog(catalog);
       populateOfficeFilters(catalog);
+      renderCategoryChips();
+      filterCatalog();
+      renderHome();
       updateFormRequisites();
+    }
+
+    // -------------------------------------------------------------
+    // INICIO
+    // -------------------------------------------------------------
+    const CATEGORIAS = [
+      ['admision', 'Admisión', 'fa-door-open'],
+      ['grados', 'Grados y títulos', 'fa-graduation-cap'],
+      ['constancias', 'Constancias y certificados', 'fa-file-lines'],
+      ['matricula', 'Matrícula y estudios', 'fa-book'],
+      ['traslados', 'Traslados y convalidaciones', 'fa-right-left'],
+      ['personal', 'Personal y pensiones', 'fa-people-group'],
+      ['servicios', 'Servicios y otros', 'fa-circle-info'],
+    ];
+    // Trámites más pedidos por estudiantes; si alguno no está en el catálogo, se omite.
+    const FRECUENTES = ['SE51008F61', 'SE51004D55', 'SE510018CA', 'SE5100DB61', 'SE51003A9E', 'PA51003F07'];
+    let categoriaActiva = '';
+    let paginaCatalogo = 1;
+    const POR_PAGINA = 12;
+
+    function textoPlazo(dias) {
+      if (!dias) return 'No indicado';
+      return dias === 1 ? '1 día hábil' : `${dias} días hábiles`;
+    }
+
+    function textoMonto(monto) {
+      return Number(monto) > 0 ? `S/ ${Number(monto).toFixed(2)}` : 'Gratuito';
+    }
+
+    function renderHome() {
+      const total = catalog.length;
+      const usadas = CATEGORIAS.filter(([clave]) => catalog.some(t => t.categoria === clave));
+      document.getElementById('home-total-hero').textContent = total;
+      document.getElementById('home-stat-total').textContent = total;
+      document.getElementById('home-stat-categorias').textContent = usadas.length;
+      document.getElementById('home-stat-oficinas').textContent = new Set(catalog.map(t => t.office)).size;
+      document.getElementById('home-stat-gratis').textContent = catalog.filter(t => !(Number(t.monto) > 0)).length;
+
+      document.getElementById('home-categories').innerHTML = usadas.map(([clave, nombre, icono]) => {
+        const n = catalog.filter(t => t.categoria === clave).length;
+        return `<button type="button" class="categoria-inicio" data-categoria="${clave}">
+          <i class="fa-solid ${icono}"></i><span><strong>${escapeHtml(nombre)}</strong><small>${n} trámite${n === 1 ? '' : 's'}</small></span></button>`;
+      }).join('');
+      document.querySelectorAll('#home-categories .categoria-inicio').forEach(b =>
+        b.addEventListener('click', () => abrirCatalogo('', b.dataset.categoria)));
+
+      const frecuentes = FRECUENTES.map(c => catalog.find(t => t.codigo === c)).filter(Boolean);
+      document.getElementById('home-frequent').innerHTML = frecuentes.map(t => `
+        <button type="button" class="frecuente" data-codigo="${escapeHtml(t.codigo)}">
+          <small>${escapeHtml(t.categoriaNombre || '')}</small>
+          <strong>${escapeHtml(t.denominacion)}</strong>
+          <span>${textoMonto(t.monto)} · ${textoPlazo(t.plazoDias)}</span>
+        </button>`).join('');
+      document.querySelectorAll('#home-frequent .frecuente').forEach(b =>
+        b.addEventListener('click', () => openModal(b.dataset.codigo)));
+    }
+
+    function abrirCatalogo(texto = '', categoria = '') {
+      document.getElementById('catalog-search-box').value = texto;
+      categoriaActiva = categoria;
+      renderCategoryChips();
+      filterCatalog();
+      switchTab('student-catalog');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      ['tracking-input-id', 'tracking-input-dni'].forEach(id =>
+        document.getElementById(id).addEventListener('keydown', e => { if (e.key === 'Enter') searchTrackingData(); }));
+      document.getElementById('home-search-form').addEventListener('submit', e => {
+        e.preventDefault();
+        abrirCatalogo(document.getElementById('home-search').value.trim());
+      });
+    });
+
+    function renderCategoryChips() {
+      const cont = document.getElementById('catalog-category-chips');
+      const usadas = CATEGORIAS.filter(([clave]) => catalog.some(t => t.categoria === clave));
+      cont.innerHTML = [['', 'Todas', 'fa-border-all'], ...usadas].map(([clave, nombre, icono]) =>
+        `<button type="button" class="chip${clave === categoriaActiva ? ' activo' : ''}" data-categoria="${clave}" aria-pressed="${clave === categoriaActiva}">
+          <i class="fa-solid ${icono}"></i> ${escapeHtml(nombre)}</button>`).join('');
+      cont.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+        categoriaActiva = b.dataset.categoria;
+        renderCategoryChips();
+        filterCatalog();
+      }));
+    }
+
+    function limpiarFiltros() {
+      ['catalog-search-box', 'catalog-office-filter', 'catalog-cost-filter', 'catalog-term-filter']
+        .forEach(id => { document.getElementById(id).value = ''; });
+      categoriaActiva = '';
+      renderCategoryChips();
+      filterCatalog();
+    }
+
+    function enRango(valor, rango) {
+      if (!rango) return true;
+      const [min, max] = rango.split('-');
+      return valor >= Number(min || 0) && (max === '' || valor <= Number(max));
     }
 
     function populateOfficeFilters(items) {
@@ -2118,18 +2566,19 @@
       if (portal === 'admin') {
         activateAdminPortal();
       } else {
-        switchTab('student-catalog');
+        switchTab('student-home');
       }
     }
 
     function setPortalUI(portal) {
       document.getElementById("btn-student-view").classList.toggle("active", portal === 'student');
+      document.body.classList.toggle('portal-admin', portal === 'admin');
       document.getElementById("btn-admin-view").classList.toggle("active", portal === 'admin');
-      document.getElementById("student-nav-group").style.display = portal === 'student' ? "block" : "none";
-      document.getElementById("admin-nav-group").style.display = portal === 'admin' ? "block" : "none";
+      document.getElementById("student-nav-group").style.display = portal === 'student' ? "" : "none";
+      document.getElementById("admin-nav-group").style.display = portal === 'admin' ? "" : "none";
 
       document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
-      const targetTabId = portal === 'student' ? 'student-catalog' : pestanaInicialAdmin();
+      const targetTabId = portal === 'student' ? 'student-home' : pestanaInicialAdmin();
       document.querySelector(`[data-tab="${targetTabId}"]`)?.classList.add("active");
     }
 
@@ -2189,6 +2638,8 @@
       if (targetTab) {
         targetTab.classList.add("active");
       }
+      document.querySelector('.content-viewport')?.scrollTo({ top: 0 });
+      window.scrollTo({ top: 0 });
     }
 
     // -------------------------------------------------------------
@@ -2209,7 +2660,12 @@
         return;
       }
 
-      catalogItems.forEach(item => {
+      const paginas = Math.max(1, Math.ceil(catalogItems.length / POR_PAGINA));
+      paginaCatalogo = Math.min(paginaCatalogo, paginas);
+      const visibles = catalogItems.slice((paginaCatalogo - 1) * POR_PAGINA, paginaCatalogo * POR_PAGINA);
+      renderPager(paginas);
+
+      visibles.forEach(item => {
         const card = document.createElement("div");
         card.className = "catalog-card";
         card.onclick = () => openModal(item.codigo);
@@ -2220,11 +2676,13 @@
               <span class="procedure-code">${escapeHtml(item.codigo)}</span>
               <span class="procedure-office"><i class="fa-solid fa-building-columns"></i> ${escapeHtml(item.office)}</span>
             </div>
+            <div class="card-categoria">${escapeHtml(item.categoriaNombre || '')}</div>
             <h3 class="procedure-title">${escapeHtml(item.denominacion)}</h3>
             <p class="procedure-description">${escapeHtml(item.descripcion)}</p>
           </div>
           <div class="card-footer">
-            <span class="monto-badge">S/. ${Number(item.monto).toFixed(2)}</span>
+            <span class="monto-badge">${textoMonto(item.monto)}</span>
+            <span class="plazo-badge"><i class="fa-regular fa-clock"></i> ${textoPlazo(item.plazoDias)}</span>
             <button class="btn-card-action">Ver Requisitos <i class="fa-solid fa-arrow-right"></i></button>
           </div>
         `;
@@ -2232,11 +2690,36 @@
       });
     }
 
-    function filterCatalog() {
+    function filterCatalog(reiniciar = true) {
       const query = document.getElementById("catalog-search-box").value;
       const office = document.getElementById("catalog-office-filter").value;
-      const filtered = TupaUtils.filterCatalogItems(catalog, query, office);
+      const costo = document.getElementById("catalog-cost-filter").value;
+      const plazo = document.getElementById("catalog-term-filter").value;
+      const filtered = TupaUtils.filterCatalogItems(catalog, query, office).filter(t =>
+        (!categoriaActiva || t.categoria === categoriaActiva) &&
+        (costo !== 'gratis' || !(Number(t.monto) > 0)) &&
+        (!costo || costo === 'gratis' || enRango(Number(t.monto), costo)) &&
+        (!plazo || (t.plazoDias && enRango(t.plazoDias, plazo))));
+      if (reiniciar) paginaCatalogo = 1;
+      const n = filtered.length;
+      document.getElementById('catalog-count').textContent = `${n} trámite${n === 1 ? '' : 's'} encontrado${n === 1 ? '' : 's'}.`;
+      ultimoFiltrado = filtered;
       renderCatalog(filtered);
+    }
+    let ultimoFiltrado = [];
+
+    function renderPager(paginas) {
+      const pager = document.getElementById('catalog-pager');
+      if (paginas <= 1) { pager.innerHTML = ''; return; }
+      pager.innerHTML = `
+        <button type="button" class="btn btn-secondary" data-ir="-1" ${paginaCatalogo === 1 ? 'disabled' : ''}><i class="fa-solid fa-chevron-left"></i> Anterior</button>
+        <span>Página ${paginaCatalogo} de ${paginas}</span>
+        <button type="button" class="btn btn-secondary" data-ir="1" ${paginaCatalogo === paginas ? 'disabled' : ''}>Siguiente <i class="fa-solid fa-chevron-right"></i></button>`;
+      pager.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        paginaCatalogo += Number(b.dataset.ir);
+        renderCatalog(ultimoFiltrado);
+        document.getElementById('student-catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }));
     }
 
     // Modal Details
@@ -2249,7 +2732,11 @@
       document.getElementById("modal-proc-title").innerText = item.denominacion;
       document.getElementById("modal-proc-desc").innerText = item.descripcion;
       document.getElementById("modal-proc-bank").innerText = item.codigoBanco || "BN-023";
-      document.getElementById("modal-proc-cost-value").innerText = `S/. ${Number(item.monto).toFixed(2)}`;
+      document.getElementById("modal-proc-cost-value").innerText = textoMonto(item.monto);
+      document.getElementById("modal-proc-category").innerText = item.categoriaNombre || '—';
+      document.getElementById("modal-proc-term").innerText = textoPlazo(item.plazoDias);
+      document.getElementById("modal-proc-office").innerText = item.office;
+      document.getElementById("modal-proc-ficha").href = `/api/catalogo/${encodeURIComponent(item.codigo)}/ficha.pdf`;
 
       const reqContainer = document.getElementById("modal-proc-requisites");
       reqContainer.innerHTML = "";
@@ -2906,7 +3393,26 @@
       donut.style.background = `conic-gradient(${stops})`;
     }
   </script>
+  <!-- Asistente Happy -->
+  <button type="button" class="happy-boton" id="happy-boton" aria-controls="happy-panel" aria-expanded="false" aria-label="Abrir el asistente Happy">
+    <span class="happy-avatar"><i class="fa-solid fa-face-smile"></i></span><span class="happy-texto">¿Dudas? Pregunta a Happy</span>
+  </button>
+  <section class="happy-panel" id="happy-panel" role="dialog" aria-label="Asistente Happy">
+    <div class="happy-cabecera">
+      <span class="happy-avatar"><i class="fa-solid fa-face-smile"></i></span>
+      <div><strong>Happy</strong><small>Asistente del TUPA · respuestas automáticas</small></div>
+      <button type="button" class="happy-cerrar" id="happy-cerrar" aria-label="Cerrar el asistente"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="happy-mensajes" id="happy-mensajes" aria-live="polite"></div>
+    <div class="happy-sugerencias" id="happy-sugerencias"></div>
+    <form class="happy-form" id="happy-form">
+      <input type="text" id="happy-texto" maxlength="300" autocomplete="off" aria-label="Escribe tu pregunta" placeholder="Pregunta por costos, plazos, requisitos...">
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
+
   <script src="js/mantenimiento.js"></script>
   <script src="js/reportes.js"></script>
+  <script src="js/asistente.js"></script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 from collections import defaultdict
 
+from ..dominio.clasificacion import NOMBRES, categoria, plazo_dias
 from ..models import CatalogoTramite, MontoTramite, RequisitoTramite, UnidadOrganizativa, UnidadTramite
 from ..utils.errores import ErrorApp
 
@@ -37,6 +38,9 @@ def listar():
         'officeId': oficinas[t.codigo].id if t.codigo in oficinas else None,
         'office': oficinas[t.codigo].nombre if t.codigo in oficinas else 'OFICINA POR ASIGNAR',
         'requisites': requisitos.get(t.codigo) or REQUISITOS_POR_DEFECTO,
+        'categoria': categoria(t.denominacion),
+        'categoriaNombre': NOMBRES[categoria(t.denominacion)],
+        'plazoDias': plazo_dias(t.descripcion),
     } for t in tramites]
 
 

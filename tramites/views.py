@@ -91,6 +91,15 @@ def catalogo_detalle(request, codigo):
 
 
 @api(['GET'])
+def catalogo_ficha(request, codigo):
+    from .reportes import ficha
+    tramite = catalogo.obtener_o_404(codigo)
+    res = HttpResponse(ficha.generar(tramite), content_type='application/pdf')
+    res['Content-Disposition'] = f'inline; filename="ficha-{tramite["codigo"]}.pdf"'
+    return res
+
+
+@api(['GET'])
 def unidades(request):
     return respuesta({'unidades': catalogo.listar_unidades()})
 

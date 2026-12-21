@@ -85,6 +85,8 @@ USE_TZ = True
 PUBLIC_DIR = BASE_DIR / 'public'
 WHITENOISE_ROOT = PUBLIC_DIR
 WHITENOISE_INDEX_FILE = True
+# En desarrollo, los cambios de public/ se ven sin reiniciar el servidor.
+WHITENOISE_AUTOREFRESH = not PRODUCCION
 STATIC_URL = '/static/'
 
 # Detrás de un proxy (Alwaysdata, Railway) indica cuántos hay, para que los
