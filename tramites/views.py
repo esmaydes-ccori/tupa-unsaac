@@ -38,7 +38,7 @@ def salud(request):
 @api(['GET'])
 def demostracion(request):
     """La página lo consulta para advertir que los datos son ficticios."""
-    return respuesta({'demostracion': auditoria.es_demostracion()})
+    return respuesta({'demostracion': auditoria.es_demostracion(), 'maxArchivoMb': settings.MAX_UPLOAD_MB})
 
 # ------------------------------------------------------------- sesión
 

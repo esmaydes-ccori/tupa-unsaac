@@ -1462,7 +1462,7 @@
               <div class="dropzone-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
               <div class="dropzone-text">
                 <h4>Haz clic aquí para elegir tus documentos</h4>
-                <p>Hasta 5 archivos PDF, JPG o PNG (máx. 15 MB cada uno)</p>
+                <p>Hasta 5 archivos PDF, JPG o PNG (máx. <span class="limite-mb">15</span> MB cada uno)</p>
               </div>
             </div>
 
@@ -1533,7 +1533,7 @@
               <div class="dropzone-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
               <div class="dropzone-text">
                 <h4>Haz clic aquí para elegir el comprobante</h4>
-                <p>Hasta 2 archivos PDF, JPG o PNG (máx. 15 MB cada uno)</p>
+                <p>Hasta 2 archivos PDF, JPG o PNG (máx. <span class="limite-mb">15</span> MB cada uno)</p>
               </div>
             </div>
             <div class="uploaded-files-list" id="payment-uploaded-files-container"></div>
@@ -1972,7 +1972,10 @@
     document.addEventListener("DOMContentLoaded", async () => {
       await loadCatalog();
       fetch('/api/demostracion').then(r => r.json())
-        .then(d => { if (d.demostracion) document.getElementById('demo-banner').append(' Los expedientes y las personas que aparecen son ficticios.'); }).catch(() => {});
+        .then(d => {
+          if (d.demostracion) document.getElementById('demo-banner').append(' Los expedientes y las personas que aparecen son ficticios.');
+          if (d.maxArchivoMb) document.querySelectorAll('.limite-mb').forEach(e => { e.textContent = d.maxArchivoMb; });
+        }).catch(() => {});
       updateAdminSessionUI();
     });
 

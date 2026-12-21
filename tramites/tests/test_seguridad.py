@@ -1,4 +1,5 @@
 """Cabeceras, rutas y límites de peticiones (INTEGRACIÓN)."""
+from django.conf import settings
 from django.core.cache import cache
 
 from .ayuda import Base
@@ -38,4 +39,4 @@ class Seguridad(Base):
         self.assertEqual(res.status_code, 400)
 
     def test_demostracion(self):
-        self.assertEqual(self.client.get('/api/demostracion').json(), {'demostracion': False})
+        self.assertEqual(self.client.get('/api/demostracion').json(), {'demostracion': False, 'maxArchivoMb': settings.MAX_UPLOAD_MB})
