@@ -1,0 +1,4 @@
+# Dependencias para ejecutar las pruebas
+-r requirements.txt
+pypdf==6.17.0
+playwright==1.63.0

@@ -1,40 +1,20 @@
-node_modules/
 .env
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
 uploads/*
 !uploads/.gitkeep
-payments.json
-npm-debug.log*
+staticfiles/
+.coverage
+htmlcov/
 *.log
 .DS_Store
 
 # Base de origen con datos reales de personas. Nunca debe subirse.
 bdtupa20260511.sql
 
-# Documentación académica, informes y material de exposición: uso interno
-# del curso, no forma parte del código fuente de la plataforma.
-DOCUMENTACION_INGENIERIA.md
-ESTRATEGIA_PRODUCTO_MERCADO.md
-PLAN_PROYECTO.md
-RECOMENDACIONES_DESARROLLO.md
-Proyecto_Semestre_2026-I.txt
-database_schema.txt
+# Documentación académica e informes: uso interno del curso.
 *.pdf
-
-# Scripts auxiliares de generación de informes y datos, no forman parte
-# del backend/frontend que se despliega.
-generate_avances.js
-generate_guion.js
-generate_informe.js
-generate_guion_final.js
-generate_informe_final.js
-generate_diagramas.js
-scratch_parse_data.js
-scratch_parse_pdf.js
-scratch_schema.js
-public/extracted_tupa_data.json
-
-# Reporte de cobertura de pruebas
-coverage/
-
-# Archivo que usan las pruebas
-!tests/fixtures/*.pdf
+!tramites/tests/documento-prueba.pdf

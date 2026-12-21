@@ -1,21 +1,9 @@
 #!/bin/sh
+# Prepara la base y arranca el servidor. Se puede repetir sin perder datos.
 set -e
-
-node backend/src/scripts/esperarBase.js
-
-echo "Preparando la base de datos..."
-node backend/src/scripts/crearBase.js
-node backend/src/scripts/cargarCatalogo.js
-
-# Solo si se pide: si no, cada reinicio restablecería las contraseñas.
-if [ "$SEED_ON_START" = "true" ]; then
-  echo "Preparando las cuentas de demostración..."
-  node backend/src/scripts/seedDemoUsers.js
-fi
-
-if [ "$DEMO_ON_START" = "true" ]; then
-  node backend/src/scripts/crearDemo.js
-fi
-
-echo "Iniciando el servidor..."
-exec node backend/src/server.js
+python manage.py esperar_base
+python manage.py migrate --noinput
+python manage.py cargar_catalogo
+if [ "$SEED_ON_START" = "true" ]; then python manage.py crear_cuentas; fi
+if [ "$DEMO_ON_START" = "true" ]; then python manage.py crear_demo; fi
+exec gunicorn tupa.wsgi --bind "0.0.0.0:${PORT:-8000}" --workers 2 --threads 4 --timeout 60 --access-logfile -

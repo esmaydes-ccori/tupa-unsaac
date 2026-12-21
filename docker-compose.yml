@@ -1,52 +1,39 @@
+# Entorno local completo: PostgreSQL + aplicación en http://localhost:8000
 services:
   db:
-    image: mysql:8.4
-    restart: unless-stopped
+    image: postgres:17-alpine
     environment:
-      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en .env}
+      POSTGRES_DB: tupa_unsaac
+      POSTGRES_USER: tupa
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en .env}
     volumes:
-      - db_data:/var/lib/mysql
-    ports:
-      - "127.0.0.1:3306:3306"
-    healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${DB_PASSWORD:?Define DB_PASSWORD en .env}"]
-      interval: 5s
-      timeout: 5s
-      retries: 20
+      - db_data:/var/lib/postgresql/data
 
   app:
     build: .
-    restart: unless-stopped
     depends_on:
-      db:
-        condition: service_healthy
+      - db
+    ports:
+      - "8000:8000"
     environment:
-      PORT: 3000
-      NODE_ENV: production
-      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
+      ENTORNO: ${ENTORNO:-desarrollo}
+      SECRET_KEY: ${SECRET_KEY:-}
       DB_HOST: db
-      DB_PORT: 3306
-      DB_USER: root
-      DB_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en .env}
+      DB_PORT: 5432
       DB_NAME: tupa_unsaac
-      JWT_SECRET: ${JWT_SECRET:?Define JWT_SECRET en .env}
-      JWT_EXPIRES_IN: 8h
-      SEED_ON_START: ${SEED_ON_START:-false}
-      DEMO_ON_START: ${DEMO_ON_START:-false}
+      DB_USER: tupa
+      DB_PASSWORD: ${DB_PASSWORD}
       SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-}
       SEED_DEMO_PASSWORD: ${SEED_DEMO_PASSWORD:-}
+      SEED_ON_START: ${SEED_ON_START:-false}
+      DEMO_ON_START: ${DEMO_ON_START:-false}
       BREVO_API_KEY: ${BREVO_API_KEY:-}
       MAIL_FROM: ${MAIL_FROM:-}
       SMTP_HOST: ${SMTP_HOST:-}
       SMTP_PORT: ${SMTP_PORT:-587}
       SMTP_USER: ${SMTP_USER:-}
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
-      SMTP_FROM: ${SMTP_FROM:-}
-      APP_URL: ${APP_URL:-http://localhost:3000}
-      UPLOAD_DIR: uploads
-      MAX_UPLOAD_MB: 15
-    ports:
-      - "3000:3000"
+      APP_URL: ${APP_URL:-http://localhost:8000}
     volumes:
       - uploads_data:/app/uploads
 

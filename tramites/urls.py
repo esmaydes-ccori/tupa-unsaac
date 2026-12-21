@@ -1,0 +1,36 @@
+from django.urls import path, re_path
+
+from . import views as v
+
+urlpatterns = [
+    path('salud', v.salud),
+    path('demostracion', v.demostracion),
+    path('auth/login', v.login),
+    path('auth/me', v.yo),
+    path('catalogo', v.catalogo_lista),
+    path('catalogo/<str:codigo>', v.catalogo_detalle),
+    path('unidades', v.unidades),
+    path('solicitudes', v.solicitudes_raiz),
+    path('solicitudes/rastreo', v.rastreo),
+    path('solicitudes/<str:codigo>/pago', v.pago),
+    path('solicitudes/<str:codigo>/subsanacion', v.subsanacion),
+    path('solicitudes/<str:codigo>/historial', v.historial),
+    path('solicitudes/<str:codigo>/estado', v.cambiar_estado),
+    path('solicitudes/<str:codigo>/archivos/<str:archivo>', v.descargar_archivo),
+    path('dashboard/stats', v.estadisticas),
+    path('reportes', v.reporte),
+    path('reportes/exportar/<str:formato>', v.exportar),
+    path('mantenimiento/tramites', v.m_tramites),
+    path('mantenimiento/tramites/<str:codigo>', v.m_tramite),
+    path('mantenimiento/tramites/<str:codigo>/montos', v.m_tramite_monto),
+    path('mantenimiento/oficinas', v.m_oficinas),
+    path('mantenimiento/oficinas/<str:id_oficina>', v.m_oficina),
+    path('mantenimiento/usuarios', v.m_usuarios),
+    path('mantenimiento/usuarios/<str:usuario>', v.m_usuario),
+    path('mantenimiento/usuarios/<str:usuario>/desactivar', v.m_usuario_desactivar),
+    path('mantenimiento/usuarios/<str:usuario>/clave', v.m_usuario_clave),
+    path('mantenimiento/auditoria', v.m_auditoria),
+    path('mantenimiento/notificaciones', v.m_notificaciones),
+    path('mantenimiento/notificaciones/<str:id_aviso>/reenviar', v.m_notificacion_reenviar),
+    re_path(r'^.*$', v.no_encontrado),
+]

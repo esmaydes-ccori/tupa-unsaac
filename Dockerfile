@@ -1,16 +1,13 @@
-FROM node:22-alpine
+FROM python:3.13-slim
 
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 ENTORNO=produccion
 WORKDIR /app
 
-COPY package.json package-lock.json ./
-RUN npm ci --omit=dev
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
+RUN mkdir -p uploads && chmod +x docker-entrypoint.sh
 
-RUN mkdir -p uploads
-RUN chmod +x docker-entrypoint.sh
-
-ENV NODE_ENV=production
-EXPOSE 3000
-
+EXPOSE 8000
 ENTRYPOINT ["./docker-entrypoint.sh"]
