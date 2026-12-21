@@ -261,6 +261,8 @@ Definidas en `.env.example`:
 | `APP_URL` | Dirección que aparece en los correos | — |
 | `UPLOAD_DIR` | Carpeta donde se guardan los adjuntos | `uploads` |
 | `MAX_UPLOAD_MB` | Tamaño máximo por archivo adjunto (MB) | `15` |
+| `LIMITE_REGISTROS` | Trámites que se pueden registrar desde una misma red cada 15 minutos | `60` |
+| `IP` | Dirección donde escucha el servidor (la usa Alwaysdata) | todas |
 
 ## Modelo de datos
 
@@ -367,7 +369,7 @@ El portal de estudiantes (catálogo, registro de solicitud, pagos, rastreo) es p
 
 ## Despliegue en la nube
 
-Los pasos para publicarlo en Railway están en [DESPLIEGUE.md](DESPLIEGUE.md). Al arrancar, el contenedor espera a MySQL, crea las tablas y carga el catálogo si la base está vacía. `GET /api/salud` indica si la aplicación y la base responden.
+Los pasos para publicarlo gratis en Alwaysdata están en [DESPLIEGUE.md](DESPLIEGUE.md); para Railway, en [DESPLIEGUE_RAILWAY.md](DESPLIEGUE_RAILWAY.md). La guía para probarlo con usuarios está en [PRUEBA_USUARIOS.md](PRUEBA_USUARIOS.md). Al arrancar, el contenedor espera a MySQL, crea las tablas y carga el catálogo si la base está vacía. `GET /api/salud` indica si la aplicación y la base responden.
 
 ## Seguridad y privacidad
 

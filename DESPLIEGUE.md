@@ -1,115 +1,116 @@
-# Publicar el sistema en Railway
+# Publicar el sistema gratis en Alwaysdata
 
-Railway ejecuta la aplicación con el `Dockerfile` del proyecto y le da una dirección HTTPS. Se necesitan dos servicios en el mismo proyecto: **MySQL** y **la aplicación**.
+Alwaysdata tiene un plan gratuito que no vence, con Node.js, base de datos MariaDB (compatible con MySQL) y 1 GB de disco. El sitio quedará en `https://CUENTA.alwaysdata.net`.
 
-## Antes de empezar
-
-- Una cuenta de GitHub y otra de Railway (puedes entrar a Railway con GitHub).
-- Dos contraseñas nuevas de 8 caracteres o más, una para ADMIN y otra para las cuentas de demostración. No uses las de tu computadora: el sitio será público.
-- Revisa el plan (condiciones consultadas el 15/12/2026; confírmalas en <https://railway.com/pricing>):
-
-| Plan | Volúmenes por proyecto | ¿Sirve para este sistema? |
-|---|---|---|
-| Trial (30 días, crédito único de $5) | 3 | Sí, para la presentación |
-| Free | 1 | No completo: se necesitan dos, uno para la base y otro para los adjuntos |
-| Hobby ($5 al mes) | 10 | Sí, para mantenerlo publicado |
-
-El crédito del Trial se gasta mientras los servicios están encendidos y puede acabarse antes de los 30 días. Publica pocos días antes de exponer y revisa el consumo en **Usage**.
+En esta guía, reemplaza **CUENTA** por el nombre de tu cuenta de Alwaysdata y **USUARIO** por tu usuario de GitHub.
 
 ## 1. Subir el código a GitHub
 
-Crea en GitHub un repositorio **privado y vacío** (sin README ni .gitignore). Luego, en la carpeta del proyecto:
+1. En GitHub crea un repositorio **vacío** (sin README ni .gitignore), por ejemplo `tupa-unsaac`. Público es lo más simple: el código no contiene contraseñas.
+2. En la carpeta del proyecto (necesitas Git instalado):
 
 ```bash
 git status
-git remote add origin https://github.com/TU-USUARIO/TU-REPOSITORIO.git
+git remote add origin https://github.com/USUARIO/tupa-unsaac.git
 git push -u origin main
 ```
 
-`git status` no debe mostrar `.env`. Ese archivo contiene contraseñas y nunca se sube.
+`git status` no debe mostrar `.env`. Ese archivo nunca se sube.
 
-## 2. Crear la base de datos
+## 2. Crear la cuenta y la base de datos
 
-En Railway: **New Project** → añade **MySQL**. Espera a que quede activo. Deja el nombre del servicio como `MySQL`.
+1. Regístrate en <https://www.alwaysdata.com> y elige el plan **Free**. El nombre de cuenta define la dirección del sitio.
+2. En el panel (<https://admin.alwaysdata.com>), ve a **Databases → MySQL**:
+   - En **Users**, anota tu usuario de base de datos y asígnale una contraseña nueva.
+   - Crea una base llamada `CUENTA_tupa` y dale todos los permisos a ese usuario.
 
-## 3. Añadir la aplicación
+## 3. Instalar el sistema
 
-En el mismo proyecto: **New** → **GitHub Repo** → elige el repositorio. El primer despliegue fallará porque aún no tiene variables; es normal.
-
-## 4. Variables
-
-En el servicio de la aplicación, abre **Variables** → **Raw Editor** y pega esto, cambiando los tres valores indicados:
-
-```
-DB_HOST=${{MySQL.MYSQLHOST}}
-DB_PORT=${{MySQL.MYSQLPORT}}
-DB_USER=${{MySQL.MYSQLUSER}}
-DB_PASSWORD=${{MySQL.MYSQLPASSWORD}}
-DB_NAME=${{MySQL.MYSQLDATABASE}}
-TRUST_PROXY=1
-JWT_SECRET=PEGA_AQUI_LA_CLAVE_GENERADA
-SEED_ADMIN_PASSWORD=TU_CLAVE_DE_ADMIN
-SEED_DEMO_PASSWORD=TU_CLAVE_DE_DEMO
-SEED_ON_START=true
-DEMO_ON_START=true
-```
-
-Las líneas con `${{MySQL...}}` se dejan tal cual: Railway las completa. Para generar `JWT_SECRET`, ejecuta en tu computadora:
+1. Entra a la consola: `https://ssh-CUENTA.alwaysdata.net` desde el navegador, o `ssh CUENTA@ssh-CUENTA.alwaysdata.net`. Si no te deja entrar con contraseña, actívala en **Remote access → SSH**.
+2. Ejecuta:
 
 ```bash
+node -v
+git clone https://github.com/USUARIO/tupa-unsaac.git tupa
+cd tupa
+npm ci --omit=dev
 node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 ```
 
-## 5. Volumen para los adjuntos
+`node -v` debe ser 20 o superior; si no, elige Node.js 22 en **Environment → Node.js**. Copia la clave larga que imprime el último comando.
 
-Añade un volumen al servicio de la aplicación con la ruta de montaje `/app/uploads`. **Hazlo antes del primer arranque correcto**: sin volumen, los archivos adjuntos se pierden en cada despliegue.
-
-## 6. Desplegar y obtener la dirección
-
-1. Aplica los cambios (**Deploy**). En los registros debe aparecer `Demostración lista: 320 expedientes ficticios` y después `escuchando en`.
-2. En **Settings** → **Networking**, genera un dominio. Si pide un puerto, usa el que aparece en los registros después de `localhost:`.
-3. Abre `https://TU-DOMINIO/api/salud`. Debe responder `{"estado":"ok"}`.
-
-## 7. Cerrar el primer arranque (obligatorio)
-
-Cuando todo funcione, cambia `SEED_ON_START` y `DEMO_ON_START` a `false`, borra `SEED_ADMIN_PASSWORD` y `SEED_DEMO_PASSWORD`, y despliega. Si no, cada reinicio restablecería las contraseñas.
-
-## 8. Comprobar
-
-- [ ] Entra como ADMIN y como UTD_DEMO.
-- [ ] Registra un trámite con un PDF de prueba y búscalo en la consulta pública.
-- [ ] Obsérvalo desde la bandeja y subsánalo.
-- [ ] Descarga un reporte en PDF y otro en Excel.
-- [ ] Vuelve a desplegar y confirma que el PDF de prueba todavía se abre.
-
-## Correos (opcional)
-
-Railway bloquea SMTP en los planes Free, Trial y Hobby, así que la configuración de Gmail no funciona allí. El sistema también envía por HTTPS con Brevo:
-
-1. Crea una cuenta en Brevo y verifica un remitente con el código que llega a ese correo.
-2. Genera una clave de API (no una clave SMTP).
-3. Añade estas variables en Railway y despliega:
+3. Crea la configuración con `nano .env`, pega esto con tus datos y guarda (Ctrl+O, Enter, Ctrl+X):
 
 ```
-BREVO_API_KEY=tu-clave
-MAIL_FROM=TUPA UNSAAC <el-correo-verificado>
-APP_URL=https://TU-DOMINIO
+NODE_ENV=production
+DB_HOST=mysql-CUENTA.alwaysdata.net
+DB_PORT=3306
+DB_USER=TU_USUARIO_DE_BASE
+DB_PASSWORD=TU_CONTRASEÑA_DE_BASE
+DB_NAME=CUENTA_tupa
+JWT_SECRET=LA_CLAVE_LARGA
+TRUST_PROXY=1
+MAX_UPLOAD_MB=2
+APP_URL=https://CUENTA.alwaysdata.net
+SEED_ADMIN_PASSWORD=CLAVE_NUEVA_DE_ADMIN
+SEED_DEMO_PASSWORD=CLAVE_NUEVA_DE_DEMO
 ```
 
-Con un remitente de Gmail, Brevo cambia la dirección visible por una suya y el mensaje puede llegar a spam. Si un aviso queda como `FALLIDA`, el motivo aparece en **Mantenimiento → Notificaciones**.
+4. Prepara la base:
 
-Sin estas variables el sistema funciona igual; los avisos quedan registrados como `OMITIDA`.
+```bash
+npm run setup
+```
+
+Debe terminar con `Demostración lista: 320 expedientes ficticios`.
+
+5. **Obligatorio:** vuelve a `nano .env` y borra las dos líneas `SEED_...`.
+
+## 4. Crear el sitio
+
+En **Web → Sites → Add a site**:
+
+| Campo | Valor |
+|---|---|
+| Address | `CUENTA.alwaysdata.net` |
+| Type | Node.js |
+| Command | `node /home/CUENTA/tupa/backend/src/server.js` |
+| Working directory | `/home/CUENTA/tupa` |
+
+En **Advanced**, pon el tiempo de inactividad (*idle time*) en `0` para que el sitio se detenga lo menos posible.
+
+Abre `https://CUENTA.alwaysdata.net/api/salud`. Debe responder `{"estado":"ok"}`.
+
+Si la primera visita tarda unos segundos, es normal: el sitio estaba detenido y está arrancando.
+
+## 5. Actualizar después de un cambio
+
+```bash
+cd ~/tupa
+git pull
+npm ci --omit=dev
+```
+
+Luego reinicia el sitio desde **Web → Sites**.
+
+## Plan B: publicar desde tu laptop
+
+Si Alwaysdata falla el día de la exposición:
+
+1. Con MySQL encendido, añade `TRUST_PROXY=1` a tu `.env` local y ejecuta `npm start`.
+2. En otra terminal: `cloudflared tunnel --url http://localhost:3000` (en Windows se instala con `winget install Cloudflare.cloudflared`).
+3. Comparte la dirección `https://...trycloudflare.com` que aparece. Funciona mientras la laptop y ese programa sigan abiertos, y cambia cada vez.
 
 ## Si algo falla
 
-| En los registros | Solución |
+| Mensaje | Solución |
 |---|---|
-| `Falta la variable de entorno obligatoria` o `JWT_SECRET debe ser propio` | Revisa el paso 4 |
-| `No se pudo conectar a MySQL (ER_ACCESS_DENIED_ERROR)` | Las variables `DB_*` no apuntan al servicio MySQL |
-| `No se pudo conectar a MySQL (ENOTFOUND)` | El servicio no se llama `MySQL` o está en otro proyecto |
-| `Define SEED_ADMIN_PASSWORD` | Falta la contraseña o tiene menos de 8 caracteres |
-| El sitio da error 502 | El puerto del dominio no coincide con el de los registros |
+| `No se pudo conectar a MySQL (ER_ACCESS_DENIED_ERROR)` | Revisa `DB_USER`, `DB_PASSWORD` y los permisos de la base |
+| `No se pudo conectar a MySQL (ENOTFOUND)` | `DB_HOST` debe ser `mysql-CUENTA.alwaysdata.net` |
+| `JWT_SECRET debe ser propio` | Genera la clave del paso 3 |
+| El sitio muestra error 502 | Revisa el comando del sitio y los registros en **Logs** |
+| `Se registraron demasiados trámites desde esta red` | Espera 15 minutos o añade `LIMITE_REGISTROS=120` al `.env` y reinicia el sitio |
 
-## Actualizar el sitio
+El espacio usado se ve en el panel. Cada trámite ocupa lo que pesan sus PDF; con `MAX_UPLOAD_MB=2` el disco alcanza de sobra para una prueba en clase.
 
-Cada `git push` a `main` publica la nueva versión. El sitio se interrumpe unos segundos mientras cambia.
+Para publicarlo en Railway en lugar de Alwaysdata, sigue [DESPLIEGUE_RAILWAY.md](DESPLIEGUE_RAILWAY.md).

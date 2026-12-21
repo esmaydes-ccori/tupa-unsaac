@@ -2,13 +2,13 @@ const express = require('express');
 const solicitudController = require('../controllers/solicitudController');
 const { requireAuth } = require('../middleware/auth');
 const { requirePermiso } = require('../middleware/rbac');
-const { limiteConsulta } = require('../middleware/limites');
+const { limiteConsulta, limiteRegistro } = require('../middleware/limites');
 const { upload } = require('../middleware/upload');
 
 const router = express.Router();
 
 // Rutas públicas (portal del estudiante)
-router.post('/', upload.array('files', 5), solicitudController.crear);
+router.post('/', limiteRegistro, upload.array('files', 5), solicitudController.crear);
 router.get('/rastreo', limiteConsulta, solicitudController.rastrear);
 router.post('/:id/pago', limiteConsulta, upload.array('files', 2), solicitudController.registrarPago);
 router.post('/:id/subsanacion', limiteConsulta, upload.array('files', 5), solicitudController.subsanar);

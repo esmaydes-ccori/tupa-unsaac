@@ -2,7 +2,7 @@ const app = require('./app');
 const env = require('./config/env');
 const { iniciarEnvios } = require('./services/notificacionService');
 
-const servidor = app.listen(env.port, () => {
+const servidor = app.listen(env.port, env.ip, () => {
   console.log('=======================================================');
   console.log(`🚀 UNSAAC TUPA Platform (API + Web) escuchando en: http://localhost:${env.port}`);
   console.log(`   Entorno: ${env.nodeEnv}`);

@@ -17,6 +17,8 @@ const ejemploJwt = /change-this|cambia/i;
 
 const env = {
   port: Number(process.env.PORT) || 3000,
+  // Alwaysdata indica en IP la dirección donde debe escuchar la aplicación.
+  ip: process.env.IP || undefined,
   nodeEnv: process.env.NODE_ENV || 'development',
   corsOrigin: process.env.CORS_ORIGIN || false,
   trustProxy: Number(process.env.TRUST_PROXY) || 0,
