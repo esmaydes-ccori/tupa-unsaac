@@ -150,10 +150,14 @@ def descargar_archivo(request, codigo, archivo):
     """Los adjuntos no son públicos: se descargan con sesión."""
     exigir(request, 'VER_ARCHIVOS')
     registro = solicitudes.obtener_archivo(codigo, archivo)
-    ruta = carpeta() / registro.archivo
-    if not ruta.is_file():
-        raise ErrorApp(404, 'El archivo ya no está disponible en el servidor.')
-    res = FileResponse(open(ruta, 'rb'), content_type=registro.mime)
+    if registro.contenido is not None:
+        res = HttpResponse(bytes(registro.contenido), content_type=registro.mime)
+    else:
+        # Adjuntos antiguos que se guardaron en disco.
+        ruta = carpeta() / registro.archivo
+        if not ruta.is_file():
+            raise ErrorApp(404, 'El archivo ya no está disponible en el servidor.')
+        res = FileResponse(open(ruta, 'rb'), content_type=registro.mime)
     res['Cache-Control'] = 'private, no-store'
     return res
 

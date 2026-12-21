@@ -15,7 +15,6 @@ from tramites.models import (Archivo, ComisionBanco, ComisionBancoAplicacion, Fe
 from tramites.servicios import auditoria
 from tramites.servicios.mantenimiento import listar_tramites
 from tramites.servicios.solicitudes import codigo_publico
-from tramites.utils.archivos import carpeta
 from tramites.utils.bloqueo import bloquear
 
 
@@ -73,11 +72,8 @@ def guardar(expedientes, pdf):
                                                  fecha=lima(h['fecha'])) for h in e['historial']])
         for a in e['archivos']:
             archivos.append(Archivo(solicitud=s, nombre_original=a['nombre'], archivo=f'demo-{secrets.token_hex(16)}.pdf',
-                                    mime='application/pdf', tamanio=len(pdf), fecha=lima(a['fecha'])))
+                                    mime='application/pdf', tamanio=len(pdf), contenido=pdf, fecha=lima(a['fecha'])))
     Archivo.objects.bulk_create(archivos)
-    destino = carpeta()
-    for a in archivos:
-        (destino / a.archivo).write_bytes(pdf)
     return len(archivos)
 
 

@@ -63,6 +63,16 @@ DATABASES = {
         'OPTIONS': {'connect_timeout': 10},
     }
 }
+# Los servicios en la nube (Neon, Render) entregan una sola dirección de conexión:
+# postgresql://usuario:clave@servidor/base?sslmode=require
+if os.environ.get('DATABASE_URL'):
+    from urllib.parse import parse_qs, unquote, urlparse
+    url = urlparse(os.environ['DATABASE_URL'])
+    DATABASES['default'].update({
+        'HOST': url.hostname, 'PORT': url.port or 5432, 'NAME': url.path.lstrip('/'),
+        'USER': unquote(url.username or ''), 'PASSWORD': unquote(url.password or ''),
+    })
+    DATABASES['default']['OPTIONS'].update({k: v[0] for k, v in parse_qs(url.query).items() if k in ('sslmode', 'channel_binding')})
 DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
 
 # Fechas, plazos y reportes en hora de Perú, aunque el servidor esté en UTC.

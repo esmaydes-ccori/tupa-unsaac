@@ -6,7 +6,6 @@ from django.core.management import call_command
 
 from tramites.demo import generar
 from tramites.models import Archivo, SolicitudTramite
-from tramites.utils.archivos import carpeta
 
 from .ayuda import Base
 
@@ -26,6 +25,6 @@ class Demo(Base):
         self.assertIn('320 expedientes', salida.getvalue())
         self.assertEqual(SolicitudTramite.objects.count(), 320)
         self.assertTrue(self.client.get('/api/demostracion').json()['demostracion'])
-        self.assertTrue((carpeta() / Archivo.objects.first().archivo).is_file())
+        self.assertTrue(bytes(Archivo.objects.first().contenido).startswith(b'%PDF'))
         call_command('crear_demo', stdout=salida)
         self.assertEqual(SolicitudTramite.objects.count(), 320)

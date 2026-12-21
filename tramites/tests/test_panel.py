@@ -83,7 +83,7 @@ class Bandeja(Base):
         self.assertEqual(self.client.get(url, **self.auth('OTI_DEMO')).status_code, 403)
         descarga = self.client.get(url, **self.auth('UTD_DEMO'))
         self.assertEqual(descarga.status_code, 200)
-        self.assertTrue(b''.join(descarga.streaming_content).startswith(b'%PDF'))
+        self.assertTrue(descarga.content.startswith(b'%PDF'))
         self.assertEqual(self.client.get(f"/api/solicitudes/{r['id']}/archivos/otro.pdf", **self.auth()).status_code, 404)
         historial = self.client.get(f"/api/solicitudes/{r['id']}/historial", **self.auth()).json()['historial']
         self.assertEqual(historial[0]['usuario'], 'Solicitante')

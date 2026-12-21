@@ -155,9 +155,8 @@ Sin `BREVO_API_KEY` ni `SMTP_HOST`, los avisos se registran como `OMITIDA` y no 
 │   └── tests/                pruebas unitarias, de integración y en navegador
 ├── public/                   página web (HTML, CSS y JavaScript)
 ├── database/                 catálogo oficial del TUPA en JSON
-├── uploads/                  adjuntos (no se suben al repositorio)
-├── Dockerfile, docker-compose.yml, docker-entrypoint.sh, railway.json
-└── DESPLIEGUE.md, DESPLIEGUE_RAILWAY.md, PRUEBA_USUARIOS.md
+├── Dockerfile, docker-compose.yml, docker-entrypoint.sh, render.yaml, railway.json
+└── DESPLIEGUE.md, DESPLIEGUE_ALWAYSDATA.md, DESPLIEGUE_RAILWAY.md, PRUEBA_USUARIOS.md
 ```
 
 ## Stack tecnológico
@@ -229,7 +228,8 @@ Se leen de `.env` (ver `.env.example`).
 | `BREVO_API_KEY`, `MAIL_FROM` | Envío de correo por HTTPS con Brevo | — |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` | Envío de correo por SMTP | `587` |
 | `APP_URL` | Dirección del sitio que aparece en los correos | — |
-| `UPLOAD_DIR` | Carpeta de adjuntos | `uploads` |
+| `DATABASE_URL` | Conexión en una sola dirección (Neon, Render); reemplaza a las `DB_*` | — |
+| `UPLOAD_DIR` | Carpeta de adjuntos antiguos guardados en disco | `uploads` |
 | `MAX_UPLOAD_MB` | Tamaño máximo por archivo adjunto (MB) | `15` |
 | `LIMITE_REGISTROS` | Trámites que se pueden registrar desde una misma red cada 15 minutos | `60` |
 | `JWT_HORAS` | Duración de la sesión del panel | `8` |
@@ -249,7 +249,7 @@ Las migraciones (`tramites/migrations/`) crean 20 tablas en tercera forma normal
 | `tsolicitudtramite` | Expedientes, con su estado y fechas de registro, pago y vigencia |
 | `tsolicitudtramitedetalle` | Trámite solicitado y monto vigente al registrarse |
 | `tsolicitudtramitehistorial` | Historial de cambios de estado, base del seguimiento |
-| `tsolicitudarchivo` | Archivos adjuntos, una fila por archivo |
+| `tsolicitudarchivo` | Archivos adjuntos, una fila por archivo, con su contenido |
 | `tnotificacion` | Cola e historial de correos |
 | `tauditoria` | Quién cambió qué y cuándo en el mantenimiento |
 | `tlogin`, `tusuario`, `tperfil` | Cuentas del panel, con su perfil y el hash de la contraseña |
@@ -336,12 +336,12 @@ Django crea una base de pruebas aparte (el usuario de PostgreSQL necesita permis
 
 ## Despliegue en la nube
 
-Los pasos para publicarlo gratis en Alwaysdata están en [DESPLIEGUE.md](DESPLIEGUE.md); para Railway, en [DESPLIEGUE_RAILWAY.md](DESPLIEGUE_RAILWAY.md). La guía para probarlo con usuarios está en [PRUEBA_USUARIOS.md](PRUEBA_USUARIOS.md). `GET /api/salud` indica si la aplicación y la base responden.
+Los pasos para publicarlo gratis y sin tarjeta en Render (aplicación) y Neon (PostgreSQL) están en [DESPLIEGUE.md](DESPLIEGUE.md). Hay guías alternativas para Alwaysdata y Railway. La guía para probarlo con usuarios está en [PRUEBA_USUARIOS.md](PRUEBA_USUARIOS.md). `GET /api/salud` indica si la aplicación y la base responden.
 
 ## Seguridad y privacidad
 
 - El repositorio y la base de demostración no contienen datos de personas reales (ver [Datos de demostración](#datos-de-demostración)).
-- Los adjuntos se validan por su contenido, no solo por la extensión, y requieren sesión para descargarse.
+- Los adjuntos se validan por su contenido, no solo por la extensión, se guardan en la base de datos y requieren sesión para descargarse.
 - El seguimiento exige código y DNI, no muestra datos personales y se bloquea 15 minutos tras 30 consultas fallidas; el inicio de sesión, tras 10.
 - La página escapa todo dato (`escapeHtml`) antes de mostrarlo, para que un texto ingresado no se ejecute como código.
 - En cada petición se comprueba la cuenta: desactivarla, o cambiar su perfil o contraseña, tiene efecto inmediato.

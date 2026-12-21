@@ -4,7 +4,7 @@ from collections import Counter
 from decimal import Decimal
 
 from django.db import transaction
-from django.db.models import Max, OuterRef, Q, Subquery, Sum, Value
+from django.db.models import Max, OuterRef, Prefetch, Q, Subquery, Sum, Value
 from django.db.models.functions import Coalesce, Concat
 from django.utils import timezone
 
@@ -75,6 +75,10 @@ def validar_contacto(datos):
 # ------------------------------------------------------------- consultas
 
 
+# Las listas no cargan el contenido de los archivos, solo sus datos.
+ARCHIVOS_SIN_CONTENIDO = Prefetch('archivos', queryset=Archivo.objects.defer('contenido'))
+
+
 def _primer_detalle():
     return SolicitudTramiteDetalle.objects.filter(solicitud=OuterRef('pk')).order_by('id')
 
@@ -130,7 +134,7 @@ def mapear(s, oficinas=None):
 
 
 def obtener(**filtro):
-    s = con_datos().prefetch_related('detalles', 'archivos').filter(**filtro).first()
+    s = con_datos().prefetch_related('detalles', ARCHIVOS_SIN_CONTENIDO).filter(**filtro).first()
     return mapear(s) if s else None
 
 
@@ -181,7 +185,7 @@ def listar(pagina=1, por_pagina=20, **filtros):
     """`por_pagina = None` los trae todos."""
     consulta = filtrar(con_datos(), **filtros)
     total = consulta.count()
-    consulta = consulta.order_by('-fecha_registro', '-id').prefetch_related('detalles', 'archivos')
+    consulta = consulta.order_by('-fecha_registro', '-id').prefetch_related('detalles', ARCHIVOS_SIN_CONTENIDO)
     if por_pagina:
         inicio = (pagina - 1) * por_pagina
         consulta = consulta[inicio:inicio + por_pagina]
@@ -193,7 +197,7 @@ def bloquear_solicitud(id_interno):
     """Bloquea la fila hasta terminar la transacción: los demás operadores esperan."""
     s = SolicitudTramite.objects.select_for_update().get(id=id_interno)
     monto = SolicitudTramiteDetalle.objects.filter(solicitud_id=id_interno).aggregate(t=Sum('monto'))['t'] or Decimal('0')
-    tiene = Archivo.objects.filter(solicitud_id=id_interno).exists() or bool(s.comprobante_anterior)
+    tiene = Archivo.objects.filter(solicitud_id=id_interno).defer('contenido').exists() or bool(s.comprobante_anterior)
     return s, {'estado': s.estado, 'voucher': s.voucher or '', 'pagado': bool(s.fecha_pago), 'monto': monto, 'tiene_archivos': tiene}
 
 
@@ -212,7 +216,7 @@ def guardar_archivos(id_interno, registros):
         return
     ahora = timezone.now()
     Archivo.objects.bulk_create([Archivo(solicitud_id=id_interno, nombre_original=r['nombre_original'], archivo=r['archivo'],
-                                         mime=r['mime'], tamanio=r['tamanio'], fecha=ahora) for r in registros])
+                                         mime=r['mime'], tamanio=r['tamanio'], contenido=r['contenido'], fecha=ahora) for r in registros])
     SolicitudTramite.objects.filter(id=id_interno).update(fecha_subido_archivo=ahora)
 
 
@@ -269,42 +273,38 @@ def crear(datos, request):
         raise ErrorApp(409, 'El trámite seleccionado no tiene un monto vigente configurado.')
 
     registros = adjuntos.recibir(request, 5)
-    try:
-        # Solicitante, solicitud, archivos e historial se guardan juntos o no se guardan.
-        with transaction.atomic():
-            bloquear(BLOQUEO_REGISTRO)
-            exigir_voucher_libre(voucher)
-            Solicitante.objects.get_or_create(codigo=dni, defaults={
-                'numero_documento': dni, 'codigo_alumno': codigo_alumno or None, 'nombres': nombres, 'apellido_paterno': paterno,
-                'apellido_materno': materno or None, 'correo': correo or None, 'telefono': telefono or None})
-            ahora = timezone.now()
-            local = timezone.localtime(ahora)
-            feriados = set(Feriado.objects.filter(fecha__gte=local.date()).values_list('fecha', flat=True))
-            inicio, fin = calcular_vigencia(local.replace(tzinfo=None), feriados)
-            # El contacto se guarda en la solicitud: quien registre otra con el mismo
-            # DNI no puede cambiar los datos de las anteriores.
-            s = SolicitudTramite.objects.create(
-                solicitante_id=dni, tipo_solicitante=DetalleConfiguracion.objects.get(id=tipo), fecha_peticion=ahora,
-                fecha_registro=ahora, estado=ESTADO_INICIAL, inicio_vigencia=_en_lima(inicio), fin_vigencia=_en_lima(fin),
-                voucher=voucher or None, fecha_transaccion=ahora if voucher else None, codigo_alumno_contacto=codigo_alumno or None,
-                correo_contacto=correo or None, telefono_contacto=telefono or None)
-            s.codigo = codigo_publico(s.id)
-            s.numero = _siguiente_numero(local.year)
-            s.save(update_fields=['codigo', 'numero'])
+    # Solicitante, solicitud, archivos e historial se guardan juntos o no se guardan.
+    with transaction.atomic():
+        bloquear(BLOQUEO_REGISTRO)
+        exigir_voucher_libre(voucher)
+        Solicitante.objects.get_or_create(codigo=dni, defaults={
+            'numero_documento': dni, 'codigo_alumno': codigo_alumno or None, 'nombres': nombres, 'apellido_paterno': paterno,
+            'apellido_materno': materno or None, 'correo': correo or None, 'telefono': telefono or None})
+        ahora = timezone.now()
+        local = timezone.localtime(ahora)
+        feriados = set(Feriado.objects.filter(fecha__gte=local.date()).values_list('fecha', flat=True))
+        inicio, fin = calcular_vigencia(local.replace(tzinfo=None), feriados)
+        # El contacto se guarda en la solicitud: quien registre otra con el mismo
+        # DNI no puede cambiar los datos de las anteriores.
+        s = SolicitudTramite.objects.create(
+            solicitante_id=dni, tipo_solicitante=DetalleConfiguracion.objects.get(id=tipo), fecha_peticion=ahora,
+            fecha_registro=ahora, estado=ESTADO_INICIAL, inicio_vigencia=_en_lima(inicio), fin_vigencia=_en_lima(fin),
+            voucher=voucher or None, fecha_transaccion=ahora if voucher else None, codigo_alumno_contacto=codigo_alumno or None,
+            correo_contacto=correo or None, telefono_contacto=telefono or None)
+        s.codigo = codigo_publico(s.id)
+        s.numero = _siguiente_numero(local.year)
+        s.save(update_fields=['codigo', 'numero'])
 
-            comision = ComisionBanco.objects.filter(fecha_fin__isnull=True).order_by('-id').first()
-            if comision:
-                ComisionBancoAplicacion.objects.create(solicitud=s, comision=comision, descripcion='COMISIÓN POR OPERACIÓN BANCARIA',
-                                                       monto=comision.monto, codigo_especifica=comision.codigo_especifica)
-            SolicitudTramiteDetalle.objects.create(solicitud=s, tramite_id=codigo_tramite, monto_tramite=monto, cantidad=1,
-                                                   descripcion=tramite['denominacion'], monto=monto.monto)
-            guardar_archivos(s.id, registros)
-            agregar_historial(s.id, ESTADO_INICIAL, f'Trámite ingresado mediante portal web. {len(registros)} documento(s) '
-                                                    f'adjunto(s). Monto: S/ {monto.monto:.2f}.')
-            notificaciones.encolar(s.id, ESTADO_INICIAL)
-    except Exception:
-        adjuntos.borrar(registros)
-        raise
+        comision = ComisionBanco.objects.filter(fecha_fin__isnull=True).order_by('-id').first()
+        if comision:
+            ComisionBancoAplicacion.objects.create(solicitud=s, comision=comision, descripcion='COMISIÓN POR OPERACIÓN BANCARIA',
+                                                   monto=comision.monto, codigo_especifica=comision.codigo_especifica)
+        SolicitudTramiteDetalle.objects.create(solicitud=s, tramite_id=codigo_tramite, monto_tramite=monto, cantidad=1,
+                                               descripcion=tramite['denominacion'], monto=monto.monto)
+        guardar_archivos(s.id, registros)
+        agregar_historial(s.id, ESTADO_INICIAL, f'Trámite ingresado mediante portal web. {len(registros)} documento(s) '
+                                                f'adjunto(s). Monto: S/ {monto.monto:.2f}.')
+        notificaciones.encolar(s.id, ESTADO_INICIAL)
     return vista_publica(obtener(id=s.id))
 
 
@@ -320,23 +320,19 @@ def registrar_pago(codigo, datos, request):
         raise ErrorApp(409, 'Este trámite es gratuito; no requiere pago.')
 
     registros = adjuntos.recibir(request, 2)
-    try:
-        # Mismo bloqueo que el registro: así dos personas no usan el mismo voucher a la vez.
-        with transaction.atomic():
-            bloquear(BLOQUEO_REGISTRO)
-            s, actual = bloquear_solicitud(solicitud['internalId'])
-            if actual['estado'] not in (ESTADOS.SOLICITADO, ESTADOS.EN_PROCESO, ESTADOS.OBSERVADO):
-                raise ErrorApp(409, f"El expediente está en estado {actual['estado']} y ya no admite registrar un pago.")
-            if actual['voucher']:
-                raise ErrorApp(409, 'Este expediente ya tiene un voucher registrado. Para corregirlo, acude a la oficina.')
-            exigir_voucher_libre(voucher)
-            s.voucher, s.fecha_transaccion = voucher, timezone.now()
-            s.save(update_fields=['voucher', 'fecha_transaccion'])
-            guardar_archivos(s.id, registros)
-            agregar_historial(s.id, actual['estado'], 'El solicitante registró su comprobante de pago. Pendiente de validación.')
-    except Exception:
-        adjuntos.borrar(registros)
-        raise
+    # Mismo bloqueo que el registro: así dos personas no usan el mismo voucher a la vez.
+    with transaction.atomic():
+        bloquear(BLOQUEO_REGISTRO)
+        s, actual = bloquear_solicitud(solicitud['internalId'])
+        if actual['estado'] not in (ESTADOS.SOLICITADO, ESTADOS.EN_PROCESO, ESTADOS.OBSERVADO):
+            raise ErrorApp(409, f"El expediente está en estado {actual['estado']} y ya no admite registrar un pago.")
+        if actual['voucher']:
+            raise ErrorApp(409, 'Este expediente ya tiene un voucher registrado. Para corregirlo, acude a la oficina.')
+        exigir_voucher_libre(voucher)
+        s.voucher, s.fecha_transaccion = voucher, timezone.now()
+        s.save(update_fields=['voucher', 'fecha_transaccion'])
+        guardar_archivos(s.id, registros)
+        agregar_historial(s.id, actual['estado'], 'El solicitante registró su comprobante de pago. Pendiente de validación.')
     return vista_publica(obtener(id=solicitud['internalId']))
 
 
@@ -355,30 +351,26 @@ def subsanar(codigo, datos, request):
         raise ErrorApp(404, MENSAJE_NO_ENCONTRADO)
 
     registros = adjuntos.recibir(request, 5)
-    try:
-        with transaction.atomic():
-            bloquear(BLOQUEO_REGISTRO)
-            s, actual = bloquear_solicitud(solicitud['internalId'])
-            if actual['estado'] != ESTADOS.OBSERVADO:
-                raise ErrorApp(409, f"El expediente está en estado {actual['estado']}; no tiene observaciones por subsanar.")
-            if voucher:
-                if actual['pagado']:
-                    raise ErrorApp(409, 'El pago ya fue validado; no se puede cambiar el voucher.')
-                if actual['monto'] == 0:
-                    raise ErrorApp(409, 'Este trámite es gratuito; no requiere voucher.')
-                exigir_voucher_libre(voucher, s.id)
-                s.voucher, s.fecha_transaccion = voucher, timezone.now()
-                s.save(update_fields=['voucher', 'fecha_transaccion'])
-            guardar_archivos(s.id, registros)
-            estado = estado_tras_subsanar(actual['pagado'], actual['tiene_archivos'] or bool(registros))
-            SolicitudTramite.objects.filter(id=s.id).update(estado=estado)
-            resumen = (f"Observación subsanada por el solicitante. {len(registros)} archivo(s) nuevo(s)"
-                       f"{'; voucher corregido' if voucher else ''}.")
-            agregar_historial(s.id, estado, f'{resumen} {comentario}' if comentario else resumen)
-            notificaciones.encolar(s.id, estado, 'Recibimos tu subsanación; la oficina la revisará.')
-    except Exception:
-        adjuntos.borrar(registros)
-        raise
+    with transaction.atomic():
+        bloquear(BLOQUEO_REGISTRO)
+        s, actual = bloquear_solicitud(solicitud['internalId'])
+        if actual['estado'] != ESTADOS.OBSERVADO:
+            raise ErrorApp(409, f"El expediente está en estado {actual['estado']}; no tiene observaciones por subsanar.")
+        if voucher:
+            if actual['pagado']:
+                raise ErrorApp(409, 'El pago ya fue validado; no se puede cambiar el voucher.')
+            if actual['monto'] == 0:
+                raise ErrorApp(409, 'Este trámite es gratuito; no requiere voucher.')
+            exigir_voucher_libre(voucher, s.id)
+            s.voucher, s.fecha_transaccion = voucher, timezone.now()
+            s.save(update_fields=['voucher', 'fecha_transaccion'])
+        guardar_archivos(s.id, registros)
+        estado = estado_tras_subsanar(actual['pagado'], actual['tiene_archivos'] or bool(registros))
+        SolicitudTramite.objects.filter(id=s.id).update(estado=estado)
+        resumen = (f"Observación subsanada por el solicitante. {len(registros)} archivo(s) nuevo(s)"
+                   f"{'; voucher corregido' if voucher else ''}.")
+        agregar_historial(s.id, estado, f'{resumen} {comentario}' if comentario else resumen)
+        notificaciones.encolar(s.id, estado, 'Recibimos tu subsanación; la oficina la revisará.')
     return vista_publica(obtener(id=solicitud['internalId']))
 
 

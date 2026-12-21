@@ -228,6 +228,9 @@ class Archivo(models.Model):
     mime = models.CharField(max_length=50, db_column='cmime')
     tamanio = models.IntegerField(db_column='ntamanio')
     fecha = models.DateTimeField(db_column='dfecha')
+    # El contenido se guarda en la base: así no depende del disco del servidor,
+    # que en los planes gratuitos se borra al reiniciar.
+    contenido = models.BinaryField(null=True, db_column='bcontenido')
 
     class Meta:
         db_table = 'tsolicitudarchivo'

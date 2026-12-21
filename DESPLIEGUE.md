@@ -1,149 +1,61 @@
-# Publicar el sistema gratis en Alwaysdata
+# Publicar el sistema gratis: Render + Neon
 
-Alwaysdata tiene un plan gratuito que no vence, con Python, PostgreSQL y 1 GB de disco. El sitio quedará en `https://CUENTA.alwaysdata.net`.
+- **Neon** guarda la base de datos PostgreSQL (plan gratuito permanente, 1 GB, sin tarjeta).
+- **Render** ejecuta la aplicación con el `Dockerfile` y le da una dirección HTTPS (plan gratuito, sin tarjeta).
+- Los archivos adjuntos se guardan dentro de PostgreSQL, así que no se pierden aunque Render reinicie el servidor.
 
-En esta guía, reemplaza **CUENTA** por el nombre de tu cuenta de Alwaysdata y **USUARIO** por tu usuario de GitHub.
-
-## Todo es gratuito
+Condiciones revisadas en diciembre de 2026.
 
 | Servicio | Plan | Costo |
 |---|---|---|
 | GitHub | Free, repositorio público | 0 |
-| Alwaysdata | Free (1 GB de disco, sin tarjeta) | 0 |
+| Neon | Free | 0 |
+| Render | Free | 0 |
 | Brevo (correos, opcional) | Gratuito, hasta 300 correos al día | 0 |
-| Cloudflare Tunnel (plan B, opcional) | Sin cuenta | 0 |
 
-Condiciones revisadas en diciembre de 2026. El plan gratuito de Alwaysdata no admite uso con fines de lucro.
+**A tener en cuenta:** el plan gratuito de Render apaga el sitio tras 15 minutos sin visitas y tarda alrededor de un minuto en despertar con la siguiente. Abre el sitio unos minutos antes de una demostración.
 
-## 1. Subir el código a GitHub
+## 1. Base de datos en Neon
 
-1. En GitHub crea un repositorio **vacío** (sin README ni .gitignore), por ejemplo `tupa-unsaac`. Usa uno **público**: es lo más simple para clonarlo en el servidor, y el plan gratuito de GitHub solo permite exigir revisión de pull requests en repositorios públicos. El código no contiene contraseñas.
-2. En la carpeta del proyecto (necesitas Git instalado):
+1. Entra a <https://neon.com> con tu cuenta de GitHub.
+2. Crea un proyecto (por ejemplo `tupa-unsaac`), con PostgreSQL 17 y la región más cercana (por ejemplo, São Paulo o Virginia).
+3. En **Connect**, copia la dirección de conexión. Empieza con `postgresql://` y termina con `?sslmode=require`. **Contiene la contraseña de la base: no la compartas.**
 
-```bash
-git status
-git remote add origin https://github.com/USUARIO/tupa-unsaac.git
-git push -u origin main
-```
+## 2. Aplicación en Render
 
-`git status` no debe mostrar `.env`. Ese archivo nunca se sube.
+1. Entra a <https://render.com> con tu cuenta de GitHub.
+2. **New → Blueprint**, elige el repositorio `tupa-unsaac` y continúa. Render lee el archivo `render.yaml`.
+3. Completa los valores que pide:
 
-## 2. Crear la cuenta y la base de datos
-
-1. Regístrate en <https://www.alwaysdata.com> y elige el plan **Free**. El nombre de cuenta define la dirección del sitio.
-2. En el panel (<https://admin.alwaysdata.com>), ve a **Databases → PostgreSQL**:
-   - En **Users**, crea un usuario (por ejemplo `CUENTA_tupa`) con una contraseña nueva.
-   - Crea una base llamada `CUENTA_tupa` y dale todos los permisos a ese usuario.
-
-## 3. Instalar el sistema
-
-1. Entra a la consola: `https://ssh-CUENTA.alwaysdata.net` desde el navegador, o `ssh CUENTA@ssh-CUENTA.alwaysdata.net`. Si no te deja entrar con contraseña, actívala en **Remote access → SSH**.
-2. Comprueba la versión de Python con `python --version`. Debe ser 3.12 o superior; si no, elige una versión más reciente en **Environment → Python** y vuelve a entrar a la consola.
-3. Ejecuta:
-
-```bash
-git clone https://github.com/USUARIO/tupa-unsaac.git tupa
-cd tupa
-python -m venv .venv
-. .venv/bin/activate
-pip install -r requirements.txt
-python -c "import secrets; print(secrets.token_hex(48))"
-```
-
-Copia la clave larga que imprime el último comando.
-
-4. Crea la configuración con `nano .env`, pega esto con tus datos y guarda (Ctrl+O, Enter, Ctrl+X):
-
-```
-ENTORNO=produccion
-SECRET_KEY=LA_CLAVE_LARGA
-ALLOWED_HOSTS=CUENTA.alwaysdata.net
-TRUST_PROXY=1
-DB_HOST=postgresql-CUENTA.alwaysdata.net
-DB_PORT=5432
-DB_NAME=CUENTA_tupa
-DB_USER=TU_USUARIO_DE_BASE
-DB_PASSWORD=TU_CONTRASEÑA_DE_BASE
-MAX_UPLOAD_MB=2
-APP_URL=https://CUENTA.alwaysdata.net
-SEED_ADMIN_PASSWORD=CLAVE_NUEVA_DE_ADMIN
-SEED_DEMO_PASSWORD=CLAVE_NUEVA_DE_DEMO
-```
-
-5. Prepara la base:
-
-```bash
-python manage.py preparar --cuentas --demo
-```
-
-Debe terminar con `Demostración lista: 320 expedientes ficticios`.
-
-6. **Obligatorio:** vuelve a `nano .env` y borra las dos líneas `SEED_...`.
-
-## 4. Crear el sitio
-
-En **Web → Sites → Add a site**:
-
-| Campo | Valor |
+| Variable | Valor |
 |---|---|
-| Address | `CUENTA.alwaysdata.net` |
-| Type | Python WSGI |
-| Application path | `/home/CUENTA/tupa/tupa/wsgi.py` |
-| Working directory | `/home/CUENTA/tupa` |
-| Virtualenv directory | `/home/CUENTA/tupa/.venv` |
-| Python version | La misma de `python --version` |
+| `DATABASE_URL` | La dirección copiada de Neon |
+| `SEED_ADMIN_PASSWORD` | Una contraseña nueva para ADMIN (8 caracteres o más) |
+| `SEED_DEMO_PASSWORD` | Otra contraseña nueva para las cuentas de demostración |
 
-Abre `https://CUENTA.alwaysdata.net/api/salud`. Debe responder `{"estado": "ok"}`.
+4. Pulsa **Apply**. El primer despliegue tarda unos minutos. En **Logs** debe aparecer `Demostración lista: 320 expedientes ficticios` y luego `Listening at`.
+5. Abre `https://tupa-unsaac.onrender.com/api/salud` (o la dirección que muestre Render). Debe responder `{"estado": "ok"}`.
 
-Si la primera visita tarda unos segundos, es normal: el sitio estaba detenido y está arrancando.
+En cada arranque, el servidor aplica las migraciones, carga el catálogo si falta, renueva las contraseñas de las cuentas de demostración y carga la demostración solo si la base no tiene expedientes. Para que una contraseña cambiada desde el panel no se renueve, borra `SEED_ADMIN_PASSWORD` y `SEED_DEMO_PASSWORD` en **Environment** y pon `SEED_ON_START` en `false`.
 
-## 5. Actualizar después de un cambio
+## Actualizar el sitio
 
-```bash
-cd ~/tupa
-git pull
-. .venv/bin/activate
-pip install -r requirements.txt
-python manage.py migrate
-```
-
-Luego reinicia el sitio desde **Web → Sites**.
+Cada `git push` a `main` publica la nueva versión automáticamente.
 
 ## Correos (opcional)
 
-1. Crea una cuenta gratuita en Brevo y verifica un remitente con el código que llega a ese correo.
-2. Genera una clave de API (no una clave SMTP).
-3. Agrega a `.env` y reinicia el sitio:
-
-```
-BREVO_API_KEY=tu-clave
-MAIL_FROM=TUPA UNSAAC <el-correo-verificado>
-```
-
-Sin estas líneas el sistema funciona igual; los avisos quedan registrados como `OMITIDA`. Si un aviso queda como `FALLIDA`, el motivo aparece en **Mantenimiento → Notificaciones**.
-
-## Plan B: publicar desde tu laptop
-
-Si Alwaysdata falla el día de la exposición:
-
-1. Con PostgreSQL encendido y la base preparada, añade `TRUST_PROXY=1` a tu `.env` local y ejecuta `python manage.py runserver`.
-2. En otra terminal: `cloudflared tunnel --url http://localhost:8000` (en Windows se instala con `winget install Cloudflare.cloudflared`).
-3. Comparte la dirección `https://...trycloudflare.com` que aparece. Funciona mientras la laptop y ese programa sigan abiertos, y cambia cada vez.
+Crea una cuenta gratuita en Brevo, verifica un remitente y genera una clave de API. En Render, **Environment**, agrega `BREVO_API_KEY`, `MAIL_FROM` (por ejemplo `TUPA UNSAAC <el-correo-verificado>`) y `APP_URL` (la dirección del sitio).
 
 ## Si algo falla
 
-Los errores del sitio están en `/home/CUENTA/admin/logs/uwsgi/` (el archivo lleva el número del sitio).
-
-| Mensaje | Solución |
+| En los registros | Solución |
 |---|---|
-| `Connection to upstream refused` | La versión de Python del sitio no coincide con la de `.venv`, o la ruta de la aplicación es incorrecta |
-| `No module named 'django'` | Falta el paso `pip install` o el campo *Virtualenv directory* |
-| `password authentication failed` | Revisa `DB_USER`, `DB_PASSWORD` y los permisos de la base |
-| `could not translate host name` | `DB_HOST` debe ser `postgresql-CUENTA.alwaysdata.net` |
-| `SECRET_KEY debe ser propia` | Genera la clave del paso 3 |
-| `Bad Request (400)` | `ALLOWED_HOSTS` no coincide con la dirección del sitio |
-| `Se registraron demasiados trámites desde esta red` | Espera 15 minutos o añade `LIMITE_REGISTROS=120` al `.env` y reinicia el sitio |
+| `No se pudo conectar a PostgreSQL` | Revisa `DATABASE_URL`: debe ser la de Neon completa |
+| `Define SEED_ADMIN_PASSWORD` | Falta la contraseña o tiene menos de 8 caracteres |
+| El sitio tarda en abrir | Estaba dormido; espera un minuto |
 
-El espacio usado se ve en el panel. Con `MAX_UPLOAD_MB=2`, el disco alcanza de sobra para una prueba en clase.
+## Otras opciones
 
-Para publicarlo en Railway en lugar de Alwaysdata, sigue [DESPLIEGUE_RAILWAY.md](DESPLIEGUE_RAILWAY.md).
+- [DESPLIEGUE_ALWAYSDATA.md](DESPLIEGUE_ALWAYSDATA.md): Alwaysdata (gratuito, pero exige validar una tarjeta al registrarse).
+- [DESPLIEGUE_RAILWAY.md](DESPLIEGUE_RAILWAY.md): Railway (gratuito solo durante la prueba).
+- **Plan B sin cuenta:** en tu laptop, con la base preparada, `python manage.py runserver` y en otra terminal `cloudflared tunnel --url http://localhost:8000`.

@@ -1,6 +1,6 @@
 # Publicar el sistema en Railway
 
-> **Alternativa con costo.** Railway solo es gratuito durante su prueba de 30 días; su plan gratuito permanente admite un único volumen y este sistema necesita dos. Para publicarlo sin pagar, usa [DESPLIEGUE.md](DESPLIEGUE.md) (Alwaysdata).
+> **Alternativa.** Railway tiene una prueba de 30 días y un plan gratuito con poco crédito mensual. Para publicarlo sin pagar, usa [DESPLIEGUE.md](DESPLIEGUE.md) (Render + Neon).
 
 Railway ejecuta la aplicación con el `Dockerfile` del proyecto y le da una dirección HTTPS. Se necesitan dos servicios en el mismo proyecto: **PostgreSQL** y **la aplicación**.
 
@@ -36,11 +36,7 @@ DEMO_ON_START=true
 
 Para generar `SECRET_KEY`: `python -c "import secrets; print(secrets.token_hex(48))"`.
 
-## 5. Volumen para los adjuntos
-
-Añade un volumen al servicio de la aplicación con la ruta de montaje `/app/uploads`, antes del primer arranque correcto.
-
-## 6. Desplegar
+## 5. Desplegar
 
 1. Aplica los cambios. En los registros debe aparecer `Demostración lista: 320 expedientes ficticios`.
 2. En **Settings** → **Networking**, genera un dominio.
