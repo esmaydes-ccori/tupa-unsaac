@@ -4,7 +4,7 @@ from collections import Counter
 from decimal import Decimal
 
 from django.db import transaction
-from django.db.models import Max, OuterRef, Prefetch, Q, Subquery, Sum, Value
+from django.db.models import Count, Max, OuterRef, Prefetch, Q, Subquery, Sum, Value
 from django.db.models.functions import Coalesce, Concat
 from django.utils import timezone
 
@@ -18,7 +18,7 @@ from ..utils.errores import ErrorApp
 from ..utils.fechas import texto as fecha_texto
 from ..utils.validacion import es_correo, texto
 from ..utils.vigencia import calcular_vigencia
-from . import catalogo, notificaciones
+from . import catalogo, notificaciones, panel
 
 TIPOS_SOLICITANTE_VALIDOS = (1, 2, 3)
 BLOQUEO_REGISTRO = 'tupa_registro'
@@ -494,5 +494,13 @@ def estadisticas():
         'anulado': conteo[ESTADOS.ANULADO],
         'observado': conteo[ESTADOS.OBSERVADO],
         'porOficina': por_oficina,
+        'topTramites': _top_tramites(),
+        **panel.resumen(),
     }
+
+
+def _top_tramites(limite=5):
+    filas = (SolicitudTramiteDetalle.objects.values('descripcion').annotate(total=Count('solicitud', distinct=True))
+             .order_by('-total', 'descripcion')[:limite])
+    return [{'nombre': f['descripcion'] or 'Sin nombre', 'total': f['total']} for f in filas]
 

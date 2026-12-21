@@ -252,3 +252,15 @@ class Navegador(LiveServerTestCase):
         p.click('#happy-boton')
         expect(p.locator('#happy-panel')).to_be_visible()
         contexto.close()
+
+    def test_panel_general_animado(self):
+        p = self.pagina
+        self.registrar('70998877')
+        self.entrar('ADMIN')
+        expect(p.locator('#nova-k1')).to_have_text('1')
+        expect(p.locator('#nova-medidor .tic')).to_have_count(56)
+        expect(p.locator('#nova-barras rect.barra')).not_to_have_count(0)
+        expect(p.locator('#nova-calor .celda').first).to_be_visible()
+        expect(p.locator('#nova-top')).to_contain_text('Carné Universitario')
+        p.click('#nova-refrescar')
+        expect(p.locator('#nova-k1')).to_have_text('1')

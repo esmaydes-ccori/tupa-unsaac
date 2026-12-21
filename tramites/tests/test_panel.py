@@ -157,3 +157,18 @@ class Estadisticas(Base):
         self.assertEqual((res['total'], res['solicitado'], res['enProceso']), (2, 1, 1))
         self.assertEqual(sum(o['total'] for o in res['porOficina']), 2)
         self.assertEqual(SolicitudTramite.objects.count(), 2)
+
+    def test_series_del_panel(self):
+        r = self.registrado(voucher='S1234')
+        self.estado(r['id'], 'EN PROCESO', 'UTD_DEMO')
+        res = self.client.get('/api/dashboard/stats', **self.auth()).json()
+        self.assertEqual(len(res['semanas']), 12)
+        self.assertEqual(res['semanas'][-1]['ingresados'], 1)  # se registró hoy
+        self.assertEqual(sum(d['total'] for d in res['actividad']), 1)
+        self.assertEqual(res['actividad'][-1]['total'], 1)
+        self.assertEqual(len(res['tendencias']['ingresados']), 14)
+        self.assertEqual(res['tendencias']['ingresados'][-1], 1)
+        self.assertEqual(res['topTramites'][0]['total'], 1)
+        self.assertEqual(res['tasaResolucion'], 0)
+        self.assertIsNone(res['diasPromedioCierre'])
+        self.assertEqual(res['recaudado']['total'], 0)  # el pago aún no está validado

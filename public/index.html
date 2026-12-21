@@ -13,6 +13,7 @@
   
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/panel.css">
 
   <style>
     /* -------------------------------------------------------------
@@ -1924,63 +1925,80 @@
       
       <!-- TAB 4: ADMIN GENERAL DASHBOARD -->
       <div class="tab-view" id="admin-dashboard">
-        <div class="glass-panel">
-          <h2 class="section-title"><i class="fa-solid fa-chart-pie"></i> Control General de Procedimientos UNSAAC</h2>
-          <p class="section-subtitle">Panel estadístico y flujo global de trámites administrados por oficinas. Permite evaluar rendimientos académicos y cuellos de botella.</p>
+        <div class="nova" id="nova">
+          <header class="nova-top">
+            <div>
+              <small>TUPA-WEB · Panel de oficinas</small>
+              <h2>Vista general</h2>
+            </div>
+            <div class="nova-acciones">
+              <span class="nova-rango"><i class="fa-regular fa-calendar"></i> Últimas 12 semanas</span>
+              <button type="button" class="nova-icono" id="nova-refrescar" aria-label="Actualizar el panel" title="Actualizar"><i class="fa-solid fa-rotate"></i></button>
+              <span class="nova-avatar" id="nova-avatar" aria-hidden="true">—</span>
+            </div>
+          </header>
 
-          <div class="stat-cards-grid">
-            <div class="stat-card">
-              <div class="stat-icon-wrapper purple"><i class="fa-solid fa-folder-open"></i></div>
-              <div class="stat-info">
-                <h3 id="stat-total-requests">—</h3>
-                <p>Expedientes Totales</p>
-              </div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-icon-wrapper amber"><i class="fa-solid fa-hourglass-half"></i></div>
-              <div class="stat-info">
-                <h3 id="stat-pending-requests">—</h3>
-                <p>En Evaluación</p>
-              </div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-icon-wrapper cyan"><i class="fa-solid fa-credit-card"></i></div>
-              <div class="stat-info">
-                <h3 id="stat-paid-requests">—</h3>
-                <p>Pagados, por Cerrar</p>
-              </div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-icon-wrapper green"><i class="fa-solid fa-circle-check"></i></div>
-              <div class="stat-info">
-                <h3 id="stat-closed-requests">—</h3>
-                <p>Trámites Resueltos</p>
-              </div>
-            </div>
-          </div>
+          <div class="nova-grid">
+            <section class="carta c8">
+              <div class="carta-cab"><span class="punto"></span>Ingresos validados · últimos 30 días <span class="derecha variacion neutra" id="nova-recaudo-var">—</span></div>
+              <div class="cifra-grande"><strong>S/ <span id="nova-recaudo">0</span></strong><span id="nova-recaudo-total"></span></div>
+              <div class="nova-area" id="nova-area" aria-label="Ingresos validados por semana"></div>
+            </section>
+            <section class="carta c4">
+              <div class="carta-cab"><span class="punto" style="background:var(--n-oro); box-shadow:0 0 10px var(--n-oro)"></span>Tasa de resolución</div>
+              <div class="medidor" id="nova-medidor"></div>
+              <p class="medidor-pie" id="nova-medidor-pie"></p>
+            </section>
 
-          <!-- Dynamic Mock Analytics -->
-          <div class="admin-analytics-grid">
-            
-            <div class="chart-panel">
-              <h4>Trámites por Dependencia (las 6 con más expedientes)</h4>
-              <div class="chart-container-mock" id="office-bar-chart">
-                <!-- Poblado dinámicamente desde /api/dashboard/stats -->
-              </div>
-            </div>
+            <section class="carta c3">
+              <div class="carta-cab"><span class="punto"></span>Expedientes</div>
+              <div class="cifra-media" id="nova-k1">0</div>
+              <span class="variacion neutra" id="nova-k1-var">—</span>
+              <div class="nova-mini" id="nova-k1-g" aria-label="Ingresos por día"></div>
+            </section>
+            <section class="carta c3">
+              <div class="carta-cab"><span class="punto"></span>Por atender</div>
+              <div class="cifra-media" id="nova-k2">0</div>
+              <span class="variacion neutra" id="nova-k2-det">—</span>
+              <div class="nova-mini" id="nova-k2-g" aria-label="Ingresos por día"></div>
+            </section>
+            <section class="carta c3">
+              <div class="carta-cab"><span class="punto"></span>Pagados, por cerrar</div>
+              <div class="cifra-media" id="nova-k3">0</div>
+              <span class="variacion neutra" id="nova-k3-det">—</span>
+              <div class="nova-mini" id="nova-k3-g"></div>
+            </section>
+            <section class="carta c3">
+              <div class="carta-cab"><span class="punto"></span>Tiempo promedio de cierre</div>
+              <div class="cifra-media"><span id="nova-k4">0</span><small>días</small></div>
+              <span class="variacion neutra">cierres por día</span>
+              <div class="nova-mini" id="nova-k4-g" aria-label="Cierres por día"></div>
+            </section>
 
-            <div class="chart-panel">
-              <h4>Distribución de Estado de Solicitudes Digitales</h4>
-              <div class="donut-chart-mock">
-                <div class="donut-graphic" id="status-donut-graphic">
-                  <div class="donut-inner"></div>
-                </div>
-                <div class="donut-legend" id="status-donut-legend">
-                  <!-- Poblado dinámicamente desde /api/dashboard/stats -->
-                </div>
-              </div>
-            </div>
+            <section class="carta c8">
+              <div class="carta-cab"><span class="punto"></span>Expedientes ingresados por semana</div>
+              <div class="cifra-media"><span id="nova-semanas-total">0</span><small>en el periodo</small></div>
+              <div class="nova-barras" id="nova-barras"></div>
+            </section>
+            <section class="carta c4">
+              <div class="carta-cab"><span class="punto"></span>Actividad diaria · 12 semanas</div>
+              <div class="calor" id="nova-calor"></div>
+              <div class="calor-leyenda">Menos <span class="celda"></span><span class="celda n1"></span><span class="celda n2"></span><span class="celda n3"></span><span class="celda n4"></span> Más</div>
+            </section>
 
+            <section class="carta c4 compartir">
+              <div class="carta-cab"><span class="punto"></span>Oficinas con más expedientes</div>
+              <div class="progresos" id="nova-oficinas"></div>
+            </section>
+            <section class="carta c4 compartir">
+              <div class="carta-cab"><span class="punto" style="background:var(--n-oro); box-shadow:0 0 10px var(--n-oro)"></span>Trámites más solicitados</div>
+              <div class="progresos" id="nova-top"></div>
+            </section>
+            <section class="carta c4 compartir">
+              <div class="carta-cab"><span class="punto"></span>Estado de los expedientes</div>
+              <div class="segmentos" id="nova-segmentos"></div>
+              <div class="leyenda-estados" id="nova-leyenda"></div>
+            </section>
           </div>
         </div>
       </div>
@@ -2286,6 +2304,7 @@
 
   <!-- Funciones puras reutilizadas y cubiertas por pruebas unitarias (ver tests/frontend) -->
   <script src="js/utils.js"></script>
+  <script src="js/panel.js"></script>
 
   <!-- ==========================================
        JAVASCRIPT LOGIC & DATABASE SIMULATOR
@@ -2637,6 +2656,8 @@
       const targetTab = document.getElementById(tabId);
       if (targetTab) {
         targetTab.classList.add("active");
+        window.TupaPanel?.revelar(targetTab);
+        if (tabId === 'admin-dashboard') window.TupaPanel?.reanimar();
       }
       document.querySelector('.content-viewport')?.scrollTo({ top: 0 });
       window.scrollTo({ top: 0 });
@@ -3325,73 +3346,24 @@
     // STATS & REPORTS
     // -------------------------------------------------------------
     async function updateDashboardStats() {
+      const boton = document.getElementById('nova-refrescar');
+      boton?.classList.add('girando');
       try {
         const res = await adminFetch('/api/dashboard/stats');
         const stats = await res.json();
         if (!res.ok) throw new Error(stats.error || 'No se pudieron cargar las estadísticas.');
-
-        document.getElementById("stat-total-requests").innerText = stats.total;
-        document.getElementById("stat-pending-requests").innerText = stats.enProceso;
-        document.getElementById("stat-paid-requests").innerText = stats.pagado;
-        document.getElementById("stat-closed-requests").innerText = stats.cerrado;
-
-        renderOfficeBarChart(stats.porOficina);
-        renderStatusDonut(stats);
+        TupaPanel.render(stats, adminUser);
       } catch (err) {
         console.error(err.message);
+      } finally {
+        boton?.classList.remove('girando');
       }
     }
 
-    function renderOfficeBarChart(porOficina) {
-      const container = document.getElementById('office-bar-chart');
-      if (!container) return;
-      if (!porOficina || !porOficina.length) {
-        container.innerHTML = '<p style="color:var(--text-muted); text-align:center; width:100%;">Aún no hay datos suficientes.</p>';
-        return;
-      }
-      const max = Math.max(...porOficina.map(o => o.total), 1);
-      container.innerHTML = porOficina.slice(0, 6).map(o => {
-        const heightPx = Math.max(8, Math.round((o.total / max) * 160));
-        return `
-          <div class="chart-bar-wrapper">
-            <div class="chart-bar" style="height: ${heightPx}px;" data-val="${o.total}"></div>
-            <div class="chart-label">${escapeHtml(o.office)}</div>
-          </div>
-        `;
-      }).join('');
-    }
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('nova-refrescar')?.addEventListener('click', updateDashboardStats);
+    });
 
-    function renderStatusDonut(stats) {
-      const legend = document.getElementById('status-donut-legend');
-      const donut = document.getElementById('status-donut-graphic');
-      if (!legend || !donut) return;
-
-      const segments = [
-        { label: 'Solicitado', value: stats.solicitado, color: 'var(--color-primary)' },
-        { label: 'En Proceso', value: stats.enProceso, color: 'var(--color-warning)' },
-        { label: 'Observado', value: stats.observado, color: '#b45309' },
-        { label: 'Pagado', value: stats.pagado, color: 'var(--color-secondary)' },
-        { label: 'Cerrado', value: stats.cerrado, color: 'var(--color-success)' },
-        { label: 'Anulado', value: stats.anulado, color: '#94a3b8' }
-      ];
-      const total = stats.total || 1;
-
-      legend.innerHTML = segments.map(s => `
-        <div class="legend-item">
-          <div class="legend-color" style="background:${s.color}"></div>
-          <span>${s.label} (${Math.round((s.value / total) * 100)}%)</span>
-        </div>
-      `).join('');
-
-      let acc = 0;
-      const stops = segments.map(s => {
-        const start = (acc / total) * 360;
-        acc += s.value;
-        const end = (acc / total) * 360;
-        return `${s.color} ${start}deg ${end}deg`;
-      }).join(', ');
-      donut.style.background = `conic-gradient(${stops})`;
-    }
   </script>
   <!-- Asistente Happy -->
   <button type="button" class="happy-boton" id="happy-boton" aria-controls="happy-panel" aria-expanded="false" aria-label="Abrir el asistente Happy">
