@@ -31,6 +31,7 @@ Proyecto académico de la asignatura **Desarrollo de Software I** (Programa Acad
 - [Autenticación y roles](#autenticación-y-roles)
 - [Credenciales de demostración](#credenciales-de-demostración)
 - [Pruebas](#pruebas)
+- [Trabajo en equipo con GitHub](#trabajo-en-equipo-con-github)
 - [Despliegue en la nube](#despliegue-en-la-nube)
 - [Seguridad y privacidad](#seguridad-y-privacidad)
 
@@ -232,7 +233,8 @@ Se leen de `.env` (ver `.env.example`).
 | `UPLOAD_DIR` | Carpeta de adjuntos antiguos guardados en disco | `uploads` |
 | `MAX_UPLOAD_MB` | Tamaño máximo por archivo adjunto (MB) | `15` |
 | `LIMITE_REGISTROS` | Trámites que se pueden registrar desde una misma red cada 15 minutos | `60` |
-| `JWT_HORAS` | Duración de la sesión del panel | `8` |
+| `SESION_INACTIVIDAD_MIN` | Minutos sin uso tras los que se cierra la sesión del panel | `30` |
+| `JWT_HORAS` | Duración máxima de la sesión del panel, aunque se use sin pausa | `8` |
 
 ## Modelo de datos
 
@@ -333,6 +335,20 @@ python manage.py test tramites
 ```
 
 Django crea una base de pruebas aparte (el usuario de PostgreSQL necesita permiso para crear bases) y la borra al terminar; los adjuntos de prueba van a una carpeta temporal. Las pruebas de navegador (`test_navegador.py`) usan Google Chrome o Chromium; si no están instalados, se omiten. Para indicar otro navegador, define `CHROME_PATH`.
+
+Hay 104 pruebas y cubren el 90 % del código (el plan exige 60 %, RNF-07). Para medirlo:
+
+```bash
+pip install coverage
+python -m coverage run --source=tramites,tupa --omit='*/tests/*,*/migrations/*' manage.py test tramites
+python -m coverage report
+```
+
+En GitHub, el flujo **Pruebas** (`.github/workflows/pruebas.yml`) las ejecuta en cada pull request.
+
+## Trabajo en equipo con GitHub
+
+Ramas, pull requests, revisión y reparto de módulos: ver [`GUIA_GITHUB.md`](GUIA_GITHUB.md).
 
 ## Despliegue en la nube
 

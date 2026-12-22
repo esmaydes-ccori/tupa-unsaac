@@ -99,6 +99,9 @@ SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = 'no-referrer'
 X_FRAME_OPTIONS = 'DENY'
 
+# La sesión del panel se cierra tras SESION_INACTIVIDAD_MIN minutos sin uso
+# (RNF-03) y, aunque se use sin pausa, dura como máximo JWT_HORAS horas.
+SESION_INACTIVIDAD_MIN = entero('SESION_INACTIVIDAD_MIN', 30)
 JWT_HORAS = entero('JWT_HORAS', 8)
 
 UPLOAD_DIR = Path(os.environ.get('UPLOAD_DIR') or 'uploads')

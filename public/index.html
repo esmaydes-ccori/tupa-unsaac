@@ -2355,6 +2355,12 @@
     async function adminFetch(url, options = {}) {
       const headers = { ...(options.headers || {}), ...getAdminHeaders() };
       const res = await fetch(url, { ...options, headers });
+      // Cada respuesta trae un token renovado: la sesión vence solo tras 30 min sin uso.
+      const renovado = res.headers.get('X-Token-Renovado');
+      if (renovado && adminToken) {
+        adminToken = renovado;
+        sessionStorage.setItem('unsaac_admin_token', adminToken);
+      }
       if (res.status === 401) {
         handleAdminLogout();
         openAdminLoginModal();

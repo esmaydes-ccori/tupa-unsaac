@@ -1,0 +1,42 @@
+# Ejecuta todas las pruebas (unitarias, de integración y en Chrome) en cada
+# pull request y en cada cambio que llega a main. Si alguna falla, GitHub
+# marca el pull request en rojo y no conviene unirlo.
+name: Pruebas
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: tupa_unsaac
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: 5432
+      DB_NAME: tupa_unsaac
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt -r requirements-dev.txt coverage
+      - name: Ejecutar las pruebas con cobertura
+        run: |
+          python -m coverage run --source=tramites,tupa --omit='*/tests/*,*/migrations/*' manage.py test tramites -v 2
+          python -m coverage report --fail-under=60
