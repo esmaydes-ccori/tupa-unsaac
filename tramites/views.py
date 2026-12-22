@@ -8,7 +8,7 @@ from django.utils import timezone
 from .api import api, cuenta_vigente, cuerpo_json, emitir_token, error, exigir, limite, respuesta, usuario_de
 from .dominio.permisos import permisos_de
 from .models import Login
-from .servicios import auditoria, catalogo, mantenimiento, notificaciones, reportes, solicitudes
+from .servicios import auditoria, catalogo, cuentas, mantenimiento, notificaciones, reportes, solicitudes
 from .utils.archivos import carpeta
 from .utils.errores import ErrorApp
 
@@ -291,3 +291,56 @@ def m_notificacion_reenviar(request, id_aviso):
     exigir(request, 'MANTENIMIENTO')
     return respuesta(notificaciones.reenviar(id_aviso))
 
+
+# ------------------------------------------------------------- cuenta del solicitante
+
+
+@api(['GET'])
+def configuracion_cuentas(request):
+    return respuesta({'requiereCuenta': settings.SOLICITUD_REQUIERE_CUENTA, 'dominio': settings.DOMINIO_CORREO_SOLICITANTE})
+
+
+@limite('cuenta-registro', 10, 'Se crearon demasiadas cuentas desde esta red. Espera 15 minutos.')
+@api(['POST'])
+def cuenta_registro(request):
+    return respuesta(cuentas.registrar(cuerpo_json(request)), 201)
+
+
+@limite('cuenta-login', 10, 'Demasiados intentos fallidos. Espera 15 minutos.', solo_fallidos=True)
+@api(['POST'])
+def cuenta_login(request):
+    return respuesta(cuentas.iniciar_sesion(cuerpo_json(request)))
+
+
+@api(['GET', 'PUT'])
+def cuenta_yo(request):
+    cuenta = cuentas.cuenta_de(request)
+    if request.method == 'PUT':
+        return respuesta(cuentas.actualizar_perfil(cuenta, cuerpo_json(request)))
+    return respuesta(cuentas.perfil(cuenta))
+
+
+@limite('cuenta-clave', 10, 'Demasiados intentos. Espera 15 minutos.', solo_fallidos=True)
+@api(['POST'])
+def cuenta_clave(request):
+    cuenta = cuentas.cuenta_de(request)
+    resultado = cuentas.cambiar_clave(cuenta, cuerpo_json(request))
+    request.renovar_token = None  # ya viene un token nuevo en el cuerpo
+    return respuesta(resultado)
+
+
+@limite('cuenta-recuperar', 5, 'Pediste demasiados enlaces. Espera 15 minutos.')
+@api(['POST'])
+def cuenta_recuperar(request):
+    return respuesta(cuentas.solicitar_recuperacion(cuerpo_json(request), request.build_absolute_uri('/')))
+
+
+@limite('cuenta-restablecer', 10, 'Demasiados intentos. Espera 15 minutos.', solo_fallidos=True)
+@api(['POST'])
+def cuenta_restablecer(request):
+    return respuesta(cuentas.restablecer(cuerpo_json(request)))
+
+
+@api(['GET'])
+def cuenta_tramites(request):
+    return respuesta(cuentas.mis_tramites(cuentas.cuenta_de(request)))

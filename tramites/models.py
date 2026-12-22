@@ -152,6 +152,28 @@ class Solicitante(models.Model):
         db_table = 'tsolicitante'
 
 
+class CuentaSolicitante(models.Model):
+    """Cuenta del estudiante o del administrado, con correo institucional.
+    El DNI no es único: la cuenta solo ve los trámites que registró ella misma."""
+    id = models.AutoField(primary_key=True, db_column='nidtcuentasolicitante')
+    correo = models.CharField(max_length=100, unique=True, db_column='ccorreo')
+    contrasenia = models.CharField(max_length=100, db_column='ccontrasenia')
+    dni = models.CharField(max_length=8, db_column='cdni')
+    nombres = models.CharField(max_length=30, db_column='cnombres')
+    apellido_paterno = models.CharField(max_length=30, db_column='capellidopaterno')
+    apellido_materno = models.CharField(max_length=30, null=True, db_column='capellidomaterno')
+    codigo_alumno = models.CharField(max_length=15, null=True, db_column='ccodigoalumno')
+    telefono = models.CharField(max_length=20, null=True, db_column='ctelefono')
+    activo = models.BooleanField(default=True, db_column='bactivo')
+    fecha_registro = models.DateTimeField(db_column='dfecharegistro')
+    ultimo_acceso = models.DateTimeField(null=True, db_column='dultimoacceso')
+    token_recuperacion = models.CharField(max_length=64, null=True, db_column='ctokenrecuperacion')
+    token_vence = models.DateTimeField(null=True, db_column='dtokenvence')
+
+    class Meta:
+        db_table = 'tcuentasolicitante'
+
+
 class SolicitudTramite(models.Model):
     """Expediente. `codigo` es el código público que se entrega al solicitante."""
     id = models.BigAutoField(primary_key=True, db_column='nidtsolicitudtramite')
@@ -174,6 +196,8 @@ class SolicitudTramite(models.Model):
     codigo_alumno_contacto = models.CharField(max_length=15, null=True, db_column='ccodigoalumnocontacto')
     correo_contacto = models.CharField(max_length=100, null=True, db_column='ccorreocontacto')
     telefono_contacto = models.CharField(max_length=20, null=True, db_column='ctelefonocontacto')
+    cuenta = models.ForeignKey(CuentaSolicitante, models.SET_NULL, null=True, related_name='solicitudes',
+                               db_column='nidtcuentasolicitante')
 
     class Meta:
         db_table = 'tsolicitudtramite'
@@ -239,7 +263,8 @@ class Archivo(models.Model):
 class Notificacion(models.Model):
     """Cola de correos: se encola en la misma transacción del cambio."""
     id = models.AutoField(primary_key=True, db_column='nidtnotificacion')
-    solicitud = models.ForeignKey(SolicitudTramite, models.CASCADE, db_column='nidtsolicitudtramite')
+    # Sin expediente cuando el correo es de la cuenta (por ejemplo, recuperar la contraseña).
+    solicitud = models.ForeignKey(SolicitudTramite, models.CASCADE, null=True, db_column='nidtsolicitudtramite')
     destinatario = models.CharField(max_length=100, db_column='cdestinatario')
     estado_tramite = models.CharField(max_length=30, db_column='cestadotramite')
     asunto = models.CharField(max_length=200, db_column='casunto')

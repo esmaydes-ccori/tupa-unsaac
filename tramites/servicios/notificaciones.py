@@ -189,5 +189,5 @@ def listar(pagina, por_pagina):
     total = Notificacion.objects.count()
     inicio = (pagina - 1) * por_pagina
     filas = Notificacion.objects.select_related('solicitud').order_by('-id')[inicio:inicio + por_pagina]
-    return [{'id': n.id, 'expediente': n.solicitud.codigo, 'correo': n.destinatario, 'estadoTramite': n.estado_tramite,
+    return [{'id': n.id, 'expediente': n.solicitud.codigo if n.solicitud else '—', 'correo': n.destinatario, 'estadoTramite': n.estado_tramite,
              'estado': n.estado, 'intentos': n.intentos, 'error': n.error, 'fecha': fecha_texto(n.fecha)} for n in filas], total

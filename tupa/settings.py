@@ -117,6 +117,13 @@ FILE_UPLOAD_MAX_MEMORY_SIZE = 0
 DATA_UPLOAD_MAX_NUMBER_FILES = 5
 LIMITE_REGISTROS = entero('LIMITE_REGISTROS', 60)
 
+# Cuentas del solicitante (entregable 1, RF-01 a RF-05). Con la cuenta obligatoria,
+# iniciar un trámite exige iniciar sesión; el catálogo y el seguimiento siguen libres.
+# En las pruebas antiguas el registro es sin cuenta; las pruebas de cuentas lo activan.
+SOLICITUD_REQUIERE_CUENTA = os.environ.get('SOLICITUD_REQUIERE_CUENTA', '0' if PRUEBAS else '1') == '1'
+DOMINIO_CORREO_SOLICITANTE = os.environ.get('DOMINIO_CORREO_SOLICITANTE', 'unsaac.edu.pe').strip().lower()
+RECUPERACION_MINUTOS = entero('RECUPERACION_MINUTOS', 30)
+
 # En las pruebas no se envía correo real, aunque .env tenga uno configurado.
 CORREO = {
     'brevo_api_key': '' if PRUEBAS else os.environ.get('BREVO_API_KEY', ''),
@@ -125,7 +132,8 @@ CORREO = {
     'usuario': os.environ.get('SMTP_USER', ''),
     'clave': os.environ.get('SMTP_PASSWORD', ''),
     'remitente': os.environ.get('MAIL_FROM') or os.environ.get('SMTP_FROM') or os.environ.get('SMTP_USER') or 'no-responder@localhost',
-    'url_publica': os.environ.get('APP_URL', ''),
+    # Render define RENDER_EXTERNAL_URL por su cuenta; APP_URL tiene prioridad.
+    'url_publica': os.environ.get('APP_URL') or os.environ.get('RENDER_EXTERNAL_URL', ''),
 }
 
 CACHES = {'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache'}}

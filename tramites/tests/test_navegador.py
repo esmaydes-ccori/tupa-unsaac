@@ -13,7 +13,7 @@ from types import SimpleNamespace
 from django.apps import apps
 from django.core.management import call_command
 from django.db import connection
-from django.test import LiveServerTestCase
+from django.test import LiveServerTestCase, override_settings
 
 from tramites.models import Perfil
 
@@ -235,6 +235,42 @@ class Navegador(LiveServerTestCase):
         expect(p.locator('.happy-msg.yo').last).to_have_text('<img src=x onerror=alert(1)>')
         p.wait_for_timeout(300)
         self.assertEqual(len(self.mensajes), avisos)  # el texto se muestra, no se ejecuta
+
+    @override_settings(SOLICITUD_REQUIERE_CUENTA=True)
+    def test_crear_cuenta_iniciar_tramite_y_ver_mis_tramites(self):
+        p = self.pagina
+        p.reload()
+        p.wait_for_selector('#home-categories .categoria-inicio')
+        p.click('[data-tab="student-submit"]')
+        expect(p.locator('#submit-requiere-cuenta')).to_be_visible()
+        expect(p.locator('#submit-tramite-form')).to_be_hidden()
+        p.click('#submit-requiere-cuenta >> text=Crear cuenta')
+        for campo, valor in {'correo': 'luz.ccahuana@unsaac.edu.pe', 'dni': '74382910', 'nombres': 'Luz Marina',
+                             'paterno': 'Ccahuana', 'clave': 'clave2026', 'clave2': 'clave2026'}.items():
+            p.fill(f'#cuenta-reg-{campo}', valor)
+        p.click('#cuenta-form-registro button[type="submit"]')
+        expect(p.locator('#cuenta-saludo-nombre')).to_have_text('Hola, Luz')
+        p.click('#cuenta-panel >> text=Iniciar trámite')
+        expect(p.locator('#student-dni')).to_have_value('74382910')
+        expect(p.locator('#student-dni')).not_to_be_editable()
+        expect(p.locator('#student-email')).to_have_value('luz.ccahuana@unsaac.edu.pe')
+        p.fill('#student-phone', '987654321')  # la cuenta no tenía celular
+        p.select_option('#submit-tramite-select', 'SE510018CA')
+        for casilla in p.query_selector_all('#form-requisite-checklist input[type="checkbox"]'):
+            casilla.check()
+        p.set_input_files('#form-file-input', files=[{'name': 'requisitos.pdf', 'mimeType': 'application/pdf',
+                                                     'buffer': ARCHIVO.read_bytes()}])
+        p.click('#submit-tramite-form button[type="submit"]')
+        p.wait_for_selector('#tracking-result-box[style*="display: block"]')
+        codigo = next(m for m in self.mensajes if 'Código de Trámite' in m).split('Código de Trámite:')[1].split()[0]
+        p.click('[data-tab="student-account"]')
+        expect(p.locator('.cuenta-tramite .procedure-code')).to_have_text(codigo)
+        # Cerrar sesión y volver a entrar.
+        p.click('#cuenta-panel >> text=Cerrar sesión')
+        p.fill('#cuenta-login-correo', 'luz.ccahuana@unsaac.edu.pe')
+        p.fill('#cuenta-login-clave', 'clave2026')
+        p.click('#cuenta-form-ingresar button[type="submit"]')
+        expect(p.locator('.cuenta-tramite')).to_have_count(1)
 
     def test_se_adapta_a_celulares(self):
         contexto = self.navegador.new_context(viewport={'width': 375, 'height': 760}, is_mobile=True, has_touch=True)

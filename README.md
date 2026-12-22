@@ -41,10 +41,17 @@ Proyecto académico de la asignatura **Desarrollo de Software I** (Programa Acad
 
 Hoy, la gestión de trámites del TUPA en la UNSAAC depende de consultas presenciales para conocer requisitos y costos, de la verificación manual de comprobantes de pago y de que el solicitante pregunte en ventanilla en qué estado está su expediente. Esta plataforma digitaliza ese flujo de punta a punta:
 
-1. El **solicitante** (estudiante, egresado o público externo) consulta el catálogo, registra su solicitud con los archivos requeridos, registra su pago y sigue su expediente, sin crear una cuenta.
+1. El **solicitante** (estudiante, egresado o público externo) consulta el catálogo, registra su solicitud con los archivos requeridos, registra su pago y sigue su expediente. Para iniciar un trámite crea una cuenta con su correo `@unsaac.edu.pe`; el catálogo y el seguimiento no la necesitan.
 2. La **oficina administrativa** (UTD, Caja, Tesorería, etc.) revisa las solicitudes, valida documentos y pagos y cambia el estado del expediente desde un panel con sesión.
 
 ## Características principales
+
+**Cuenta del solicitante (RF-01 a RF-05 del primer entregable):**
+- Registro con correo institucional `@unsaac.edu.pe` (no se verifica con un enlace) y contraseña de al menos 8 caracteres con letras y números.
+- Inicio de sesión; la sesión se cierra tras 30 minutos sin uso, como la del personal.
+- «Mi cuenta»: mis trámites con su estado, editar mis datos y cambiar la contraseña.
+- Recuperación de la contraseña por correo con un enlace de un solo uso que vence en 30 minutos.
+- Iniciar un trámite exige la sesión (`SOLICITUD_REQUIERE_CUENTA=1`): los datos personales salen de la cuenta y no se pueden cambiar en el formulario.
 
 **Portal público (sin iniciar sesión):**
 - Búsqueda y filtrado del catálogo por código, denominación u oficina.
@@ -120,6 +127,8 @@ Definidos en `tramites/dominio/estados.py`. Toda transición que no figure aquí
 Cada aviso se guarda en `tnotificacion` dentro de la misma transacción que el cambio y se envía en cuanto esa transacción termina, por la API de Brevo (HTTPS) o por SMTP. Si el envío falla, se reintenta a los 2, 4, 8 y 16 minutos; tras 5 intentos queda como `FALLIDA` y el administrador puede reenviarlo desde Mantenimiento. `python manage.py enviar_correos` procesa la cola a mano o como tarea programada.
 
 Sin `BREVO_API_KEY` ni `SMTP_HOST`, los avisos se registran como `OMITIDA` y no se envían. Las pruebas nunca envían correo real.
+
+El correo para crear una nueva contraseña usa la misma cola (sin expediente). Sin correo configurado no llega: en la computadora de desarrollo el enlace se muestra en la consola del servidor. En Render, define `BREVO_API_KEY` y `MAIL_FROM` para que la recuperación funcione; el enlace usa `APP_URL` o, si falta, la dirección que Render asigna (`RENDER_EXTERNAL_URL`).
 
 ### Catálogo de trámites
 
@@ -235,10 +244,13 @@ Se leen de `.env` (ver `.env.example`).
 | `LIMITE_REGISTROS` | Trámites que se pueden registrar desde una misma red cada 15 minutos | `60` |
 | `SESION_INACTIVIDAD_MIN` | Minutos sin uso tras los que se cierra la sesión del panel | `30` |
 | `JWT_HORAS` | Duración máxima de la sesión del panel, aunque se use sin pausa | `8` |
+| `SOLICITUD_REQUIERE_CUENTA` | `1`: iniciar un trámite exige iniciar sesión; `0`: la cuenta es opcional | `1` |
+| `DOMINIO_CORREO_SOLICITANTE` | Dominio obligatorio del correo de las cuentas | `unsaac.edu.pe` |
+| `RECUPERACION_MINUTOS` | Vigencia del enlace para crear una nueva contraseña | `30` |
 
 ## Modelo de datos
 
-Las migraciones (`tramites/migrations/`) crean 20 tablas en tercera forma normal y cargan los datos de referencia (perfiles, tipos de solicitante, comisión bancaria y feriados). Las principales:
+Las migraciones (`tramites/migrations/`) crean 21 tablas en tercera forma normal y cargan los datos de referencia (perfiles, tipos de solicitante, comisión bancaria y feriados). Las principales:
 
 | Tabla | Descripción |
 |---|---|
@@ -248,11 +260,12 @@ Las migraciones (`tramites/migrations/`) crean 20 tablas en tercera forma normal
 | `tunidadorganizativa` | Oficinas responsables |
 | `tunidadtramite` | Relación entre trámites y oficinas |
 | `tsolicitante` | Datos del solicitante |
+| `tcuentasolicitante` | Cuentas de los solicitantes: correo, hash de la contraseña, datos personales y huella del enlace de recuperación |
 | `tsolicitudtramite` | Expedientes, con su estado y fechas de registro, pago y vigencia |
 | `tsolicitudtramitedetalle` | Trámite solicitado y monto vigente al registrarse |
 | `tsolicitudtramitehistorial` | Historial de cambios de estado, base del seguimiento |
 | `tsolicitudarchivo` | Archivos adjuntos, una fila por archivo, con su contenido |
-| `tnotificacion` | Cola e historial de correos |
+| `tnotificacion` | Cola e historial de correos (incluye los de recuperación de contraseña) |
 | `tauditoria` | Quién cambió qué y cuándo en el mantenimiento |
 | `tlogin`, `tusuario`, `tperfil` | Cuentas del panel, con su perfil y el hash de la contraseña |
 
@@ -266,10 +279,18 @@ Prefijo base: `/api`.
 | `GET` | `/catalogo` | No | Catálogo de trámites con requisitos y montos vigentes |
 | `GET` | `/catalogo/<codigo>` | No | Detalle de un trámite |
 | `GET` | `/unidades` | No | Oficinas |
-| `POST` | `/solicitudes` | No | Registra una solicitud (`multipart/form-data`, campo `files`, máx. 5 archivos) |
+| `POST` | `/solicitudes` | Solicitante* | Registra una solicitud (`multipart/form-data`, campo `files`, máx. 5 archivos) |
 | `GET` | `/solicitudes/rastreo?codigo=&dni=` | No | Seguimiento público; exige ambos datos |
 | `POST` | `/solicitudes/<codigo>/pago` | No | Registra el voucher (exige el DNI; máx. 2 archivos) |
 | `POST` | `/solicitudes/<codigo>/subsanacion` | No | Responde a una observación (exige el DNI; `comentario`, `voucher`, `files`) |
+| `GET` | `/cuenta/configuracion` | No | Indica si iniciar un trámite exige cuenta |
+| `POST` | `/cuenta/registro` | No | Crea la cuenta del solicitante y devuelve su sesión |
+| `POST` | `/cuenta/login` | No | Inicio de sesión del solicitante |
+| `GET` `PUT` | `/cuenta/yo` | Solicitante | Ver o actualizar mis datos (el correo no cambia) |
+| `POST` | `/cuenta/clave` | Solicitante | Cambiar la contraseña (`actual`, `nueva`) |
+| `POST` | `/cuenta/recuperar` | No | Envía el enlace para crear una nueva contraseña; responde igual exista o no la cuenta |
+| `POST` | `/cuenta/restablecer` | No | Guarda la nueva contraseña (`token`, `password`) |
+| `GET` | `/cuenta/tramites` | Solicitante | Mis trámites con su historial |
 | `POST` | `/auth/login` | No | Inicio de sesión del panel (devuelve un JWT) |
 | `GET` | `/auth/me` | Sí | Datos de la sesión |
 | `GET` | `/solicitudes` | Sí | Bandeja (`?estado=&officeId=&search=&pagina=&porPagina=`) |
@@ -299,12 +320,15 @@ Prefijo `/api/mantenimiento`. Requiere el perfil ADMINISTRADOR.
 | `GET` | `/notificaciones?pagina=` | Correos enviados y pendientes |
 | `POST` | `/notificaciones/<id>/reenviar` | Reintenta un envío |
 
+\* Con `SOLICITUD_REQUIERE_CUENTA=1` exige la sesión del solicitante; con `0`, la sesión es opcional.
+
 Los montos no se editan ni se borran: cada expediente conserva el que tenía al registrarse. Los adjuntos no tienen enlace público: solo se descargan con sesión y permiso.
 
 ## Autenticación y roles
 
 - El inicio de sesión valida la contraseña contra el hash `bcrypt` de `tlogin` y devuelve un JWT firmado con `SECRET_KEY`.
 - En cada petición se verifica el token y se consulta la cuenta (`tramites/api.py`).
+- Los solicitantes tienen su propio token (`tipo: solicitante`, `tramites/servicios/cuentas.py`): no abre el panel, y el del personal no abre «Mi cuenta».
 - Los permisos se aplican con la matriz de `tramites/dominio/permisos.py`:
 
 | Perfil | Bandeja | Archivos | Estados que asigna | Estadísticas | Exportar | Mantenimiento |
@@ -336,7 +360,7 @@ python manage.py test tramites
 
 Django crea una base de pruebas aparte (el usuario de PostgreSQL necesita permiso para crear bases) y la borra al terminar; los adjuntos de prueba van a una carpeta temporal. Las pruebas de navegador (`test_navegador.py`) usan Google Chrome o Chromium; si no están instalados, se omiten. Para indicar otro navegador, define `CHROME_PATH`.
 
-Hay 104 pruebas y cubren el 90 % del código (el plan exige 60 %, RNF-07). Para medirlo:
+Hay 126 pruebas y cubren el 91 % del código (el plan exige 60 %, RNF-07). Para medirlo:
 
 ```bash
 pip install coverage
@@ -363,4 +387,5 @@ Los pasos para publicarlo gratis y sin tarjeta en Render (aplicación) y Neon (P
 - El seguimiento exige código y DNI, no muestra datos personales y se bloquea 15 minutos tras 30 consultas fallidas; el inicio de sesión, tras 10.
 - La página escapa todo dato (`escapeHtml`) antes de mostrarlo, para que un texto ingresado no se ejecute como código.
 - En cada petición se comprueba la cuenta: desactivarla, o cambiar su perfil o contraseña, tiene efecto inmediato.
+- El inicio de sesión y la recuperación de los solicitantes responden lo mismo exista o no el correo; el enlace de recuperación se guarda solo como huella (SHA-256), sirve una vez y se limita a 3 por hora.
 - Las contraseñas se guardan con hash `bcrypt`. `SECRET_KEY` debe ser propia y aleatoria en cada entorno.

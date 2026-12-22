@@ -3,6 +3,7 @@ import re
 from collections import Counter
 from decimal import Decimal
 
+from django.conf import settings
 from django.db import transaction
 from django.db.models import Count, Max, OuterRef, Prefetch, Q, Subquery, Sum, Value
 from django.db.models.functions import Coalesce, Concat
@@ -249,6 +250,15 @@ def _en_lima(fecha_sin_zona):
 
 
 def crear(datos, request):
+    """Con SOLICITUD_REQUIERE_CUENTA, solo registra quien inició sesión; los datos
+    personales salen de su cuenta y el expediente queda en "Mis trámites"."""
+    from . import cuentas  # noqa: PLC0415 - evita importación circular
+    cuenta = cuentas.cuenta_de(request, obligatoria=settings.SOLICITUD_REQUIERE_CUENTA)
+    if cuenta:
+        datos = {**{k: datos.get(k) for k in datos}, 'dni': cuenta.dni, 'nombres': cuenta.nombres,
+                 'apellidoPaterno': cuenta.apellido_paterno, 'apellidoMaterno': cuenta.apellido_materno or '',
+                 'codigoAlumno': datos.get('codigoAlumno') or cuenta.codigo_alumno or '',
+                 'correo': datos.get('correo') or cuenta.correo, 'telefono': datos.get('telefono') or cuenta.telefono or ''}
     dni = validar_dni(datos.get('dni'))
     nombres = validar_nombre(datos.get('nombres'), 'Nombres')
     paterno = validar_nombre(datos.get('apellidoPaterno'), 'Apellido paterno')
@@ -290,7 +300,7 @@ def crear(datos, request):
             solicitante_id=dni, tipo_solicitante=DetalleConfiguracion.objects.get(id=tipo), fecha_peticion=ahora,
             fecha_registro=ahora, estado=ESTADO_INICIAL, inicio_vigencia=_en_lima(inicio), fin_vigencia=_en_lima(fin),
             voucher=voucher or None, fecha_transaccion=ahora if voucher else None, codigo_alumno_contacto=codigo_alumno or None,
-            correo_contacto=correo or None, telefono_contacto=telefono or None)
+            correo_contacto=correo or None, telefono_contacto=telefono or None, cuenta=cuenta)
         s.codigo = codigo_publico(s.id)
         s.numero = _siguiente_numero(local.year)
         s.save(update_fields=['codigo', 'numero'])

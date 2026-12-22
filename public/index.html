@@ -14,6 +14,7 @@
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="css/panel.css">
+  <link rel="stylesheet" href="css/cuenta.css">
 
   <style>
     /* -------------------------------------------------------------
@@ -1570,6 +1571,10 @@
       </div>
     </div>
     
+    <button type="button" class="cuenta-chip" id="cuenta-chip" onclick="switchPortal('student'); switchTab('student-account')">
+      <i class="fa-solid fa-right-to-bracket"></i> <span id="cuenta-chip-texto">Ingresar</span>
+    </button>
+
     <div class="portal-toggle">
       <button class="toggle-btn active" id="btn-student-view" onclick="switchPortal('student')">
         <i class="fa-solid fa-user-graduate"></i> Estudiantes
@@ -1600,6 +1605,9 @@
         </div>
         <div class="nav-item" onclick="switchTab('student-track')" data-tab="student-track">
           <i class="fa-solid fa-route"></i> <span class="txt-largo">Trazabilidad / Rastro</span><span class="txt-corto">Seguir</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('student-account')" data-tab="student-account">
+          <i class="fa-solid fa-circle-user"></i> <span class="txt-largo" id="nav-cuenta-largo">Ingresar / Mi cuenta</span><span class="txt-corto" id="nav-cuenta-corto">Cuenta</span>
         </div>
       </div>
       
@@ -1746,6 +1754,19 @@
           <h2 class="section-title"><i class="fa-solid fa-paper-plane"></i> Formulario de Solicitud de Trámite Digital</h2>
           <p class="section-subtitle">Completa tus datos personales, adjunta la documentación solicitada y registra tu comprobante de pago bancario para iniciar la validación de tu trámite digital en la UNSAAC.</p>
 
+          <div class="cuenta-aviso" id="submit-requiere-cuenta" hidden>
+            <i class="fa-solid fa-lock"></i>
+            <div>
+              <strong>Inicia sesión para iniciar un trámite.</strong>
+              <p>Con tu cuenta (correo @unsaac.edu.pe) tus datos se llenan solos y ves todos tus trámites en «Mi cuenta». El catálogo y el seguimiento con código y DNI no necesitan cuenta.</p>
+              <div class="cuenta-aviso-botones">
+                <button type="button" class="btn btn-primary" onclick="Cuenta.mostrar('ingresar')"><i class="fa-solid fa-right-to-bracket"></i> Iniciar sesión</button>
+                <button type="button" class="btn btn-secondary" onclick="Cuenta.mostrar('registro')"><i class="fa-solid fa-user-plus"></i> Crear cuenta</button>
+              </div>
+            </div>
+          </div>
+          <p class="cuenta-nota" id="submit-con-cuenta" hidden><i class="fa-solid fa-circle-check"></i> <span></span></p>
+
           <form id="submit-tramite-form" onsubmit="handleTramiteSubmission(event)">
             <div class="form-grid">
               <div class="form-group full-width">
@@ -1890,6 +1911,204 @@
       </div><!-- /payment-modal-overlay -->
 
       <!-- TAB 3: TRÁMITE TRACKING -->
+      <!-- MI CUENTA (registro, inicio de sesión, recuperación y "Mis trámites"; lo maneja js/cuenta.js) -->
+      <div class="tab-view" id="student-account">
+
+        <!-- Sin sesión: ingresar o crear cuenta -->
+        <div class="glass-panel cuenta-caja" id="cuenta-acceso">
+          <div class="cuenta-pestanas" role="tablist">
+            <button type="button" role="tab" class="cuenta-pestana activa" id="cuenta-tab-ingresar" onclick="Cuenta.mostrar('ingresar')">Iniciar sesión</button>
+            <button type="button" role="tab" class="cuenta-pestana" id="cuenta-tab-registro" onclick="Cuenta.mostrar('registro')">Crear cuenta</button>
+          </div>
+
+          <form id="cuenta-form-ingresar" onsubmit="Cuenta.ingresar(event)">
+            <h2 class="section-title"><i class="fa-solid fa-right-to-bracket"></i> Iniciar sesión</h2>
+            <p class="section-subtitle">Ingresa con tu correo institucional para iniciar trámites y ver todos tus expedientes.</p>
+            <div class="form-group full-width">
+              <label for="cuenta-login-correo">Correo institucional</label>
+              <input type="email" class="input-control" id="cuenta-login-correo" placeholder="usuario@unsaac.edu.pe" required autocomplete="username" maxlength="100">
+            </div>
+            <div class="form-group full-width">
+              <label for="cuenta-login-clave">Contraseña</label>
+              <input type="password" class="input-control" id="cuenta-login-clave" placeholder="••••••••" required autocomplete="current-password" maxlength="72">
+            </div>
+            <p class="cuenta-error" id="cuenta-login-error" role="alert"></p>
+            <div class="cuenta-acciones">
+              <button type="button" class="btn-enlace" onclick="Cuenta.mostrar('recuperar')">¿Olvidaste tu contraseña?</button>
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-right-to-bracket"></i> Ingresar</button>
+            </div>
+          </form>
+
+          <form id="cuenta-form-registro" onsubmit="Cuenta.registrar(event)" hidden>
+            <h2 class="section-title"><i class="fa-solid fa-user-plus"></i> Crear cuenta</h2>
+            <p class="section-subtitle">Regístrate una sola vez con tu correo <strong>@unsaac.edu.pe</strong>. Estos datos se usarán en tus solicitudes.</p>
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label for="cuenta-reg-correo">Correo institucional</label>
+                <input type="email" class="input-control" id="cuenta-reg-correo" placeholder="usuario@unsaac.edu.pe" required autocomplete="email" maxlength="100">
+              </div>
+              <div class="form-group">
+                <label for="cuenta-reg-dni">DNI</label>
+                <input type="text" class="input-control" id="cuenta-reg-dni" placeholder="8 dígitos" required maxlength="8" pattern="\d{8}" inputmode="numeric" title="8 dígitos">
+              </div>
+              <div class="form-group">
+                <label for="cuenta-reg-codigo">Código de estudiante <span class="opcional">(opcional)</span></label>
+                <input type="text" class="input-control" id="cuenta-reg-codigo" placeholder="Ej. 211048" maxlength="15">
+              </div>
+              <div class="form-group">
+                <label for="cuenta-reg-nombres">Nombres</label>
+                <input type="text" class="input-control" id="cuenta-reg-nombres" required maxlength="30" autocomplete="given-name">
+              </div>
+              <div class="form-group">
+                <label for="cuenta-reg-paterno">Apellido paterno</label>
+                <input type="text" class="input-control" id="cuenta-reg-paterno" required maxlength="30">
+              </div>
+              <div class="form-group">
+                <label for="cuenta-reg-materno">Apellido materno <span class="opcional">(opcional)</span></label>
+                <input type="text" class="input-control" id="cuenta-reg-materno" maxlength="30">
+              </div>
+              <div class="form-group">
+                <label for="cuenta-reg-telefono">Celular <span class="opcional">(opcional)</span></label>
+                <input type="text" class="input-control" id="cuenta-reg-telefono" maxlength="9" inputmode="tel">
+              </div>
+              <div class="form-group">
+                <label for="cuenta-reg-clave">Contraseña</label>
+                <input type="password" class="input-control" id="cuenta-reg-clave" required minlength="8" maxlength="72" autocomplete="new-password">
+              </div>
+              <div class="form-group">
+                <label for="cuenta-reg-clave2">Repite la contraseña</label>
+                <input type="password" class="input-control" id="cuenta-reg-clave2" required minlength="8" maxlength="72" autocomplete="new-password">
+              </div>
+            </div>
+            <p class="cuenta-ayuda">La contraseña debe tener al menos 8 caracteres y combinar letras y números.</p>
+            <p class="cuenta-error" id="cuenta-reg-error" role="alert"></p>
+            <div class="cuenta-acciones">
+              <button type="button" class="btn-enlace" onclick="Cuenta.mostrar('ingresar')">Ya tengo cuenta</button>
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-user-plus"></i> Crear cuenta</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Recuperar contraseña -->
+        <div class="glass-panel cuenta-caja" id="cuenta-recuperar" hidden>
+          <form onsubmit="Cuenta.recuperar(event)">
+            <h2 class="section-title"><i class="fa-solid fa-key"></i> Recuperar contraseña</h2>
+            <p class="section-subtitle">Escribe el correo de tu cuenta. Te enviaremos un enlace para crear una nueva contraseña; vence en 30 minutos.</p>
+            <div class="form-group full-width">
+              <label for="cuenta-rec-correo">Correo institucional</label>
+              <input type="email" class="input-control" id="cuenta-rec-correo" placeholder="usuario@unsaac.edu.pe" required maxlength="100" autocomplete="email">
+            </div>
+            <p class="cuenta-ok" id="cuenta-rec-ok" role="status"></p>
+            <p class="cuenta-error" id="cuenta-rec-error" role="alert"></p>
+            <div class="cuenta-acciones">
+              <button type="button" class="btn-enlace" onclick="Cuenta.mostrar('ingresar')">Volver a iniciar sesión</button>
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Enviar enlace</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Crear nueva contraseña (se abre desde el enlace del correo) -->
+        <div class="glass-panel cuenta-caja" id="cuenta-restablecer" hidden>
+          <form onsubmit="Cuenta.restablecer(event)">
+            <h2 class="section-title"><i class="fa-solid fa-unlock-keyhole"></i> Crea una nueva contraseña</h2>
+            <p class="section-subtitle">Escribe tu nueva contraseña dos veces.</p>
+            <div class="form-group full-width">
+              <label for="cuenta-res-clave">Nueva contraseña</label>
+              <input type="password" class="input-control" id="cuenta-res-clave" required minlength="8" maxlength="72" autocomplete="new-password">
+            </div>
+            <div class="form-group full-width">
+              <label for="cuenta-res-clave2">Repite la contraseña</label>
+              <input type="password" class="input-control" id="cuenta-res-clave2" required minlength="8" maxlength="72" autocomplete="new-password">
+            </div>
+            <p class="cuenta-error" id="cuenta-res-error" role="alert"></p>
+            <div class="cuenta-acciones">
+              <button type="button" class="btn-enlace" onclick="Cuenta.mostrar('ingresar')">Cancelar</button>
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Guardar contraseña</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Con sesión: panel del solicitante -->
+        <div id="cuenta-panel" hidden>
+          <div class="glass-panel cuenta-saludo">
+            <div class="cuenta-avatar" id="cuenta-avatar" aria-hidden="true">U</div>
+            <div class="cuenta-saludo-texto">
+              <h2 id="cuenta-saludo-nombre">Hola</h2>
+              <p id="cuenta-saludo-correo"></p>
+            </div>
+            <div class="cuenta-saludo-botones">
+              <button type="button" class="btn btn-primary" onclick="switchTab('student-submit')"><i class="fa-solid fa-file-signature"></i> Iniciar trámite</button>
+              <button type="button" class="btn btn-secondary" onclick="Cuenta.salir()"><i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión</button>
+            </div>
+          </div>
+
+          <div class="glass-panel">
+            <h2 class="section-title"><i class="fa-solid fa-folder-open"></i> Mis trámites</h2>
+            <p class="section-subtitle">Los expedientes que registraste con esta cuenta, del más reciente al más antiguo.</p>
+            <div id="cuenta-tramites" class="cuenta-tramites"></div>
+          </div>
+
+          <div class="cuenta-dos">
+            <form class="glass-panel" id="cuenta-form-perfil" onsubmit="Cuenta.guardarPerfil(event)">
+              <h2 class="section-title"><i class="fa-solid fa-id-card"></i> Mis datos</h2>
+              <div class="form-grid">
+                <div class="form-group full-width">
+                  <label for="cuenta-per-correo">Correo (no se puede cambiar)</label>
+                  <input type="email" class="input-control" id="cuenta-per-correo" readonly>
+                </div>
+                <div class="form-group">
+                  <label for="cuenta-per-dni">DNI</label>
+                  <input type="text" class="input-control" id="cuenta-per-dni" required maxlength="8" pattern="\d{8}" inputmode="numeric">
+                </div>
+                <div class="form-group">
+                  <label for="cuenta-per-codigo">Código de estudiante</label>
+                  <input type="text" class="input-control" id="cuenta-per-codigo" maxlength="15">
+                </div>
+                <div class="form-group">
+                  <label for="cuenta-per-nombres">Nombres</label>
+                  <input type="text" class="input-control" id="cuenta-per-nombres" required maxlength="30">
+                </div>
+                <div class="form-group">
+                  <label for="cuenta-per-paterno">Apellido paterno</label>
+                  <input type="text" class="input-control" id="cuenta-per-paterno" required maxlength="30">
+                </div>
+                <div class="form-group">
+                  <label for="cuenta-per-materno">Apellido materno</label>
+                  <input type="text" class="input-control" id="cuenta-per-materno" maxlength="30">
+                </div>
+                <div class="form-group">
+                  <label for="cuenta-per-telefono">Celular</label>
+                  <input type="text" class="input-control" id="cuenta-per-telefono" maxlength="9" inputmode="tel">
+                </div>
+              </div>
+              <p class="cuenta-ok" id="cuenta-per-ok" role="status"></p>
+              <p class="cuenta-error" id="cuenta-per-error" role="alert"></p>
+              <div class="cuenta-acciones"><span></span><button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Guardar datos</button></div>
+            </form>
+
+            <form class="glass-panel" id="cuenta-form-clave" onsubmit="Cuenta.cambiarClave(event)">
+              <h2 class="section-title"><i class="fa-solid fa-key"></i> Cambiar contraseña</h2>
+              <div class="form-group full-width">
+                <label for="cuenta-cla-actual">Contraseña actual</label>
+                <input type="password" class="input-control" id="cuenta-cla-actual" required autocomplete="current-password" maxlength="72">
+              </div>
+              <div class="form-group full-width">
+                <label for="cuenta-cla-nueva">Nueva contraseña</label>
+                <input type="password" class="input-control" id="cuenta-cla-nueva" required minlength="8" maxlength="72" autocomplete="new-password">
+              </div>
+              <div class="form-group full-width">
+                <label for="cuenta-cla-nueva2">Repite la nueva contraseña</label>
+                <input type="password" class="input-control" id="cuenta-cla-nueva2" required minlength="8" maxlength="72" autocomplete="new-password">
+              </div>
+              <p class="cuenta-ayuda">Al cambiarla se cierran tus sesiones abiertas en otros equipos.</p>
+              <p class="cuenta-ok" id="cuenta-cla-ok" role="status"></p>
+              <p class="cuenta-error" id="cuenta-cla-error" role="alert"></p>
+              <div class="cuenta-acciones"><span></span><button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Cambiar contraseña</button></div>
+            </form>
+          </div>
+        </div>
+      </div>
+
       <div class="tab-view" id="student-track">
         <div class="glass-panel">
           <h2 class="section-title"><i class="fa-solid fa-route"></i> Trazabilidad del Trámite en Tiempo Real</h2>
@@ -2663,6 +2882,7 @@
       if (targetTab) {
         targetTab.classList.add("active");
         window.TupaPanel?.revelar(targetTab);
+        window.Cuenta?.alCambiarPestana(tabId);
         if (tabId === 'admin-dashboard') window.TupaPanel?.reanimar();
       }
       document.querySelector('.content-viewport')?.scrollTo({ top: 0 });
@@ -2896,6 +3116,7 @@
       uploadedFiles = [];
       renderUploadedFiles();
       updateFormRequisites();
+      window.Cuenta?.llenarFormulario();
     }
 
     function resetPaymentForm() {
@@ -2985,11 +3206,12 @@
       uploadedFiles.forEach(file => formData.append('files', file));
 
       await conBotonBloqueado(e.target, async () => {
-        const response = await fetch('/api/solicitudes', { method: 'POST', body: formData });
+        const response = await Cuenta.fetch('/api/solicitudes', { method: 'POST', body: formData });
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || 'No se pudo registrar la solicitud.');
 
         resetSubmitForm();
+        Cuenta.tramiteRegistrado();
         alert(`¡Solicitud enviada con éxito!\nCódigo de Trámite: ${data.id}\nConserva este código: lo necesitarás junto con tu DNI para hacer seguimiento.`);
         await mostrarRastreo(data.id, dni);
       });
@@ -3392,5 +3614,6 @@
   <script src="js/mantenimiento.js"></script>
   <script src="js/reportes.js"></script>
   <script src="js/asistente.js"></script>
+  <script src="js/cuenta.js"></script>
 </body>
 </html>

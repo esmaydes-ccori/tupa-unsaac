@@ -61,7 +61,8 @@ def api(metodos):
                 return error(500, 'Error interno del servidor.')
             if resultado is None:
                 resultado = HttpResponse(status=204)
-            renovado = _token_renovado(request)
+            renovar = getattr(request, 'renovar_token', None)
+            renovado = renovar() if renovar else None
             if renovado:
                 resultado['X-Token-Renovado'] = renovado
             return resultado
@@ -69,16 +70,21 @@ def api(metodos):
     return decorador
 
 
-def _token_renovado(request):
+def _token_personal_renovado(login, inicio):
     """Se emite al final, con la cuenta tal como quedó: si la petición cambió la
     contraseña o desactivó la cuenta, no se renueva una sesión que ya no vale."""
-    sesion = getattr(request, 'sesion', None)
-    if not sesion:
-        return None
-    cuenta = Login.objects.filter(login=sesion[0]).first()
+    cuenta = Login.objects.filter(login=login).first()
     if not cuenta or not cuenta_vigente(cuenta):
         return None
-    return emitir_token(cuenta, inicio=sesion[1])
+    return emitir_token(cuenta, inicio=inicio)
+
+
+def vencimiento(inicio=None):
+    """(inicio, vence) de un token: 30 minutos sin uso, como máximo JWT_HORAS desde el ingreso."""
+    ahora = timezone.now()
+    inicio = inicio or int(ahora.timestamp())
+    limite_absoluto = inicio + settings.JWT_HORAS * 3600
+    return inicio, min(int((ahora + timedelta(minutes=settings.SESION_INACTIVIDAD_MIN)).timestamp()), limite_absoluto)
 
 
 # --------------------------------------------------------------- sesión
@@ -100,10 +106,7 @@ def cuenta_vigente(cuenta, ahora=None):
 def emitir_token(cuenta, inicio=None):
     """Token de sesión. Vence tras SESION_INACTIVIDAD_MIN minutos sin uso; cada
     petición autenticada lo renueva, sin pasar de JWT_HORAS desde el ingreso."""
-    ahora = timezone.now()
-    inicio = inicio or int(ahora.timestamp())
-    limite_absoluto = inicio + settings.JWT_HORAS * 3600
-    vence = min(int((ahora + timedelta(minutes=settings.SESION_INACTIVIDAD_MIN)).timestamp()), limite_absoluto)
+    inicio, vence = vencimiento(inicio)
     datos = {
         'clogin': cuenta.login,
         'cidtusuario': cuenta.usuario_id,
@@ -124,11 +127,13 @@ def usuario_de(request):
         datos = jwt.decode(token, settings.SECRET_KEY, algorithms=['HS256'], options={'require': ['exp', 'ini']})
     except jwt.PyJWTError as exc:
         raise ErrorApp(401, 'Sesión inválida o expirada. Vuelve a iniciar sesión.') from exc
+    if datos.get('tipo') == 'solicitante':  # el token de un estudiante nunca abre el panel
+        raise ErrorApp(401, 'Se requiere autenticación. Inicia sesión en el panel administrativo.')
     cuenta = Login.objects.select_related('perfil').filter(login=datos.get('clogin')).first()
     if not cuenta or not cuenta_vigente(cuenta) or huella_clave(cuenta.contrasenia) != datos.get('huella'):
         raise ErrorApp(401, 'Tu sesión ya no es válida. Vuelve a iniciar sesión.')
     # La respuesta lleva un token renovado (ver api()): la sesión sigue mientras se use.
-    request.sesion = (cuenta.login, datos['ini'])
+    request.renovar_token = lambda: _token_personal_renovado(cuenta.login, datos['ini'])
     return {'clogin': cuenta.login, 'cidtusuario': cuenta.usuario_id, 'perfil': cuenta.perfil.descripcion}
 
 
